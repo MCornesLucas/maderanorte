@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "b67cfba7b5bb559e667d",
+  "position": {
+    "x": 24,
+    "y": 6,
+    "z": 10000,
+    "height": 40,
+    "width": 1872,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "pageNavigator"
+  }
+}

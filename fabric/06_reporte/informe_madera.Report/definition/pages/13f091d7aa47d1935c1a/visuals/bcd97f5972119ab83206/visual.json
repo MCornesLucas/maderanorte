@@ -1,0 +1,183 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bcd97f5972119ab83206",
+  "position": {
+    "x": 24,
+    "y": 300,
+    "z": 9000,
+    "height": 400,
+    "width": 927,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_resultados"
+                    }
+                  },
+                  "Property": "fecha_control"
+                }
+              },
+              "queryRef": "dq_resultados.fecha_control",
+              "nativeQueryRef": "fecha_control"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_resultados"
+                    }
+                  },
+                  "Property": "control"
+                }
+              },
+              "queryRef": "dq_resultados.control",
+              "nativeQueryRef": "control"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_resultados"
+                    }
+                  },
+                  "Property": "objeto"
+                }
+              },
+              "queryRef": "dq_resultados.objeto",
+              "nativeQueryRef": "objeto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_resultados"
+                    }
+                  },
+                  "Property": "origen_falla"
+                }
+              },
+              "queryRef": "dq_resultados.origen_falla",
+              "nativeQueryRef": "origen_falla"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_resultados"
+                    }
+                  },
+                  "Property": "ok"
+                }
+              },
+              "queryRef": "dq_resultados.ok",
+              "nativeQueryRef": "ok"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_resultados"
+                    }
+                  },
+                  "Property": "valor"
+                }
+              },
+              "queryRef": "dq_resultados.valor",
+              "nativeQueryRef": "valor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_resultados"
+                    }
+                  },
+                  "Property": "esperado"
+                }
+              },
+              "queryRef": "dq_resultados.esperado",
+              "nativeQueryRef": "esperado"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_resultados"
+                    }
+                  },
+                  "Property": "evidencia"
+                }
+              },
+              "queryRef": "dq_resultados.evidencia",
+              "nativeQueryRef": "evidencia"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dq_resultados"
+                  }
+                },
+                "Property": "fecha_control"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Controles del vigía por día'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

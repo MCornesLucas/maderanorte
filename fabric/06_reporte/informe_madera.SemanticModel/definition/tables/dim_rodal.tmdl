@@ -1,0 +1,116 @@
+/// Rodales forestales de origen de las trozas, con datos de certificación y geolocalización.
+table dim_rodal
+	lineageTag: a6338f32-4270-4161-8a82-4c20f274b7c0
+
+	/// Código del rodal. Clave.
+	column rodal_id
+		dataType: string
+		isKey
+		lineageTag: 74a956bc-6711-4688-859d-b0938e99c509
+		summarizeBy: none
+		sourceColumn: rodal_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["HIDE_FOREIGN_KEYS"]}
+
+	/// Predio (campo) al que pertenece el rodal.
+	column predio
+		dataType: string
+		lineageTag: 543edc6f-84fd-4254-b4a8-85d7745734f6
+		summarizeBy: none
+		sourceColumn: predio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Especie plantada.
+	column especie
+		dataType: string
+		lineageTag: db356db1-12e2-40ff-bb80-40fbef5b0d79
+		summarizeBy: none
+		sourceColumn: especie
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Año de plantación.
+	column anio_plantacion
+		dataType: int64
+		formatString: 0
+		lineageTag: b689e8d3-deb6-4ac3-86a1-960828f2ec82
+		summarizeBy: none
+		sourceColumn: anio_plantacion
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Superficie del rodal en hectáreas.
+	column superficie_ha
+		dataType: double
+		lineageTag: 64968b8f-7a73-484a-a8f3-dcb7703505dd
+		summarizeBy: none
+		sourceColumn: superficie_ha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Verdadero si el rodal tuvo poda (más madera libre de nudos).
+	column podado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7d289c32-9a6b-42f1-8c1f-ecc39496f56a
+		summarizeBy: none
+		sourceColumn: podado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Certificación forestal (FSC 100%).
+	column certificacion
+		dataType: string
+		lineageTag: 679560a2-27b1-4fa9-96d0-c07f9a563a46
+		summarizeBy: none
+		sourceColumn: certificacion
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Latitud del centro del rodal.
+	column lat_centro
+		dataType: double
+		lineageTag: c22f7f4d-29e6-4b8b-b2de-5f7d432eae4f
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat_centro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Longitud del centro del rodal.
+	column lon_centro
+		dataType: double
+		lineageTag: d9966428-eb5b-43b4-bbf4-4f2ebd1d9cb6
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: lon_centro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Con_poligono o Sin_poligono: si el rodal tiene polígono georreferenciado, necesario para EUDR.
+	column tiene_poligono
+		dataType: string
+		lineageTag: 63ba262f-c3b7-4134-9d77-0cf90424d3c0
+		summarizeBy: none
+		sourceColumn: tiene_poligono
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_rodal = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_dim_rodal = Source{[Schema="dbo",Item="dim_rodal"]}[Data]
+				in
+				    dbo_dim_rodal
+

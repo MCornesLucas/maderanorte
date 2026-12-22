@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bc794e6bf734df215e76",
+  "position": {
+    "x": 24.150943396226417,
+    "y": 288.412,
+    "z": 11000,
+    "height": 368.8507718696398,
+    "width": 1867.3070325900514,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alertas_ia"
+                    }
+                  },
+                  "Property": "fecha_proceso"
+                }
+              },
+              "queryRef": "alertas_ia.fecha_proceso",
+              "nativeQueryRef": "fecha_proceso"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alertas_ia"
+                    }
+                  },
+                  "Property": "prioridad"
+                }
+              },
+              "queryRef": "alertas_ia.prioridad",
+              "nativeQueryRef": "prioridad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alertas_ia"
+                    }
+                  },
+                  "Property": "tipo"
+                }
+              },
+              "queryRef": "alertas_ia.tipo",
+              "nativeQueryRef": "tipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alertas_ia"
+                    }
+                  },
+                  "Property": "objeto"
+                }
+              },
+              "queryRef": "alertas_ia.objeto",
+              "nativeQueryRef": "objeto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alertas_ia"
+                    }
+                  },
+                  "Property": "titulo"
+                }
+              },
+              "queryRef": "alertas_ia.titulo",
+              "nativeQueryRef": "titulo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alertas_ia"
+                    }
+                  },
+                  "Property": "accion"
+                }
+              },
+              "queryRef": "alertas_ia.accion",
+              "nativeQueryRef": "accion"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alertas_ia"
+                    }
+                  },
+                  "Property": "importe_usd"
+                }
+              },
+              "queryRef": "alertas_ia.importe_usd",
+              "nativeQueryRef": "importe_usd"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "alertas_ia"
+                  }
+                },
+                "Property": "fecha_proceso"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alertas de planta'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

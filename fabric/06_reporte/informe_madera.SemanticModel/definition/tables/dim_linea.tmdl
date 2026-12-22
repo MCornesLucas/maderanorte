@@ -1,0 +1,33 @@
+/// Líneas de aserrado de la planta (tabla calculada en el modelo).
+table dim_linea
+	lineageTag: c74149c4-1ee8-4520-84d8-151e7eb19c14
+
+	/// Código de la línea: L1 o L2.
+	column linea
+		dataType: string
+		isKey
+		lineageTag: a656fe0f-c41d-4c94-9958-1b8610af30c1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [linea]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["HIDE_FOREIGN_KEYS"]}
+
+	/// Especie que procesa la línea: L1 eucalipto, L2 pino.
+	column especie_linea
+		dataType: string
+		lineageTag: af2ddf40-2b00-48f7-b497-2262e53d1928
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [especie_linea]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_linea = calculated
+		mode: import
+		source = DATATABLE ( "linea", STRING, "especie_linea", STRING, { { "L1", "eucalipto" }, { "L2", "pino" } } )
+
+	annotation PBI_Id = 8a98eed398f2479d939b45904d9fb535
+

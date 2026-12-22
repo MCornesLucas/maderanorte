@@ -1,0 +1,118 @@
+/// Control EUDR por contenedor a la UE: rodales de origen y si todos tienen polígono.
+table eudr_contenedores
+	lineageTag: 96bdf1a3-b530-4b79-a51f-f933213d66a4
+
+	/// Contenedor. Clave.
+	column contenedor_id
+		dataType: string
+		lineageTag: beef98f8-1c19-4c25-90dd-3a8a0f8ef425
+		summarizeBy: none
+		sourceColumn: contenedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pedido.
+	column pedido_id
+		dataType: string
+		lineageTag: cecc8179-d5d5-416d-8555-785d1f53a361
+		summarizeBy: none
+		sourceColumn: pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cliente.
+	column cliente_id
+		dataType: string
+		isHidden
+		lineageTag: b0bbd33c-7030-4486-8ae8-bae376a6a3b8
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// País de destino.
+	column pais
+		dataType: string
+		lineageTag: 0c602659-1570-41db-b1a4-eeb0bf9274ae
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cantidad de rodales de origen.
+	column rodales
+		dataType: int64
+		formatString: 0
+		lineageTag: c7b02969-7aec-451d-915f-1e5232a84928
+		summarizeBy: none
+		sourceColumn: rodales
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rodales sin polígono, separados por coma.
+	column rodales_sin_poligono
+		dataType: string
+		lineageTag: c474fbef-d070-45b3-a4e6-fe9b19b14c3c
+		summarizeBy: none
+		sourceColumn: rodales_sin_poligono
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Superficie total de los rodales con polígono, en ha.
+	column area_ha
+		dataType: double
+		lineageTag: dee22a79-069e-4648-928e-aaaad06b7168
+		summarizeBy: none
+		sourceColumn: area_ha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Completo si todos los rodales tienen polígono (la declaración puede presentarse); Incompleto si falta alguno.
+	column completo
+		dataType: string
+		lineageTag: 11e6de8c-fb15-4159-80dd-e48d4bc405d2
+		summarizeBy: none
+		sourceColumn: completo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ruta del archivo GeoJSON generado en OneLake (oculta).
+	column archivo_geojson
+		dataType: string
+		isHidden
+		lineageTag: 89f5ce6d-7eba-4135-ab18-f1971cd32822
+		summarizeBy: none
+		sourceColumn: archivo_geojson
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["UNNECESSARY_COLUMNS"]}
+
+	/// Fecha de embarque del pedido del contenedor (vacía si aún no embarcó). Relación con dim_fecha.
+	column fecha_embarque
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: b245ff71-d858-42ac-a479-6ab1dade4838
+		summarizeBy: none
+		sourceColumn: fecha_embarque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition eudr_contenedores = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    eudr = Source{[Schema="dbo",Item="eudr_contenedores"]}[Data],
+				    pedidos = Table.SelectColumns(Source{[Schema="dbo",Item="fact_pedidos"]}[Data], {"pedido_id", "fecha_embarque"}),
+				    unido = Table.NestedJoin(eudr, {"pedido_id"}, pedidos, {"pedido_id"}, "ped", JoinKind.LeftOuter),
+				    expandido = Table.ExpandTableColumn(unido, "ped", {"fecha_embarque"}),
+				    tipos = Table.TransformColumnTypes(expandido, {{"fecha_embarque", type date}})
+				in
+				    tipos
+

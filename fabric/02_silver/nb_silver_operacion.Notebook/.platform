@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_silver_operacion",
+    "description": "Silver: paradas, secado, paquetes, pedidos y reclamos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "12b0a603-1357-5085-8f23-009ec163e1ec"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "informe_madera"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "067d92df-4488-44bc-9626-352d6c4771b7"
+  }
+}

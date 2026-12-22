@@ -1,0 +1,62 @@
+/// Clientes de exportación y del mercado local.
+table dim_cliente
+	lineageTag: 6a8308c4-6f8f-4c41-8477-56a69c9789e0
+
+	/// Código del cliente. Clave.
+	column cliente_id
+		dataType: string
+		isKey
+		lineageTag: 673144b3-d557-4fee-9621-6b9f9f7eeaba
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["HIDE_FOREIGN_KEYS"]}
+
+	/// Razón social.
+	column nombre
+		dataType: string
+		lineageTag: c1874148-32f3-46c0-8740-33b2b73d9f3b
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	/// País del cliente.
+	column pais
+		dataType: string
+		lineageTag: 5e3e0192-c1f2-4b13-b859-f4f241c4ccd0
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mercado: UE, EEUU, Asia o Local.
+	column mercado
+		dataType: string
+		lineageTag: 9077e5b3-e004-4283-b353-e2700e2d937a
+		summarizeBy: none
+		sourceColumn: mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Verdadero si el cliente está en la UE y exige declaración EUDR.
+	column requiere_eudr
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ae44cc43-5f20-4492-afad-19932a2b3382
+		summarizeBy: none
+		sourceColumn: requiere_eudr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_cliente = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_dim_cliente = Source{[Schema="dbo",Item="dim_cliente"]}[Data]
+				in
+				    dbo_dim_cliente
+

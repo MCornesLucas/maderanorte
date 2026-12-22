@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "4ac8e18059a24bbd0aba",
+  "position": {
+    "x": 338.66370309743269,
+    "y": 162.72,
+    "z": 4000,
+    "height": 120,
+    "width": 298,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "m3 pedidos"
+                }
+              },
+              "queryRef": "Medidas.m3 pedidos",
+              "nativeQueryRef": "m3 pedidos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

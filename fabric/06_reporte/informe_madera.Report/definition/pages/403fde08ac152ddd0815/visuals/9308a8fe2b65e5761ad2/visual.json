@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9308a8fe2b65e5761ad2",
+  "position": {
+    "x": 1637.5406032797068,
+    "y": 163.52,
+    "z": 14000,
+    "height": 120,
+    "width": 253,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Turnos con desvío"
+                }
+              },
+              "queryRef": "Medidas.Turnos con desvío",
+              "nativeQueryRef": "Turnos con desvío"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

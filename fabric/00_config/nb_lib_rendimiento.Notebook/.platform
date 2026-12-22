@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_lib_rendimiento",
+    "description": "Modelo LightGBM de rendimiento (%run nb_lib_rendimiento)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "87fff235-a164-553c-8d6b-a1b475ec64d6"
+  }
+}

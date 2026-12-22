@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "dbd8cca42a2ae549d2d6",
+  "displayName": "IA",
+  "displayOption": "FitToWidth",
+  "height": 1128,
+  "width": 1920,
+  "visibility": "HiddenInViewMode"
+}

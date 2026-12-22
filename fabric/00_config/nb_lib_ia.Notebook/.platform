@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_lib_ia",
+    "description": "Formatos e instrucciones para AI Functions (%run nb_lib_ia)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "27b22454-0c44-55eb-af5e-7f479b261a0e"
+  }
+}

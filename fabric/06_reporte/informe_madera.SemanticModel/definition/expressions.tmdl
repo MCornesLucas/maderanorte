@@ -1,0 +1,22 @@
+expression Servidor = "<servidor>.datawarehouse.fabric.microsoft.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 33eea22e-6c33-491a-ac10-11dccf4503e2
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression BaseDatos = "lh_gold" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c6060ff8-ab89-41f9-b0fb-8665fec449de
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+/// Base de datos (lakehouse) de control: lh_control.
+expression BaseDatosControl = "lh_control" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5710c8ed-7ab6-4b62-8240-52b68164e18e
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "1f80bd8aee583ef5d125",
+  "position": {
+    "x": 965.96226414635737,
+    "y": 164.736,
+    "z": 6000,
+    "height": 120,
+    "width": 298,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Reclamos de gravedad alta"
+                }
+              },
+              "queryRef": "Medidas.Reclamos de gravedad alta",
+              "nativeQueryRef": "Reclamos de gravedad alta"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

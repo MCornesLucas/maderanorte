@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "589a5a901c397b5c231e",
+  "position": {
+    "x": 24.296983763842103,
+    "y": 164.773,
+    "z": 3000,
+    "height": 120,
+    "width": 361,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cargas"
+                }
+              },
+              "queryRef": "Medidas.Cargas",
+              "nativeQueryRef": "Cargas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

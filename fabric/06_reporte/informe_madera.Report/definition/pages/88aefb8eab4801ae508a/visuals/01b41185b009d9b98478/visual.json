@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "01b41185b009d9b98478",
+  "position": {
+    "x": 1531.9131603423921,
+    "y": 162.72,
+    "z": 11000,
+    "height": 120,
+    "width": 361,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Meses FSC fuera de balance"
+                }
+              },
+              "queryRef": "Medidas.Meses FSC fuera de balance",
+              "nativeQueryRef": "Meses FSC fuera de balance"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

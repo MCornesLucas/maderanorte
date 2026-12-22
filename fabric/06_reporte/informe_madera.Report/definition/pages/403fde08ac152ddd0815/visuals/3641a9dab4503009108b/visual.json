@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "3641a9dab4503009108b",
+  "position": {
+    "x": 1368.5406032797068,
+    "y": 163.52,
+    "z": 13000,
+    "height": 120,
+    "width": 253,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "USD por m3 troza"
+                }
+              },
+              "queryRef": "Medidas.USD por m3 troza",
+              "nativeQueryRef": "USD por m3 troza"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

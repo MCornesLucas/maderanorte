@@ -1,0 +1,100 @@
+/// Resultados de los controles de calidad de datos del vigía (lh_control), uno por control y día.
+table dq_resultados
+	lineageTag: a5764dbb-d264-4e45-be2e-39483a788ad8
+
+	/// Día controlado.
+	column fecha_control
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 511e8fff-935b-49d9-9727-be99008aad0e
+		summarizeBy: none
+		sourceColumn: fecha_control
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Nombre del control (frescura, volumen, reconciliación, etc.).
+	column control
+		dataType: string
+		lineageTag: 91e41832-c85c-40d1-b085-83a7a992e216
+		summarizeBy: none
+		sourceColumn: control
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Línea, tabla o proceso controlado.
+	column objeto
+		dataType: string
+		lineageTag: 9d02d437-39d1-46ba-a4a6-af3c5d8708da
+		summarizeBy: none
+		sourceColumn: objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// DATO si el problema está en los datos recibidos, PROCESO si está en el pipeline.
+	column origen_falla
+		dataType: string
+		lineageTag: 0ceaa100-12fd-42d6-9ed6-32ad7ee6a8f3
+		summarizeBy: none
+		sourceColumn: origen_falla
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Verdadero si el control pasó.
+	column ok
+		dataType: boolean
+		lineageTag: 1c2817f3-3cf4-41c9-b3c4-d20c6551559c
+		summarizeBy: none
+		sourceColumn: ok
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Valor medido.
+	column valor
+		dataType: string
+		lineageTag: 36183360-d8b3-40c4-bed3-7beb1e59617d
+		summarizeBy: none
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Valor o rango esperado.
+	column esperado
+		dataType: string
+		lineageTag: 41494fe5-21f9-4d05-8d39-26da90bba22c
+		summarizeBy: none
+		sourceColumn: esperado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Detalle del resultado.
+	column evidencia
+		dataType: string
+		lineageTag: b9567479-11df-4e15-9903-f9ff5aa02235
+		summarizeBy: none
+		sourceColumn: evidencia
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Momento en que se grabó el resultado.
+	column ts
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 5556afce-57db-4798-86c7-248217bd22af
+		summarizeBy: none
+		sourceColumn: ts
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_resultados = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatosControl),
+				    dbo_dq_resultados = Source{[Schema="dbo",Item="dq_resultados"]}[Data]
+				in
+				    dbo_dq_resultados
+
+	annotation PBI_ResultType = Table
+

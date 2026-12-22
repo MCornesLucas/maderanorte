@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_silver_maestros",
+    "description": "Silver: maestros con SCD2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9f1fa0fa-4f3b-5bd8-b8a7-a8ba2d454e3f"
+  }
+}

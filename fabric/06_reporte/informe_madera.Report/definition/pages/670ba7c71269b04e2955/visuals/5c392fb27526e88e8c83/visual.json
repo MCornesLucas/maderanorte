@@ -1,0 +1,131 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "5c392fb27526e88e8c83",
+  "position": {
+    "x": 21.994609164420485,
+    "y": 763.472,
+    "z": 7000,
+    "height": 354.50134770889485,
+    "width": 927.654986522911,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_rodal"
+                    }
+                  },
+                  "Property": "predio"
+                }
+              },
+              "queryRef": "dim_rodal.predio",
+              "nativeQueryRef": "predio",
+              "active": true
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "m3 trozas"
+                }
+              },
+              "queryRef": "Medidas.m3 trozas",
+              "nativeQueryRef": "m3 trozas"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Diámetro punta fina medio (cm)"
+                }
+              },
+              "queryRef": "Medidas.Diámetro punta fina medio (cm)",
+              "nativeQueryRef": "Diámetro punta fina medio (cm)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "USD por m3 troza"
+                }
+              },
+              "queryRef": "Medidas.USD por m3 troza",
+              "nativeQueryRef": "USD por m3 troza"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'USD por m3 de troza según el diámetro medio, por predio (tamaño = m3)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

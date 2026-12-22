@@ -1,0 +1,49 @@
+// Correr en la base KQL de eh_madera, un comando por vez (seleccionar y Run)
+
+// Tabla de llegada: un registro por evento, del tipo que sea
+.create table eventos_raw (tipo:string, id:string, ts:datetime, valores:dynamic)
+
+// Tablas por tipo
+.create table sensores_camara (ts:datetime, camara_id:string, temp_bs:real, temp_bh:real,
+                               hr:real, ch_est:real)
+.create table estado_linea (ts:datetime, linea:string, estado:string, velocidad_m_min:real, diam_cm:real)
+
+// Funciones que separan por tipo (mismo orden y tipos que la tabla destino)
+.create-or-alter function with (folder = "parse") ParseCamaras() {
+    eventos_raw
+    | where tipo == "camara"
+    | project ts, camara_id = id, temp_bs = toreal(valores.temp_bs), temp_bh = toreal(valores.temp_bh),
+              hr = toreal(valores.hr), ch_est = toreal(valores.ch_est)
+}
+
+.create-or-alter function with (folder = "parse") ParseLineas() {
+    eventos_raw
+    | where tipo == "linea"
+    | project ts, linea = id, estado = tostring(valores.estado),
+              velocidad_m_min = toreal(valores.velocidad_m_min), diam_cm = toreal(valores.diam_cm)
+}
+
+// Update policies: cada ingesta en eventos_raw llena las tablas por tipo
+.alter table sensores_camara policy update
+@'[{"IsEnabled": true, "Source": "eventos_raw", "Query": "ParseCamaras()", "IsTransactional": false}]'
+
+.alter table estado_linea policy update
+@'[{"IsEnabled": true, "Source": "eventos_raw", "Query": "ParseLineas()", "IsTransactional": false}]'
+
+// Agregados por minuto que KQL mantiene solo
+.create materialized-view with (backfill = true) mv_camaras_1m on table sensores_camara
+{
+    sensores_camara
+    | summarize temp_bs = avg(temp_bs), temp_bh = avg(temp_bh), hr = avg(hr) by camara_id, ts = bin(ts, 1m)
+}
+
+.create materialized-view with (backfill = true) mv_lineas_1m on table estado_linea
+{
+    estado_linea
+    | summarize trozas = countif(estado == "marcha"), paradas = countif(estado == "parada"),
+                diam_prom = avg(diam_cm) by linea, ts = bin(ts, 1m)
+}
+
+// Retención y caché
+.alter-merge table eventos_raw policy retention softdelete = 30d
+.alter table sensores_camara policy caching hot = 30d

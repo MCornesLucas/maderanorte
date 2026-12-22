@@ -1,0 +1,466 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2166.6934160835544,
+            "y": 0
+          },
+          "nodeIndex": "dim_fecha",
+          "nodeLineageTag": "7737e4d8-c110-415d-b651-f4643cfe1328",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2204.4699604037273,
+            "y": 633.49395260012852
+          },
+          "nodeIndex": "alertas_ia",
+          "nodeLineageTag": "fbbd7682-02c5-4891-85f2-8f9aa0cf8a21",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1848.4873205918507,
+            "y": 663.04315190696877
+          },
+          "nodeIndex": "anomalias_secado",
+          "nodeLineageTag": "a065293a-ba56-4428-ba2e-b8ab8d5a9f48",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 2496.0120848622523,
+            "y": 0
+          },
+          "nodeIndex": "desvio_rendimiento_turno",
+          "nodeLineageTag": "4d85e786-bf5e-423d-aa5d-82051c84adc1",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2241.9864409106153,
+            "y": 302.59577639019307
+          },
+          "nodeIndex": "dim_camara",
+          "nodeLineageTag": "a21f0753-d86a-448e-9ba5-dbc88fdfc297",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1176.4268969574955,
+            "y": 0
+          },
+          "nodeIndex": "dim_cliente",
+          "nodeLineageTag": "6a8308c4-6f8f-4c41-8477-56a69c9789e0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 528.56586773492256,
+            "y": 0
+          },
+          "nodeIndex": "dim_producto",
+          "nodeLineageTag": "6ae9e790-29d3-4571-b112-84de2d71a1a6",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 605.00635396316943,
+            "y": 278.84140037790866
+          },
+          "nodeIndex": "dim_rodal",
+          "nodeLineageTag": "a6338f32-4270-4161-8a82-4c20f274b7c0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1473.5312746961554,
+            "y": 452.94823117382958
+          },
+          "nodeIndex": "eudr_contenedores",
+          "nodeLineageTag": "96bdf1a3-b530-4b79-a51f-f933213d66a4",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 2595.2300356283986,
+            "y": 385.86086621190225
+          },
+          "nodeIndex": "fact_oee_diario",
+          "nodeLineageTag": "f7de7056-545a-4372-95fd-1c3ce277a1db",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1153.1561737278182,
+            "y": 240.39817627694657
+          },
+          "nodeIndex": "fact_pedidos",
+          "nodeLineageTag": "4c32b3fd-a4aa-4862-b19d-d5bc9c8ffa81",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 94.28504646731767,
+            "y": 90.163602458018431
+          },
+          "nodeIndex": "fact_produccion",
+          "nodeLineageTag": "49afeaf5-e42d-4699-aa9f-9100cac4337a",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1858.0929341431506,
+            "y": 0
+          },
+          "nodeIndex": "fact_secado",
+          "nodeLineageTag": "555fae34-9cfd-44a4-b7d5-c288a7c4f8df",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 899.84269549733551,
+            "y": 654.90780714855748
+          },
+          "nodeIndex": "fact_stock",
+          "nodeLineageTag": "0b2d124a-2ab3-4dbf-9079-5f42aab4de88",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 445.10840994237242,
+            "y": 680.721654941907
+          },
+          "nodeIndex": "fact_trazabilidad",
+          "nodeLineageTag": "aeda55f0-ad86-4ba8-8142-817c487dad80",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 50.575610933518647,
+            "y": 609.32222025599663
+          },
+          "nodeIndex": "fact_trozas",
+          "nodeLineageTag": "bc765bcd-d731-44ac-bdf4-9d7a51be2da5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 1848.4730262966955,
+            "y": 336.43962162665576
+          },
+          "nodeIndex": "fsc_balance_mensual",
+          "nodeLineageTag": "e0474fb9-e4ee-4358-b25c-9ccd149b19be",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 392.41374091652972
+          },
+          "nodeIndex": "pred_rendimiento",
+          "nodeLineageTag": "caaad860-a40a-4bcf-803d-2dcd96c324b3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 1481.7896739847747,
+            "y": 0
+          },
+          "nodeIndex": "reclamos_ia",
+          "nodeLineageTag": "8aa09ccc-1c7a-4b9f-9f83-0efba86b1862",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 3267.9302749659164,
+            "y": 0
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "a9134433-36de-4495-913f-36ad824ca96d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3113.2300356283986,
+            "y": 426.3608274709535
+          },
+          "nodeIndex": "dim_linea",
+          "nodeLineageTag": "c74149c4-1ee8-4520-84d8-151e7eb19c14",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3551.9302749659164,
+            "y": 366.3608274709535
+          },
+          "nodeIndex": "Diccionario",
+          "nodeLineageTag": "75c284f4-39b3-4410-82ec-f189bfa2da88",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 79.553182037699813,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 405
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "fact_oee_diario",
+          "nodeLineageTag": "f7de7056-545a-4372-95fd-1c3ce277a1db",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 246,
+            "y": 0
+          },
+          "nodeIndex": "fact_pedidos",
+          "nodeLineageTag": "4c32b3fd-a4aa-4862-b19d-d5bc9c8ffa81",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 498,
+            "y": 2
+          },
+          "nodeIndex": "fact_produccion",
+          "nodeLineageTag": "49afeaf5-e42d-4699-aa9f-9100cac4337a",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 747,
+            "y": 0
+          },
+          "nodeIndex": "fact_secado",
+          "nodeLineageTag": "555fae34-9cfd-44a4-b7d5-c288a7c4f8df",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 993,
+            "y": 1
+          },
+          "nodeIndex": "fact_stock",
+          "nodeLineageTag": "0b2d124a-2ab3-4dbf-9079-5f42aab4de88",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 337
+          },
+          "nodeIndex": "fact_trazabilidad",
+          "nodeLineageTag": "aeda55f0-ad86-4ba8-8142-817c487dad80",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 249,
+            "y": 563
+          },
+          "nodeIndex": "fact_trozas",
+          "nodeLineageTag": "bc765bcd-d731-44ac-bdf4-9d7a51be2da5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 577,
+            "y": 708
+          },
+          "nodeIndex": "fsc_balance_mensual",
+          "nodeLineageTag": "e0474fb9-e4ee-4358-b25c-9ccd149b19be",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 955,
+            "y": 556
+          },
+          "nodeIndex": "dim_fecha",
+          "nodeLineageTag": "7737e4d8-c110-415d-b651-f4643cfe1328",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": -114,
+            "y": 874
+          },
+          "nodeIndex": "pred_rendimiento",
+          "nodeLineageTag": "caaad860-a40a-4bcf-803d-2dcd96c324b3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 968,
+            "y": 916
+          },
+          "nodeIndex": "reclamos_ia",
+          "nodeLineageTag": "8aa09ccc-1c7a-4b9f-9f83-0efba86b1862",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Fact_Vs_Date",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Fact_Vs_Date",
+  "defaultDiagram": "All tables"
+}

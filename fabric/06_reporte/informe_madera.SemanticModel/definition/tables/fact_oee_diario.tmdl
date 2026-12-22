@@ -1,0 +1,211 @@
+/// OEE por línea y día: disponibilidad, desempeño y calidad, con los minutos y volúmenes base.
+table fact_oee_diario
+	lineageTag: f7de7056-545a-4372-95fd-1c3ce277a1db
+
+	/// Línea de aserrado.
+	column linea
+		dataType: string
+		isHidden
+		lineageTag: 9d695af9-0307-4501-9183-9864fb3480b3
+		summarizeBy: none
+		sourceColumn: linea
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha.
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f11be1ff-7b48-4cb0-8254-06e32cf74a21
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Trozas procesadas en el día.
+	column trozas
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 17ccc8b8-5362-46f5-be1e-0292badbe6d8
+		summarizeBy: none
+		sourceColumn: trozas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen de trozas en m3.
+	column m3_trozas
+		dataType: double
+		lineageTag: 27543805-b4be-4d03-ac94-650b0d9e3ddd
+		summarizeBy: none
+		sourceColumn: m3_trozas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Volumen de tablas en m3.
+	column m3_tablas
+		dataType: double
+		isHidden
+		lineageTag: c375ee7d-2663-430a-b983-59cf2567e967
+		summarizeBy: none
+		sourceColumn: m3_tablas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Volumen de tablas en grados distintos de Industrial.
+	column m3_primera
+		dataType: double
+		isHidden
+		lineageTag: 4cc7a4af-9e96-46ab-b264-20ff7055bafc
+		summarizeBy: none
+		sourceColumn: m3_primera
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Valor de la producción del día.
+	column valor_usd
+		dataType: double
+		lineageTag: fb968ee6-4e74-413e-9c27-ae271576e966
+		summarizeBy: none
+		sourceColumn: valor_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Minutos de paradas planificadas.
+	column min_planificadas
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fccba8f-514b-4af0-bca1-be9b29e95e42
+		summarizeBy: none
+		sourceColumn: min_planificadas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutos de paradas no planificadas.
+	column min_no_planificadas
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09743ff2-f98b-4698-9095-89e86c2b7358
+		summarizeBy: none
+		sourceColumn: min_no_planificadas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Capacidad nominal de la línea en trozas por hora.
+	column trozas_hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 66739d67-a48b-4581-893a-cc2bfd22edb7
+		summarizeBy: none
+		sourceColumn: trozas_hora
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutos de 2 turnos de 480 menos paradas planificadas.
+	column min_disponibles
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c9627f3-0aae-440b-98d1-1eec34990cc0
+		summarizeBy: none
+		sourceColumn: min_disponibles
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutos disponibles menos paradas no planificadas.
+	column min_operativos
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d6affee2-d153-41d7-8f5a-6ac91c9545ff
+		summarizeBy: none
+		sourceColumn: min_operativos
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutos operativos / minutos disponibles (del día).
+	column disponibilidad
+		dataType: double
+		lineageTag: 62262784-ada8-43d2-9eb2-997dd0e02e13
+		summarizeBy: none
+		sourceColumn: disponibilidad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Trozas reales / trozas posibles a capacidad nominal, máximo 1 (del día).
+	column desempeno
+		dataType: double
+		lineageTag: ea7e7fa1-0bcd-4f1c-b11b-ec5e2ba34efd
+		summarizeBy: none
+		sourceColumn: desempeno
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// m3 de primera / m3 de tablas (del día).
+	column calidad
+		dataType: double
+		lineageTag: c36623e0-9242-401b-930a-d08da6ef4441
+		summarizeBy: none
+		sourceColumn: calidad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Disponibilidad x desempeño x calidad (del día). Para totales usar la medida OEE.
+	column oee
+		dataType: double
+		lineageTag: 95d41a2b-d941-4c8d-80b1-089db5b2e47f
+		summarizeBy: none
+		sourceColumn: oee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// m3 tablas / m3 trozas (del día).
+	column rendimiento
+		dataType: double
+		lineageTag: 25e0bd9c-3717-454c-a676-73e5ef03f9aa
+		summarizeBy: none
+		sourceColumn: rendimiento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Fecha AAAAMMDD para relacionar con dim_fecha (oculta).
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6127cc09-a9f1-409b-aa75-dcc0d844a2df
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_oee_diario = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_fact_oee_diario = Source{[Schema="dbo",Item="fact_oee_diario"]}[Data]
+				in
+				    dbo_fact_oee_diario
+

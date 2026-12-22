@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "e5c1cf35ce41d8e27f97",
+  "position": {
+    "x": 23.962264146357441,
+    "y": 164.736,
+    "z": 2000,
+    "height": 120,
+    "width": 298,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Alertas"
+                }
+              },
+              "queryRef": "Medidas.Alertas",
+              "nativeQueryRef": "Alertas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

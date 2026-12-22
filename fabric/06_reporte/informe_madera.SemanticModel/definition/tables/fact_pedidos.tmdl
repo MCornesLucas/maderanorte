@@ -1,0 +1,153 @@
+/// Pedidos de clientes: una fila por pedido, con estado y atraso.
+table fact_pedidos
+	lineageTag: 4c32b3fd-a4aa-4862-b19d-d5bc9c8ffa81
+
+	/// Identificador del pedido. Clave.
+	column pedido_id
+		dataType: string
+		lineageTag: 3b34a804-d063-421d-ae73-718cbc8be929
+		summarizeBy: none
+		sourceColumn: pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha del pedido.
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: fb7f331e-85d1-40f9-a8e7-1dff86fc79a0
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Cliente.
+	column cliente_id
+		dataType: string
+		isHidden
+		lineageTag: 1c818a28-1e0f-4aae-96cc-e5e09a108d78
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Producto pedido.
+	column producto_id
+		dataType: string
+		isHidden
+		lineageTag: f8917a0d-2a74-412b-85c3-73aada6c8de6
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen pedido en m3.
+	column volumen_m3
+		dataType: double
+		isHidden
+		lineageTag: 1c77814d-4906-41cf-b14e-57564d4e4c6b
+		summarizeBy: none
+		sourceColumn: volumen_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Fecha de embarque comprometida.
+	column fecha_prometida
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 09498790-aa68-4e63-a868-7200c4418133
+		summarizeBy: none
+		sourceColumn: fecha_prometida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Fecha real de embarque (vacía si no se embarcó).
+	column fecha_embarque
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: fe53a5c4-ba8e-49e6-a06b-03b54d0278a5
+		summarizeBy: none
+		sourceColumn: fecha_embarque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Contenedor asignado.
+	column contenedor_id
+		dataType: string
+		lineageTag: e77b2242-e186-42dc-8c8a-2e204e9ece34
+		summarizeBy: none
+		sourceColumn: contenedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Precio en USD por m3 aplicado al pedido.
+	column precio_lista
+		dataType: double
+		lineageTag: 9aedc657-3894-429b-9a6f-498f2c5362c6
+		summarizeBy: none
+		sourceColumn: precio_lista
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Valor del pedido: volumen x precio.
+	column valor_usd
+		dataType: double
+		isHidden
+		lineageTag: d5fab7d4-69ee-462b-b3a0-ceae6188b521
+		summarizeBy: none
+		sourceColumn: valor_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Estado: embarcado, atrasado o pendiente.
+	column estado
+		dataType: string
+		lineageTag: a905ee2f-a3f5-471d-a4fe-2286d7a713a3
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Días de embarque después de la fecha prometida (0 si fue a tiempo).
+	column dias_atraso
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 05811977-6f9a-4cdc-835a-21177fbf3a13
+		summarizeBy: none
+		sourceColumn: dias_atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha del pedido AAAAMMDD para relacionar con dim_fecha (oculta).
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1180ad37-99ff-45cc-96a7-b624a066da65
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_pedidos = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_fact_pedidos = Source{[Schema="dbo",Item="fact_pedidos"]}[Data]
+				in
+				    dbo_fact_pedidos
+

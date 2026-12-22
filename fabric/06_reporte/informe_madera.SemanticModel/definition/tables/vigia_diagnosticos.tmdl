@@ -1,0 +1,102 @@
+/// Diagnóstico diario del vigía redactado con IA (lh_control): resumen, a quién avisar y qué hacer.
+table vigia_diagnosticos
+	lineageTag: 8f992dde-258d-4746-83d7-8cfc71950e6d
+
+	/// Día controlado.
+	column fecha_control
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7527f907-82b5-4a67-84f1-2d4461a9cb44
+		summarizeBy: none
+		sourceColumn: fecha_control
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Cantidad de controles fallidos. Usar la medida Hallazgos vigía.
+	column hallazgos
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 4fc36412-046b-4197-90d5-4a0339be8e94
+		summarizeBy: none
+		sourceColumn: hallazgos
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Versión del prompt usado.
+	column version_prompt
+		dataType: string
+		lineageTag: 664cad92-9e53-4d4a-9166-17bb266a6919
+		summarizeBy: none
+		sourceColumn: version_prompt
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Título del diagnóstico.
+	column titulo
+		dataType: string
+		lineageTag: 6026527f-4284-490a-a676-4df0fcc49e51
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tipo de diagnóstico.
+	column tipo
+		dataType: string
+		lineageTag: fdb80675-61aa-4305-a64b-1015630404e5
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Resumen del diagnóstico.
+	column resumen
+		dataType: string
+		lineageTag: 788ab5a3-6e81-49b4-952c-fed1856cdfd0
+		summarizeBy: none
+		sourceColumn: resumen
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Área a la que hay que avisar.
+	column avisar_a
+		dataType: string
+		lineageTag: 15abe989-877e-454d-be1d-3a68f63d145e
+		summarizeBy: none
+		sourceColumn: avisar_a
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Acción sugerida.
+	column accion
+		dataType: string
+		lineageTag: a9ad1c7a-bb24-49b1-ac5b-a028d2f5f36e
+		summarizeBy: none
+		sourceColumn: accion
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Momento en que se grabó el diagnóstico.
+	column ts
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 068b89be-20ca-41a9-b5f0-38e5d9391282
+		summarizeBy: none
+		sourceColumn: ts
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vigia_diagnosticos = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatosControl),
+				    dbo_vigia_diagnosticos = Source{[Schema="dbo",Item="vigia_diagnosticos"]}[Data]
+				in
+				    dbo_vigia_diagnosticos
+
+	annotation PBI_ResultType = Table
+

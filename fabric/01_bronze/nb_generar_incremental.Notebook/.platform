@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_generar_incremental",
+    "description": "Cada día: agrega a Files/landing los archivos de los días hábiles que faltan (si simular_datos)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fc62766d-fc56-48b2-8d10-7dafee2ff8a8"
+  }
+}

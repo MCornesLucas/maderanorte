@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a341ec4300ae1a0c7b4a",
+  "position": {
+    "x": 1280.6637030974327,
+    "y": 162.72,
+    "z": 11000,
+    "height": 120,
+    "width": 298,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pedidos atrasados"
+                }
+              },
+              "queryRef": "Medidas.Pedidos atrasados",
+              "nativeQueryRef": "Pedidos atrasados"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

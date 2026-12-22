@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6dcbbbd0f472c9aff0b1",
+  "position": {
+    "x": 1155.2969837574003,
+    "y": 166.026,
+    "z": 11000,
+    "height": 120,
+    "width": 361,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Calidad"
+                }
+              },
+              "queryRef": "Medidas.Calidad",
+              "nativeQueryRef": "Calidad"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

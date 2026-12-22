@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "4369f088ccb51f531fbc",
+  "position": {
+    "x": 23.540603279706943,
+    "y": 163.52,
+    "z": 3000,
+    "height": 120,
+    "width": 253,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Trozas"
+                }
+              },
+              "queryRef": "Medidas.Trozas",
+              "nativeQueryRef": "Trozas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

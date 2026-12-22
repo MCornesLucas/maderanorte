@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "2317c3cbb844a0d7b1fc",
+  "position": {
+    "x": 778.29698376384215,
+    "y": 164.773,
+    "z": 6000,
+    "height": 120,
+    "width": 361,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Vapor t por m3"
+                }
+              },
+              "queryRef": "Medidas.Vapor t por m3",
+              "nativeQueryRef": "Vapor t por m3"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

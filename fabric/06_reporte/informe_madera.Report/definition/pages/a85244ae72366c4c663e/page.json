@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a85244ae72366c4c663e",
+  "displayName": "Portada",
+  "displayOption": "FitToWidth",
+  "height": 1128,
+  "width": 1920
+}

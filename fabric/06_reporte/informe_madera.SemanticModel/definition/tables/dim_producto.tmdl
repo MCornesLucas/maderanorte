@@ -1,0 +1,82 @@
+/// Productos de madera aserrada con su precio de lista vigente.
+table dim_producto
+	lineageTag: 6ae9e790-29d3-4571-b112-84de2d71a1a6
+
+	/// Código del producto. Clave.
+	column producto_id
+		dataType: string
+		isKey
+		lineageTag: 8cba036f-53f0-4250-b261-3f31f699ebd9
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["HIDE_FOREIGN_KEYS"]}
+
+	/// Descripción comercial: especie, medida y grado.
+	column descripcion
+		dataType: string
+		lineageTag: fe0ded40-223b-4e6c-ad9a-30153b74d230
+		summarizeBy: none
+		sourceColumn: descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Especie: eucalipto o pino.
+	column especie
+		dataType: string
+		lineageTag: ebf13ce1-652f-4834-abab-36ed9ac05183
+		summarizeBy: none
+		sourceColumn: especie
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Espesor de la tabla en milímetros.
+	column espesor_mm
+		dataType: int64
+		formatString: 0
+		lineageTag: f20efbe3-5df8-40f6-b0f6-6ef37e7af70d
+		summarizeBy: none
+		sourceColumn: espesor_mm
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ancho de la tabla en milímetros.
+	column ancho_mm
+		dataType: int64
+		formatString: 0
+		lineageTag: 88ca2fd0-0980-478b-93ff-a9604a1c2a40
+		summarizeBy: none
+		sourceColumn: ancho_mm
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grado de calidad (Clear, No.1, No.2, Industrial).
+	column grado
+		dataType: string
+		lineageTag: b3c9d90c-53fd-4691-ae79-6b3f1f9d9cc2
+		summarizeBy: none
+		sourceColumn: grado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Precio de lista vigente, en USD por m3.
+	column precio_usd_m3
+		dataType: int64
+		formatString: 0
+		lineageTag: b2b69d58-28a2-4ee4-8674-e09a93a7434b
+		summarizeBy: none
+		sourceColumn: precio_usd_m3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_producto = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_dim_producto = Source{[Schema="dbo",Item="dim_producto"]}[Data]
+				in
+				    dbo_dim_producto
+

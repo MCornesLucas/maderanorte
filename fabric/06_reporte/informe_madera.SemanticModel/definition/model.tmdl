@@ -1,0 +1,47 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-UY
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_fecha","alertas_ia","anomalias_secado","desvio_rendimiento_turno","dim_camara","dim_cliente","dim_producto","dim_rodal","eudr_contenedores","fact_oee_diario","fact_pedidos","fact_produccion","fact_secado","fact_stock","fact_trazabilidad","fact_trozas","fsc_balance_mensual","pred_rendimiento","reclamos_ia","dq_resultados","run_log","vigia_diagnosticos","ia_log","Servidor","BaseDatos","BaseDatosControl"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["AVOID_FLOATING_POINT_DATA_TYPES", "FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED", "RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE", "REDUCE_USAGE_OF_CALCULATED_TABLES", "ENSURE_TABLES_HAVE_RELATIONSHIPS", "ISAVAILABLEINMDX_FALSE_NONATTRIBUTE_COLUMNS", "MINIMIZE_POWER_QUERY_TRANSFORMATIONS", "REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES", "SNOWFLAKE_SCHEMA_ARCHITECTURE"]}
+
+ref table dim_fecha
+ref table alertas_ia
+ref table anomalias_secado
+ref table desvio_rendimiento_turno
+ref table dim_camara
+ref table dim_cliente
+ref table dim_producto
+ref table dim_rodal
+ref table eudr_contenedores
+ref table fact_oee_diario
+ref table fact_pedidos
+ref table fact_produccion
+ref table fact_secado
+ref table fact_stock
+ref table fact_trazabilidad
+ref table fact_trozas
+ref table fsc_balance_mensual
+ref table pred_rendimiento
+ref table reclamos_ia
+ref table dim_linea
+ref table Medidas
+ref table Diccionario
+ref table metas
+ref table dq_resultados
+ref table run_log
+ref table vigia_diagnosticos
+ref table ia_log
+
+ref cultureInfo en-US
+

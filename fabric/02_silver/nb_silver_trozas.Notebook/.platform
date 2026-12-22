@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_silver_trozas",
+    "description": "Silver: trozas y producción"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eb7bfa92-a5a4-53e7-9d40-e35d3c5841ca"
+  }
+}

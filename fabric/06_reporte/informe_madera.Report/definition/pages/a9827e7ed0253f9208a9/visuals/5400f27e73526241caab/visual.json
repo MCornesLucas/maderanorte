@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "5400f27e73526241caab",
+  "position": {
+    "x": 1594.6637030974327,
+    "y": 162.72,
+    "z": 12000,
+    "height": 120,
+    "width": 298,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "m3 en stock"
+                }
+              },
+              "queryRef": "Medidas.m3 en stock",
+              "nativeQueryRef": "m3 en stock"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

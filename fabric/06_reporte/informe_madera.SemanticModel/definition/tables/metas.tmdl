@@ -1,0 +1,39 @@
+/// Metas de los indicadores principales, por línea o para toda la planta. Tabla desconectada: la leen las medidas de la carpeta Metas. Para cambiar una meta, editar esta tabla.
+table metas
+	lineageTag: 4a23be56-189f-4c8b-a65d-22cb4bc03a93
+
+	/// Indicador al que aplica la meta (nombre de la medida).
+	column indicador
+		dataType: string
+		lineageTag: 0ed7ba73-60a7-4fb4-986a-184a056effc6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [indicador]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Línea (L1 o L2), o Planta si la meta es de toda la planta.
+	column linea
+		dataType: string
+		lineageTag: cf1356da-1dcc-4452-929f-bafb5f06161c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [linea]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Valor de la meta como fracción (0,55 = 55 %).
+	column valor
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7a1b7208-76b1-4295-954a-90788ba236a0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [valor]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition metas = calculated
+		mode: import
+		source = DATATABLE ( "indicador", STRING, "linea", STRING, "valor", DOUBLE, { { "Rendimiento %", "L1", 0.43 }, { "Rendimiento %", "L2", 0.5 }, { "OEE", "L1", 0.55 }, { "OEE", "L2", 0.55 }, { "% humedad en rango", "Planta", 0.85 }, { "% embarcados a tiempo", "Planta", 0.75 }, { "% contenedores completos", "Planta", 1.0 } } )
+

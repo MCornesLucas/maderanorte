@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_ia_alertas",
+    "description": "Alertas de planta redactadas con AI Functions"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2b7813b6-3b9c-536e-986c-7595ad8c79f2"
+  }
+}

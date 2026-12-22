@@ -1,0 +1,4 @@
+# Power BI: archivos locales que no van a Git
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix

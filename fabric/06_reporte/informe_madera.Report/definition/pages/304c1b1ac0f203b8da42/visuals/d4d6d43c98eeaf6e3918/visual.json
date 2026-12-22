@@ -1,0 +1,261 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d4d6d43c98eeaf6e3918",
+  "position": {
+    "x": 656,
+    "y": 708,
+    "z": 13000,
+    "height": 400,
+    "width": 1240,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "carga_id"
+                }
+              },
+              "queryRef": "anomalias_secado.carga_id",
+              "nativeQueryRef": "carga_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "camara_id"
+                }
+              },
+              "queryRef": "anomalias_secado.camara_id",
+              "nativeQueryRef": "camara_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "especie"
+                }
+              },
+              "queryRef": "anomalias_secado.especie",
+              "nativeQueryRef": "especie"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "espesor_mm"
+                }
+              },
+              "queryRef": "anomalias_secado.espesor_mm",
+              "nativeQueryRef": "espesor_mm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "fin"
+                }
+              },
+              "queryRef": "anomalias_secado.fin",
+              "nativeQueryRef": "fin"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "variable_principal"
+                }
+              },
+              "queryRef": "anomalias_secado.variable_principal",
+              "nativeQueryRef": "variable_principal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "valor"
+                }
+              },
+              "queryRef": "anomalias_secado.valor",
+              "nativeQueryRef": "valor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "mediana"
+                }
+              },
+              "queryRef": "anomalias_secado.mediana",
+              "nativeQueryRef": "mediana"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "desvio_z"
+                }
+              },
+              "queryRef": "anomalias_secado.desvio_z",
+              "nativeQueryRef": "desvio_z"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "anomalias_secado"
+                    }
+                  },
+                  "Property": "score"
+                }
+              },
+              "queryRef": "anomalias_secado.score",
+              "nativeQueryRef": "score"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "anomalias_secado"
+                  }
+                },
+                "Property": "score"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cargas anómalas (modelo de detección)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5f506cb263e38047a034",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "anomalias_secado"
+              }
+            },
+            "Property": "anomala"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "anomalias_secado",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "a"
+                          }
+                        },
+                        "Property": "anomala"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

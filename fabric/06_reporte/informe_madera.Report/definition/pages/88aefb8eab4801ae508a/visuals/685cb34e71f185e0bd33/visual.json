@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "685cb34e71f185e0bd33",
+  "position": {
+    "x": 23.913160342392263,
+    "y": 162.72,
+    "z": 2000,
+    "height": 120,
+    "width": 361,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Contenedores"
+                }
+              },
+              "queryRef": "Medidas.Contenedores",
+              "nativeQueryRef": "Contenedores"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

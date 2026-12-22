@@ -1,0 +1,101 @@
+/// Balance de volumen FSC por mes y especie: entrada de trozas, salida de tablas y volumen vendido.
+table fsc_balance_mensual
+	lineageTag: e0474fb9-e4ee-4358-b25c-9ccd149b19be
+
+	/// Año y mes AAAA-MM.
+	column anio_mes
+		dataType: string
+		lineageTag: 75248e64-7a48-4753-8dc4-31f6c9b8d774
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Especie.
+	column especie
+		dataType: string
+		lineageTag: 81a60988-c5a5-4d4b-ad92-f37f4006955e
+		summarizeBy: none
+		sourceColumn: especie
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen de trozas ingresado.
+	column m3_trozas
+		dataType: double
+		lineageTag: a848c14e-8d51-4f36-8744-681f394e1585
+		summarizeBy: none
+		sourceColumn: m3_trozas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Volumen de tablas producido.
+	column m3_tablas
+		dataType: double
+		isHidden
+		lineageTag: 614b842c-7662-42ce-92a6-a03dd11c7e79
+		summarizeBy: none
+		sourceColumn: m3_tablas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// m3 tablas / m3 trozas.
+	column factor_conversion
+		dataType: double
+		lineageTag: df03ee8d-007e-4f64-a689-2751862cb9ae
+		summarizeBy: none
+		sourceColumn: factor_conversion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Volumen embarcado como FSC.
+	column m3_vendidos_fsc
+		dataType: double
+		isHidden
+		lineageTag: 14d16022-1ab8-4c17-a9e6-43c1f7922916
+		summarizeBy: none
+		sourceColumn: m3_vendidos_fsc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Verdadero si lo vendido no supera lo producido.
+	column ok_volumen
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bb87541e-f376-4d59-9823-9882225dae50
+		summarizeBy: none
+		sourceColumn: ok_volumen
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Primer día del mes de anio_mes. Relación con dim_fecha (filtrar por mes, no por día).
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 0015e019-237f-4584-a798-4339589d15b1
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fsc_balance_mensual = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_fsc_balance_mensual = Source{[Schema="dbo",Item="fsc_balance_mensual"]}[Data],
+				    fecha = Table.AddColumn(dbo_fsc_balance_mensual, "fecha", each Date.FromText([anio_mes] & "-01"), type date)
+				in
+				    fecha
+

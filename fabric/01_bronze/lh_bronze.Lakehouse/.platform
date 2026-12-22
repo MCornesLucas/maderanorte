@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_bronze",
+    "description": "Bronze: archivos en Files/landing y tablas tal como llegan"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fe66371b-f08d-5c41-93c7-0b5cb28ccceb"
+  }
+}

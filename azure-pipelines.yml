@@ -1,0 +1,41 @@
+# CI de MaderaNorte: valida cada pull request a main y cada cambio en main.
+# No publica nada: PROD se publica con el deployment pipeline dp_maderanorte (DEV -> PROD) en Fabric.
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+stages:
+  - stage: Validar
+    jobs:
+      - job: python
+        displayName: Lint y tests de reglas de negocio
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.12"
+          - script: |
+              pip install -r requirements-dev.txt
+              ruff check src tests scripts
+              pytest -q
+            displayName: Lint y tests
+
+      - job: bpa
+        displayName: Best Practice Analyzer del modelo semántico
+        pool:
+          vmImage: windows-latest
+        steps:
+          - powershell: |
+              $te = "$(Agent.TempDirectory)\te2"
+              Invoke-WebRequest -Uri "https://github.com/TabularEditor/TabularEditor/releases/latest/download/TabularEditor.Portable.zip" -OutFile "$te.zip"
+              Expand-Archive "$te.zip" -DestinationPath $te
+              Invoke-WebRequest -Uri "https://raw.githubusercontent.com/microsoft/Analysis-Services/master/BestPracticeRules/BPARules.json" -OutFile "$te\BPARules.json"
+              $modelo = "$(Build.SourcesDirectory)\fabric\06_reporte\informe_madera.SemanticModel\definition"
+              & "$te\TabularEditor.exe" "$modelo" -A "$te\BPARules.json" -V | Out-Default
+              exit $LASTEXITCODE
+            displayName: Analizar el modelo con las reglas de Microsoft

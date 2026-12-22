@@ -1,0 +1,129 @@
+relationship 04c06f95-4379-43fe-85a1-53703cc19b33
+	fromColumn: fact_trozas.fecha_key
+	toColumn: dim_fecha.fecha_key
+
+relationship f681ecf2-a145-4fb6-82e7-810a3cb4fad6
+	fromColumn: fact_oee_diario.fecha_key
+	toColumn: dim_fecha.fecha_key
+
+relationship 04998d5b-163c-4a30-8570-6992ca7464f7
+	fromColumn: fact_pedidos.fecha_key
+	toColumn: dim_fecha.fecha_key
+
+relationship 69226fbe-7016-4fca-9709-37e221e6f26f
+	fromColumn: fact_secado.fecha_key
+	toColumn: dim_fecha.fecha_key
+
+relationship 176ab956-df0f-4be8-8d5c-94a7644975d6
+	fromColumn: fact_produccion.fecha
+	toColumn: dim_fecha.fecha
+
+relationship 89ab3c17-4329-4c38-bd66-30f665b924ef
+	fromColumn: desvio_rendimiento_turno.fecha
+	toColumn: dim_fecha.fecha
+
+relationship 264504c1-13c4-451e-83ce-59e701988a0e
+	fromColumn: reclamos_ia.fecha
+	toColumn: dim_fecha.fecha
+
+relationship d2c8e316-eb35-4306-9e79-9bb2cedcfc83
+	fromColumn: alertas_ia.fecha_proceso
+	toColumn: dim_fecha.fecha
+
+relationship c5e839af-5270-421a-9149-f3df40ab6a1d
+	fromColumn: fact_trozas.linea
+	toColumn: dim_linea.linea
+
+relationship c1b16414-bfea-43c4-bc76-61e8556d8db7
+	fromColumn: fact_oee_diario.linea
+	toColumn: dim_linea.linea
+
+relationship 9ecacd26-6deb-4cb9-a5da-55b9a0153697
+	fromColumn: desvio_rendimiento_turno.linea
+	toColumn: dim_linea.linea
+
+relationship f953ffc2-d3a5-401f-a47b-aef25c57138b
+	fromColumn: fact_produccion.linea
+	toColumn: dim_linea.linea
+
+relationship cf571c96-ee86-4780-ab88-3f54b564350c
+	fromColumn: fact_trazabilidad.linea
+	toColumn: dim_linea.linea
+
+relationship b5c01f1c-354f-4bbc-88fa-09a697afb5d4
+	fromColumn: fact_trozas.rodal_id
+	toColumn: dim_rodal.rodal_id
+
+relationship a12ce79a-544f-44aa-9fea-c999cc6d2ad9
+	fromColumn: fact_trazabilidad.rodal_id
+	toColumn: dim_rodal.rodal_id
+
+relationship 2ca5a7fd-f93a-4f29-afcf-40d5e6dc2ed2
+	fromColumn: fact_produccion.producto_id
+	toColumn: dim_producto.producto_id
+
+relationship 7f185155-1301-484e-bad3-a73a66a11ecd
+	fromColumn: fact_pedidos.producto_id
+	toColumn: dim_producto.producto_id
+
+relationship 6cbb4ee0-eb83-4690-84c9-c2dd4cedb5b7
+	fromColumn: fact_stock.producto_id
+	toColumn: dim_producto.producto_id
+
+relationship 2c92328b-4d93-487d-8482-62a85d4fd0f5
+	fromColumn: fact_trazabilidad.producto_id
+	toColumn: dim_producto.producto_id
+
+relationship 8dbdfd58-8dc2-4942-ae3f-ee7fc9ed05e0
+	fromColumn: fact_pedidos.cliente_id
+	toColumn: dim_cliente.cliente_id
+
+relationship a88f394f-f75f-4d59-ae52-7f8523af87ff
+	fromColumn: eudr_contenedores.cliente_id
+	toColumn: dim_cliente.cliente_id
+
+relationship a6ccbbbe-1dd8-4ca2-b81e-f6c72671c83c
+	fromColumn: fact_trazabilidad.cliente_id
+	toColumn: dim_cliente.cliente_id
+
+relationship 4ef6c9e3-4b26-4811-8f36-a7c3fb325f5f
+	fromColumn: reclamos_ia.cliente_id
+	toColumn: dim_cliente.cliente_id
+
+relationship 51692eec-b22f-4537-8d26-77ef6bcec018
+	fromColumn: fact_secado.camara_id
+	toColumn: dim_camara.camara_id
+
+relationship dede3d6b-6189-40de-a41b-68f610c9e3e9
+	fromColumn: anomalias_secado.camara_id
+	toColumn: dim_camara.camara_id
+
+relationship 641ad3bb-1fec-4e1c-aef4-b744dd62f5f7
+	fromColumn: pred_rendimiento.troza_id
+	toColumn: fact_trozas.troza_id
+
+relationship 8fef7b0a-60ec-4e52-86b3-4cce089419a5
+	fromColumn: fact_trazabilidad.fecha_embarque
+	toColumn: dim_fecha.fecha
+
+relationship 5a3479d0-fb34-4720-9f39-6a76d2f4a3b1
+	isActive: false
+	fromColumn: fact_trazabilidad.fecha_produccion
+	toColumn: dim_fecha.fecha
+
+relationship c22456ce-2ed4-40dc-9f74-18977aace5ae
+	fromColumn: fact_stock.mas_antiguo
+	toColumn: dim_fecha.fecha
+
+relationship 250dad59-cfb7-4814-9308-c51ec2d4e418
+	fromColumn: eudr_contenedores.fecha_embarque
+	toColumn: dim_fecha.fecha
+
+relationship bc4f4a95-5d49-420b-b367-8b0825d355cc
+	fromColumn: fsc_balance_mensual.fecha
+	toColumn: dim_fecha.fecha
+
+relationship 63b48fa3-4978-4719-893e-75fc4bdd9b43
+	fromColumn: anomalias_secado.fecha_fin
+	toColumn: dim_fecha.fecha
+

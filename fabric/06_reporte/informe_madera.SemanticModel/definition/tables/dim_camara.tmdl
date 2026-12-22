@@ -1,0 +1,44 @@
+/// Cámaras de secado.
+table dim_camara
+	lineageTag: a21f0753-d86a-448e-9ba5-dbc88fdfc297
+
+	/// Código de la cámara (K01 a K12). Clave.
+	column camara_id
+		dataType: string
+		isKey
+		lineageTag: 233a2de7-30c8-4935-be4d-ecf41ecab3f5
+		summarizeBy: none
+		sourceColumn: camara_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["HIDE_FOREIGN_KEYS"]}
+
+	/// Capacidad nominal de carga en m3.
+	column capacidad_m3
+		dataType: int64
+		formatString: 0
+		lineageTag: 1adf9358-fe16-4adc-867b-bd9a72b90968
+		summarizeBy: none
+		sourceColumn: capacidad_m3
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tecnología de secado: vapor o deshumidificación.
+	column tipo
+		dataType: string
+		lineageTag: 066d7ce0-09a7-4a7a-a2a1-eca209f41da7
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_camara = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_dim_camara = Source{[Schema="dbo",Item="dim_camara"]}[Data]
+				in
+				    dbo_dim_camara
+

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_gold",
+    "description": "Gold: dimensiones, hechos, modelos e IA"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "40a2ef08-8892-54d6-9fe7-f5140e1433ab"
+  }
+}

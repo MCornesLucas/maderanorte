@@ -1,0 +1,131 @@
+/// Reclamos de clientes clasificados con IA: defecto, gravedad, área y respuesta sugerida.
+table reclamos_ia
+	lineageTag: 8aa09ccc-1c7a-4b9f-9f83-0efba86b1862
+
+	/// Identificador del reclamo. Clave.
+	column reclamo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f2d7943b-90ce-42cd-9b91-7d5f9f9fd5fc
+		summarizeBy: none
+		sourceColumn: reclamo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha del reclamo.
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 8d72fe46-02e3-429a-b738-02bc0ab69601
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Cliente.
+	column cliente_id
+		dataType: string
+		isHidden
+		lineageTag: ba390b69-2631-426d-bcd4-41d5362c99aa
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// País del cliente.
+	column pais
+		dataType: string
+		lineageTag: 4baf2d44-a135-47c2-99cc-50b5bf839bc8
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mercado del cliente.
+	column mercado
+		dataType: string
+		lineageTag: e82b512f-31d8-4e33-9016-54ed9e3d45ca
+		summarizeBy: none
+		sourceColumn: mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pedido reclamado.
+	column pedido_id
+		dataType: string
+		lineageTag: b9bc1d11-34a4-4ef7-8a35-2f87a847f74a
+		summarizeBy: none
+		sourceColumn: pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Texto original del reclamo.
+	column texto
+		dataType: string
+		lineageTag: f5dece4f-772d-4f3e-b7a5-54e19e9289a2
+		summarizeBy: none
+		sourceColumn: texto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tipo de defecto clasificado por la IA.
+	column defecto
+		dataType: string
+		lineageTag: a4f4881f-997c-45d4-b51d-53a048d19c27
+		summarizeBy: none
+		sourceColumn: defecto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Gravedad: alta, media o baja.
+	column gravedad
+		dataType: string
+		lineageTag: 33532045-0088-4fb1-9286-2cd46adb501a
+		summarizeBy: none
+		sourceColumn: gravedad
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Área de la planta que debe revisar la causa.
+	column area
+		dataType: string
+		lineageTag: 8c6e24d0-fcd3-4a7d-9ca4-a11f99a97979
+		summarizeBy: none
+		sourceColumn: area
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Respuesta sugerida en el idioma del cliente.
+	column respuesta
+		dataType: string
+		lineageTag: a5fc7161-0cb5-4185-956c-4c174cefdc0f
+		summarizeBy: none
+		sourceColumn: respuesta
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha y hora de procesamiento (oculta).
+	column procesado_ts
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 09a27950-3f8f-49ab-ab03-d9992f7efa08
+		summarizeBy: none
+		sourceColumn: procesado_ts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["UNNECESSARY_COLUMNS"]}
+
+	partition reclamos_ia = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_reclamos_ia = Source{[Schema="dbo",Item="reclamos_ia"]}[Data]
+				in
+				    dbo_reclamos_ia
+
