@@ -15,7 +15,7 @@
 # Asocia a cada notebook el lakehouse de su capa como lakehouse por defecto.
 # Después: Source control → Commit, para que Git guarde la asociación (parameter.yml la adapta a PROD).
 CAPAS = {
-    "lh_bronze": ["nb_generar_datos", "nb_bronze_archivos"],
+    "lh_bronze": ["nb_generar_datos", "nb_generar_incremental", "nb_bronze_archivos"],
     "lh_silver": ["nb_silver_maestros", "nb_silver_trozas", "nb_silver_operacion"],
     "lh_gold": ["nb_gold_modelo", "nb_gold_eudr_fsc", "nb_ds_rendimiento", "nb_ds_anomalias_secado",
                 "nb_ia_alertas", "nb_ia_reclamos", "nb_orquestador"],
