@@ -139,9 +139,9 @@ sql_id = sql.loc[sql["Display Name"] == "lh_gold", "Id"].iloc[0]
 r = cliente.post(f"/v1/workspaces/{ws_id}/sqlEndpoints/{sql_id}/refreshMetadata", json={})
 print("sync SQL endpoint:", r.status_code)
 if r.status_code == 200:                       # respuesta inmediata con el estado de cada tabla
-    fallas = [t["tableName"] for t in r.json().get("value", []) if t.get("status") != "Success"]
-    if fallas:
-        raise RuntimeError(f"No se sincronizaron estas tablas del SQL endpoint: {fallas}")
+    sin_sync = [t["tableName"] for t in r.json().get("value", []) if t.get("status") != "Success"]
+    if sin_sync:
+        raise RuntimeError(f"No se sincronizaron estas tablas del SQL endpoint: {sin_sync}")
 elif r.status_code == 202:                       # operación larga: esperar a que termine
     url = r.headers.get("Location")
     for _ in range(60):

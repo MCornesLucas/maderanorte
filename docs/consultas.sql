@@ -24,7 +24,7 @@ ORDER BY fecha, turno;
 -- Contenedores a la UE con geolocalización incompleta (EUDR)
 SELECT contenedor_id, pais, pedido_id, rodales_sin_poligono, area_ha
 FROM lh_gold.dbo.eudr_contenedores
-WHERE completo = 0
+WHERE completo = 'Incompleto'
 ORDER BY contenedor_id;
 
 -- Cargas de secado raras (Apéndice E; falla sembrada en K07, 15/10 al 20/11/2026)

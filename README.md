@@ -5,7 +5,9 @@ machine learning, IA y control de calidad de datos, publicada con DEV, PROD y CI
 
 > La empresa es ficticia y los datos se generan dentro del proyecto. No son datos de ninguna empresa real.
 
-![Página Resumen del informe](docs/img/resumen.png)
+### ▶ [Abrir el informe interactivo](https://app.powerbi.com/view?r=eyJrIjoiMmQwMjFkYmYtNWRiZi00MDVhLTk3NWYtZjg4Y2JkMjE2MjlmIiwidCI6IjA1ZGU0MTBjLWYxM2EtNGJhYi05YWNhLWQ3NDc3ZDE2MDA1YiIsImMiOjR9)
+
+[![Página Resumen del informe](docs/img/resumen.png)](https://app.powerbi.com/view?r=eyJrIjoiMmQwMjFkYmYtNWRiZi00MDVhLTk3NWYtZjg4Y2JkMjE2MjlmIiwidCI6IjA1ZGU0MTBjLWYxM2EtNGJhYi05YWNhLWQ3NDc3ZDE2MDA1YiIsImMiOjR9)
 
 ## El problema
 
