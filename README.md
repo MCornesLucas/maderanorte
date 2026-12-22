@@ -1,124 +1,103 @@
-# MaderaNorte en Microsoft Fabric
+# MaderaNorte: analítica de un aserradero en Microsoft Fabric
 
-Proyecto completo del manual *Fabric, Python y SQL – Industria de la madera*: aserradero ficticio en
-Rivera, datos generados dentro de Fabric, medallion, modelos, IA, vigía de calidad y CI/CD a PROD.
+Prueba de concepto de punta a punta: desde los archivos de planta hasta un informe Power BI con modelos de
+machine learning, IA y control de calidad de datos, publicada con DEV, PROD y CI/CD.
 
-## Qué hay en el repo
+> La empresa es ficticia y los datos se generan dentro del proyecto. No son datos de ninguna empresa real.
 
-| Carpeta / archivo | Contenido |
-|---|---|
-| `fabric/` | Ítems de Fabric en carpetas por capa: 4 lakehouses, `vl_madera`, 19 notebooks y `pl_diario` |
-| `fabric/parameter.yml` | Cambios de DEV a PROD para fabric-cicd |
-| `src/`, `tests/` | Reglas de negocio puras y sus tests |
-| `scripts/deploy.py`, `azure-pipelines.yml` | Publicación en PROD desde Azure DevOps |
-| `docs/` | Consultas de control y Data Agent |
-| `opcional/` | Tiempo real (cap. 14) y revisión de PR con Claude (Apéndice C) |
-| `CLAUDE.md` | Contexto y reglas para Claude Code y para la revisión de código |
+![Página Resumen del informe](docs/img/resumen.png)
 
-## Estructura medallion
+## El problema
 
-| Carpeta del workspace | Lakehouse | Notebooks |
-|---|---|---|
-| `01_bronze` | `lh_bronze`: `Files/landing` y tablas tal como llegan | `nb_generar_datos`, `nb_bronze_archivos` |
-| `02_silver` | `lh_silver`: tablas limpias, sin duplicados, SCD2 | `nb_silver_maestros`, `nb_silver_trozas`, `nb_silver_operacion` |
-| `03_gold` | `lh_gold`: dimensiones, hechos, modelos e IA | `nb_gold_*`, `nb_ds_*`, `nb_ia_*` |
-| `04_control` | `lh_control`: log de corridas, errores de calidad, vigía, uso de IA | `nb_ctl_vigia`, `nb_ctl_semanal`, `nb_ctl_salud` |
-| `05_orquestacion` | | `nb_orquestador`, `pl_diario` |
-| `00_config` | | `nb_00_configurar`, `nb_utils`, `nb_lib_*`, `vl_madera` |
+Un aserradero exportador tiene dos líneas (eucalipto y pino) y 12 cámaras de secado. La gerencia necesita saber:
 
-El código nombra las tablas `<lakehouse>.<tabla>` (por ejemplo `lh_silver.trozas`), así cada notebook lee
-y escribe en la capa que corresponde sin depender de su lakehouse por defecto.
+- si el **rendimiento** de cada turno es bajo por la operación o por la materia prima que entró;
+- qué **cámaras de secado** se están comportando raro;
+- qué **pedidos** van a salir tarde;
+- qué **contenedores a la Unión Europea** no cumplen con la geolocalización que exige la EUDR;
+- si puede **confiar en los datos** de hoy.
 
-## Flujo diario
+## Arquitectura
 
-`pl_diario` → `nb_orquestador`, que corre todo en **una sola sesión Spark** (runMultiple):
-
-bronze (8 orígenes) → silver → gold → rendimiento (LightGBM) + EUDR/FSC + anomalías de secado
-(Apéndice E) → alertas y reclamos con IA → vigía (Apéndice D) → mantenimiento (lunes) → `nb_ctl_salud`.
-
-Si algo falla, falla el pipeline y avisa (paso 7).
-
-## Paso a paso
-
-### 1. Azure: capacidad
-1. Portal de Azure → **Microsoft Fabric** → **Create**: grupo `rg-maderanorte`, nombre `capmaderanorte`,
-   región **Brazil South**, tamaño **F2**, administrador: tu cuenta.
-2. Pausarla siempre que no se use (**Pause** en el recurso). Pausada no cobra cómputo.
-
-### 2. Fabric: configuración del tenant
-**Admin portal → Tenant settings**, habilitar:
-- *Users can create Fabric items*
-- *Users can use Copilot and other features powered by Azure OpenAI* (AI Functions)
-- Si la IA da error de región: *Data sent to Azure OpenAI can be processed outside your capacity's
-  geographic region*
-- *Users can synchronize workspace items with their Git repositories*
-- *Service principals can use Fabric APIs* (para el paso 9)
-
-### 3. Workspaces
-Crear `ws_madera_dev` y `ws_madera_prod`, ambos con la capacidad `capmaderanorte`
-(*Workspace settings → License info*).
-
-### 4. Conectar DEV a Git
-`ws_madera_dev` → *Workspace settings → Git integration → Azure DevOps*:
-organización `<tu-organización>`, proyecto `MaderaNorte`, repo `MaderaNorte`, rama `main`,
-**Git folder `fabric`** → **Connect and sync**. Se crean el lakehouse, la Variable Library,
-los notebooks y el pipeline.
-
-### 5. Asociar los lakehouses (una vez)
-1. Abrir `nb_00_configurar` → **Run all** (unos 10 minutos). Asocia a cada notebook el lakehouse de su capa.
-2. **Source control → Commit** con el mensaje "Asociar lakehouses".
-
-### 6. Datos y primera corrida
-1. `nb_generar_datos` → **Run all** (unos minutos): ~160 000 trozas del 05/01/2026 a ayer.
-2. `pl_diario` → **Run**. La primera vez entrena el modelo.
-3. Revisar con `docs/consultas.sql` en el SQL analytics endpoint de `lh_gold`.
-
-Resultados esperados: desvío de L1 de unos −7 puntos del 16 al 21/11; K07 entre las cargas de secado
-raras; contenedores a la UE con R041 y R052 sin polígono; el vigía en "Sin observaciones".
-
-### 7. Aviso de error y horario (opcional, con la capacidad encendida)
-1. En `pl_diario`: agregar una actividad **Teams** (o **Office 365 Outlook**) conectada con
-   **On fail** a `nb_orquestador`. Mensaje:
-   `Falló @{pipeline().PipelineName}: @{activity('nb_orquestador').error.message}`
-2. **Schedule**: lunes a sábado 06:30, (UTC-03:00) Montevideo.
-3. Commit. Sin schedule, el pipeline solo corre cuando lo ejecutás.
-
-### 8. Apagar
-Pausar `capmaderanorte` en Azure. El presupuesto `presupuesto-mensual` avisa al 50/80/100 % de USD 30.
-
-### 9. CI/CD a PROD
-1. **Entra ID → App registrations → New**: `sp-maderanorte-cicd`. Crear un secreto
-   (*Certificates & secrets*) y copiarlo.
-2. Agregar `sp-maderanorte-cicd` como **Admin** de `ws_madera_prod` (*Manage access*).
-3. Azure DevOps → **Pipelines → Library → + Variable group** `maderanorte-cicd`:
-   `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` (candado: secreto) y
-   `WORKSPACE_ID_PROD` (el GUID de la URL de `ws_madera_prod`).
-4. **Pipelines → Environments → New** `maderanorte-prod` → *Approvals and checks* → aprobación tuya.
-5. **Pipelines → New pipeline → Azure Repos Git → MaderaNorte → Existing YAML** → `/azure-pipelines.yml`.
-6. Cada cambio en `main`: tests → aprobación → publicación en `ws_madera_prod`.
-7. En PROD, la primera vez: `nb_generar_datos` → Run all, y `pl_diario` → Run.
-
-Si en PROD un notebook queda sin lakehouse, correr ahí `nb_00_configurar` (pasa si se publicó antes
-del commit del paso 5).
-
-## Opcionales
-- **Data Agent**: `docs/data_agent.md`.
-- **Tiempo real** (cap. 14): Eventhouse `eh_madera` + Eventstream `es_planta`, scripts en
-  `opcional/tiempo_real/`. Consume capacidad mientras recibe eventos.
-- **Revisión de PR con Claude** (Apéndice C): `opcional/revision_claude/revision-claude.yml`. Necesita una
-  clave de la API de Anthropic, o Claude en Microsoft Foundry.
-- **Informe Power BI**: documento aparte (Import desde el SQL endpoint).
-
-## Diferencias con el manual
-- Orquestación con `runMultiple` en un solo notebook, en vez de `pl_master` + actividades sueltas:
-  una sola sesión Spark, menos capacidad.
-- IA solo con AI Functions (gpt-5-mini integrado): sin Azure OpenAI, Key Vault ni claves.
-  `ia_habilitada = false` en `vl_madera` apaga las llamadas.
-- Sin Environment propio: LightGBM, scikit-learn y MLflow vienen en el runtime de Fabric.
-
-## Desarrollo local
-```bash
-pip install -r requirements-dev.txt
-pytest -q
-ruff check src tests scripts
+```mermaid
+flowchart LR
+  A[Archivos de planta<br/>8 orígenes] --> B[(lh_bronze)]
+  B --> C[(lh_silver<br/>limpieza, MERGE, SCD2)]
+  C --> D[(lh_gold<br/>modelo estrella)]
+  D --> E[LightGBM e<br/>Isolation Forest]
+  D --> F[AI Functions<br/>alertas y reclamos]
+  E --> D
+  F --> D
+  D --> G[Modelo semántico<br/>Import]
+  G --> H[Informe Power BI]
+  D --> I[Data Agent]
+  J[(lh_control<br/>corridas, calidad, vigía)] --> G
+  J --> I
 ```
+
+`pl_diario` ejecuta `nb_orquestador`, que corre todo el proceso en una sola sesión de Spark. Si algo falla, manda un correo.
+
+| Capa | Contenido |
+|---|---|
+| `lh_bronze` | Datos tal como llegan |
+| `lh_silver` | Datos limpios, sin duplicados, con historia de los maestros |
+| `lh_gold` | Dimensiones, hechos y resultados de los modelos y la IA |
+| `lh_control` | Corridas, errores de calidad, controles del vigía y uso de la IA |
+
+## El informe
+
+Proyecto PBIP con 27 tablas, 32 relaciones y 112 medidas DAX. Tiene 9 páginas principales, 3 de detalle
+(drill through) y un tooltip. Incluye un diccionario de datos dentro del modelo.
+
+**Producción y rendimiento.** Compara el rendimiento real con el que el modelo esperaba para esas trozas. En noviembre
+la línea L1 cae y el modelo no: el problema es de operación, no de materia prima.
+
+![Producción y rendimiento](docs/img/produccion.png)
+
+**EUDR y FSC.** Muestra qué contenedores no pueden declararse y qué rodales lo causan.
+
+![EUDR y FSC](docs/img/eudr.png)
+
+**Calidad de datos.** Controles diarios que separan las fallas del origen de las fallas del proceso.
+
+![Calidad de datos](docs/img/calidad.png)
+
+## La IA, en dos niveles
+
+**En la solución**
+- **LightGBM** estima el rendimiento esperado de cada troza. **Isolation Forest** marca cargas de secado anómalas.
+- **AI Functions de Fabric** redactan alertas, clasifican reclamos y proponen la respuesta en el idioma del cliente.
+  Las reglas deciden qué es una alerta; la IA no calcula volúmenes ni montos.
+- **Vigía**: cuando un control falla, la IA redacta un diagnóstico con la evidencia.
+- **Data Agent** para preguntar en lenguaje natural sobre `lh_gold` y `lh_control`.
+
+![Alertas y reclamos con IA](docs/img/ia.png)
+
+**En el desarrollo**
+- Notebooks, modelo semántico, informe y documentación hechos con **Claude**, con el servidor MCP de Power BI y VS Code.
+- `CLAUDE.md` fija la arquitectura, las convenciones y las reglas de revisión que la IA tiene que respetar.
+
+## CI/CD
+
+- Una rama por cambio y pull request a `main`.
+- El CI corre lint, tests y **Best Practice Analyzer** sobre el modelo semántico. Si algo falla, no se puede mergear.
+- PROD se publica con un deployment pipeline de Fabric (DEV → PROD).
+
+El desarrollo se hizo en Azure DevOps. Este repo es la copia pública, sin IDs de workspace, servidores ni credenciales.
+
+## Estructura del repo
+
+| Carpeta | Contenido |
+|---|---|
+| `fabric/` | Lakehouses, 21 notebooks, pipeline, informe, modelo semántico y Data Agent |
+| `src/`, `tests/` | Reglas de negocio en Python puro y sus tests |
+| `docs/` | [Instalación](docs/instalacion.md), [ramas y pull requests](docs/ramas_y_pr.md), [Data Agent](docs/data_agent.md), SQL de control y enmascaramiento |
+| `opcional/` | Tiempo real (Eventstream y KQL) y revisión de pull requests con Claude |
+
+## Tecnologías
+
+Microsoft Fabric · Power BI (DAX, TMDL, PBIP) · PySpark · Delta Lake · SQL · Python · MLflow · Azure DevOps · Git
+
+## Autor
+
+**Marcelo Cornes Lucas** · BI y datos · Rivera, Uruguay · [LinkedIn](https://www.linkedin.com/in/lic-marcelo-cornes-lucas)
