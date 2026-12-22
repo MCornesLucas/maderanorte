@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "403fde08ac152ddd0815",
+  "displayName": "Producción y rendimiento",
+  "displayOption": "FitToWidth",
+  "height": 1128,
+  "width": 1920,
+  "visibility": "HiddenInViewMode"
+}

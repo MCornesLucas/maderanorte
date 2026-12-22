@@ -1,0 +1,149 @@
+/// Alertas de planta generadas por reglas y redactadas con IA (Fabric AI Functions).
+table alertas_ia
+	lineageTag: fbbd7682-02c5-4891-85f2-8f9aa0cf8a21
+
+	/// Fecha de generación.
+	column fecha_proceso
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 049160a6-03ff-4bce-9145-53da51fc21b6
+		summarizeBy: none
+		sourceColumn: fecha_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Clave de caché de la alerta (oculta).
+	column clave
+		dataType: string
+		isHidden
+		lineageTag: 44173e20-d25a-4abc-a30a-892235309737
+		summarizeBy: none
+		sourceColumn: clave
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["UNNECESSARY_COLUMNS"]}
+
+	/// Tipo: rendimiento, secado, pedido o eudr.
+	column tipo
+		dataType: string
+		lineageTag: 3546d976-64f6-4b10-a277-3d634d88aed4
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Línea, cámara, pedido o contenedor afectado.
+	column objeto
+		dataType: string
+		lineageTag: 3216aed3-822e-445e-891e-ec6c6899581a
+		summarizeBy: none
+		sourceColumn: objeto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Impacto económico estimado.
+	column importe_usd
+		dataType: double
+		lineageTag: 8ae4d07a-1521-406d-87af-50265ff9e55a
+		summarizeBy: none
+		sourceColumn: importe_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Datos de la regla en JSON (oculta).
+	column datos
+		dataType: string
+		isHidden
+		lineageTag: a77f9b93-6e58-4bd5-9335-4dc7722193e9
+		summarizeBy: none
+		sourceColumn: datos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["UNNECESSARY_COLUMNS"]}
+
+	/// Prioridad asignada: alta, media o baja.
+	column prioridad
+		dataType: string
+		lineageTag: 2058af5d-be0f-48ec-9a13-58366b47c0a8
+		summarizeBy: none
+		sourceColumn: prioridad
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Título de la alerta.
+	column titulo
+		dataType: string
+		lineageTag: 5a9ddace-0c17-4f96-8163-e9418010da5c
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Acción sugerida.
+	column accion
+		dataType: string
+		lineageTag: 43dcfe64-6a5f-4cf8-8099-5ed0c32a3547
+		summarizeBy: none
+		sourceColumn: accion
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mensaje para el responsable.
+	column mensaje
+		dataType: string
+		lineageTag: 1eb0fbfd-1fcb-4cfd-97ff-f68ee194b027
+		summarizeBy: none
+		sourceColumn: mensaje
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Por qué se asignó esa prioridad.
+	column justificacion
+		dataType: string
+		lineageTag: 168b9359-089e-4646-a996-c0201dd101be
+		summarizeBy: none
+		sourceColumn: justificacion
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Verdadero si la IA respondió sin error (oculta).
+	column ok
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5d17f269-1d88-4d1d-b0e9-f07cf503eee8
+		summarizeBy: none
+		sourceColumn: ok
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["UNNECESSARY_COLUMNS"]}
+
+	/// Error de la llamada a la IA (oculta).
+	column error
+		dataType: string
+		isHidden
+		lineageTag: f21ae939-7aee-496a-903c-50c4a1d1da38
+		summarizeBy: none
+		sourceColumn: error
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["UNNECESSARY_COLUMNS"]}
+
+	partition alertas_ia = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_alertas_ia = Source{[Schema="dbo",Item="alertas_ia"]}[Data]
+				in
+				    dbo_alertas_ia
+

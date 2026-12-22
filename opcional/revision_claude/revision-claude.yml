@@ -1,0 +1,44 @@
+trigger: none                       # la dispara la política de rama, no los commits
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    fetchDepth: 0
+
+  - task: NodeTool@0
+    inputs:
+      versionSpec: "22.x"
+
+  - script: npm install -g @anthropic-ai/claude-code
+    displayName: Instalar Claude Code
+
+  - script: |
+      set -euo pipefail
+      DESTINO="${SYSTEM_PULLREQUEST_TARGETBRANCH#refs/heads/}"
+      git diff --unified=3 "origin/$DESTINO...HEAD" -- '*.py' '*.sql' '*.json' '*.yml' > cambios.diff
+      if [ ! -s cambios.diff ]; then echo "Sin observaciones" > revision.md; exit 0; fi
+      claude -p "Revisá cambios.diff con las reglas de CLAUDE.md. Devolvé solo los hallazgos." \
+        --allowedTools "Read" --max-turns 3 --max-budget-usd 0.50 --output-format text > revision.md
+    displayName: Revisión con Claude
+    env:
+      ANTHROPIC_API_KEY: $(ANTHROPIC_API_KEY)
+
+  - script: |
+      python3 - <<'EOF'
+      import json, os, urllib.request
+      texto = open("revision.md", encoding="utf-8").read().strip() or "Sin observaciones"
+      e = os.environ
+      url = (f"{e['SYSTEM_COLLECTIONURI']}{e['SYSTEM_TEAMPROJECT']}/_apis/git/repositories/"
+             f"{e['BUILD_REPOSITORY_ID']}/pullRequests/{e['SYSTEM_PULLREQUEST_PULLREQUESTID']}"
+             "/threads?api-version=7.1")
+      cuerpo = json.dumps({"comments": [{"content": "**Revisión Claude**\n\n" + texto,
+                                         "commentType": 1}], "status": 1}).encode()
+      req = urllib.request.Request(url, cuerpo, {"Content-Type": "application/json",
+                                                 "Authorization": f"Bearer {e['SYSTEM_ACCESSTOKEN']}"})
+      urllib.request.urlopen(req)
+      EOF
+    displayName: Comentar en el pull request
+    env:
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)

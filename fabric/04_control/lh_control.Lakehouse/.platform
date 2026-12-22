@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_control",
+    "description": "Control: log de corridas, errores de calidad, vigía y uso de IA"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f08f0fe8-5bc9-5ee9-a6bd-cc754eebc6c2"
+  }
+}

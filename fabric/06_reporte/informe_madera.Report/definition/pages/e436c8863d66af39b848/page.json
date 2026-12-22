@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e436c8863d66af39b848",
+  "displayName": "Detalle rodal",
+  "displayOption": "FitToWidth",
+  "height": 1128,
+  "width": 1920,
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2571a94f6f6266eb2c25",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_rodal"
+              }
+            },
+            "Property": "rodal_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "746f822f6f2be415a62b",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "8dee235818d3cbcfe1f6",
+        "boundFilter": "2571a94f6f6266eb2c25",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_rodal"
+              }
+            },
+            "Property": "rodal_id"
+          }
+        }
+      }
+    ]
+  }
+}

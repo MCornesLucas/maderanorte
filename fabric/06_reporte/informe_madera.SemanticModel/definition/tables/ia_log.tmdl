@@ -1,0 +1,99 @@
+/// Uso diario de las AI Functions de Fabric (lh_control): llamadas, errores, tokens y tiempos.
+table ia_log
+	lineageTag: 07f987c8-0049-47e2-9bad-01699e7a8897
+
+	/// Día de proceso.
+	column fecha_proceso
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1aae2af9-fcfd-4acc-8ce4-feaf335c3206
+		summarizeBy: none
+		sourceColumn: fecha_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Llamadas al modelo. Usar la medida Llamadas IA.
+	column llamadas
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a946a93d-d0a4-41dd-92d0-24149c360d97
+		summarizeBy: none
+		sourceColumn: llamadas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Llamadas con error. Usar la medida Errores IA.
+	column errores
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: d63832b6-67f1-4baa-a857-0da622c5c6d4
+		summarizeBy: none
+		sourceColumn: errores
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tokens de entrada. Usar la medida Tokens IA.
+	column tokens_in
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: f66dfb36-810e-4136-aa31-470d221bc78a
+		summarizeBy: none
+		sourceColumn: tokens_in
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tokens de salida. Usar la medida Tokens IA.
+	column tokens_out
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 3db9035a-854a-4548-a964-d4018417e1cc
+		summarizeBy: none
+		sourceColumn: tokens_out
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Segundos promedio por llamada.
+	column seg_prom
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8616f1ec-acbb-4d6e-b226-c334780504bf
+		summarizeBy: none
+		sourceColumn: seg_prom
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Modelo de IA usado.
+	column modelo
+		dataType: string
+		lineageTag: be8c83d9-3391-4b27-8a2f-c5780c03a6b8
+		summarizeBy: none
+		sourceColumn: modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Versión del prompt usado.
+	column version_prompt
+		dataType: string
+		lineageTag: 19aebc46-1923-4a08-8f3b-13cb5233583e
+		summarizeBy: none
+		sourceColumn: version_prompt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ia_log = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatosControl),
+				    dbo_ia_log = Source{[Schema="dbo",Item="ia_log"]}[Data]
+				in
+				    dbo_ia_log
+
+	annotation PBI_ResultType = Table
+

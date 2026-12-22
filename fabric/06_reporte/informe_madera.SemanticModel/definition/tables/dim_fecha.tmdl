@@ -1,0 +1,100 @@
+/// Dimensión calendario, un día por fila del 2025 al 2028. Tabla de fechas del modelo.
+table dim_fecha
+	lineageTag: 7737e4d8-c110-415d-b651-f4643cfe1328
+	dataCategory: Time
+
+	/// Fecha del día. Clave de la tabla de fechas.
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 4c81679c-0d78-472c-b328-2d4a32a5c590
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["HIDE_FOREIGN_KEYS"]}
+
+	/// Fecha como entero AAAAMMDD. Clave de relación con los hechos.
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b3c0f52d-953c-4390-aeeb-aaf1ee4da00e
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Año.
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: edf0b6f0-37bb-4857-8160-7d970c1621f9
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mes, de 1 a 12.
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 8da25286-d079-4f5d-961b-97a8cc4f7da5
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Año y mes en formato AAAA-MM.
+	column anio_mes
+		dataType: string
+		lineageTag: 9a440c06-e879-48dd-a799-34d535947f83
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Semana del año (ISO).
+	column semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 3922e160-e4c1-4fef-b68e-92504ac4f5ed
+		summarizeBy: none
+		sourceColumn: semana
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Día de la semana: 1 = domingo, 7 = sábado.
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cb552d1-5fc0-4ad8-8f44-c0c4afff74f0
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Verdadero si la fecha está entre la primera y la última fecha con trozas procesadas. Filtra los slicers de mes.
+	column en_periodo_datos = dim_fecha[fecha] >= MIN ( fact_trozas[fecha] ) && dim_fecha[fecha] <= MAX ( fact_trozas[fecha] )
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 71da033d-8b4e-4048-b1a0-6c40855ac54f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_fecha = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_dim_fecha = Source{[Schema="dbo",Item="dim_fecha"]}[Data]
+				in
+				    dbo_dim_fecha
+
+	annotation PBI_ResultType = Table
+

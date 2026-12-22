@@ -1,0 +1,69 @@
+/// Stock de paquetes sin embarcar, por producto y estado de secado (foto al último proceso).
+table fact_stock
+	lineageTag: 0b2d124a-2ab3-4dbf-9079-5f42aab4de88
+
+	/// Producto.
+	column producto_id
+		dataType: string
+		isHidden
+		lineageTag: 7a94fc4e-ce27-4955-bc7b-43aa143c233f
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Estado: seco (12 días o más desde producción) o en proceso.
+	column estado
+		dataType: string
+		lineageTag: 7edc70ee-5da9-4f6d-b0ac-400fd35b9bcc
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen en stock en m3.
+	column volumen_m3
+		dataType: double
+		isHidden
+		lineageTag: 52a53153-86c8-4ecc-a8c7-c15052d558dd
+		summarizeBy: none
+		sourceColumn: volumen_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Cantidad de paquetes.
+	column paquetes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae3a0593-3f92-48b6-8a83-cc82c6571b53
+		summarizeBy: none
+		sourceColumn: paquetes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha de producción del paquete más antiguo.
+	column mas_antiguo
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 0069761e-2282-4e37-9611-c660ab7aaaaf
+		summarizeBy: none
+		sourceColumn: mas_antiguo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fact_stock = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_fact_stock = Source{[Schema="dbo",Item="fact_stock"]}[Data],
+				    tipos = Table.TransformColumnTypes(dbo_fact_stock, {{"mas_antiguo", type date}})
+				in
+				    tipos
+

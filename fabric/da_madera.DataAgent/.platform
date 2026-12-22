@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataAgent",
+    "displayName": "da_madera",
+    "description": "Asistente de planta de MaderaNorte: preguntas en lenguaje natural sobre lh_gold y lh_control."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b7bc9ee5-f302-9fa1-4da9-69c31f7d0352"
+  }
+}

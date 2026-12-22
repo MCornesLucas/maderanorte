@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "41ea7772af5cc08c2d31",
+  "position": {
+    "x": 1532.296983763842,
+    "y": 164.773,
+    "z": 12000,
+    "height": 120,
+    "width": 361,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cargas anómalas"
+                }
+              },
+              "queryRef": "Medidas.Cargas anómalas",
+              "nativeQueryRef": "Cargas anómalas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

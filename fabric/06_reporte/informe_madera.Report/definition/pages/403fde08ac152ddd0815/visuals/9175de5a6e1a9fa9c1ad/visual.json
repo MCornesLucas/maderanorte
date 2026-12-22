@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9175de5a6e1a9fa9c1ad",
+  "position": {
+    "x": 24,
+    "y": 1108,
+    "z": 8000,
+    "height": 20,
+    "width": 1872,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Fuente: lh_gold (Microsoft Fabric), datos ficticios de MaderaNorte. Porcentajes ponderados por volumen o minutos; las comparaciones mensuales usan el último mes completo.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

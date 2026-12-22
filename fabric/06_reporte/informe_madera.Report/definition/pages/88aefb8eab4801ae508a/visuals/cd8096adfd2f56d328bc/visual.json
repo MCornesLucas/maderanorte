@@ -1,0 +1,209 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "cd8096adfd2f56d328bc",
+  "position": {
+    "x": 23.465132997843277,
+    "y": 288.173,
+    "z": 12000,
+    "height": 345.07548526240117,
+    "width": 928.94320632638392,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "eudr_contenedores"
+                    }
+                  },
+                  "Property": "contenedor_id"
+                }
+              },
+              "queryRef": "eudr_contenedores.contenedor_id",
+              "nativeQueryRef": "contenedor_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "eudr_contenedores"
+                    }
+                  },
+                  "Property": "pedido_id"
+                }
+              },
+              "queryRef": "eudr_contenedores.pedido_id",
+              "nativeQueryRef": "pedido_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "eudr_contenedores"
+                    }
+                  },
+                  "Property": "pais"
+                }
+              },
+              "queryRef": "eudr_contenedores.pais",
+              "nativeQueryRef": "pais"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "eudr_contenedores"
+                    }
+                  },
+                  "Property": "rodales"
+                }
+              },
+              "queryRef": "eudr_contenedores.rodales",
+              "nativeQueryRef": "rodales"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "eudr_contenedores"
+                    }
+                  },
+                  "Property": "rodales_sin_poligono"
+                }
+              },
+              "queryRef": "eudr_contenedores.rodales_sin_poligono",
+              "nativeQueryRef": "rodales_sin_poligono"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "eudr_contenedores"
+                    }
+                  },
+                  "Property": "area_ha"
+                }
+              },
+              "queryRef": "eudr_contenedores.area_ha",
+              "nativeQueryRef": "area_ha"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "eudr_contenedores"
+                    }
+                  },
+                  "Property": "completo"
+                }
+              },
+              "queryRef": "eudr_contenedores.completo",
+              "nativeQueryRef": "completo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Título EUDR"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f381dfa11fdc11896d7b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "eudr_contenedores"
+              }
+            },
+            "Property": "completo"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "eudr_contenedores",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "completo"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Incompleto'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

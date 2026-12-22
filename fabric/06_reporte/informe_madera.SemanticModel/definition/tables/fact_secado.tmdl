@@ -1,0 +1,181 @@
+/// Cargas de secado en cámara: una fila por carga.
+table fact_secado
+	lineageTag: 555fae34-9cfd-44a4-b7d5-c288a7c4f8df
+
+	/// Identificador de la carga. Clave.
+	column carga_id
+		dataType: string
+		lineageTag: 3215a9ef-fc13-4594-87bd-4ab465068a28
+		summarizeBy: none
+		sourceColumn: carga_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cámara de secado.
+	column camara_id
+		dataType: string
+		isHidden
+		lineageTag: 88525b82-0171-4dcc-91ed-f7e22bdb783c
+		summarizeBy: none
+		sourceColumn: camara_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha y hora de inicio del secado.
+	column inicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: caa3c59c-cd78-4c8b-927f-7f652b4ee37c
+		summarizeBy: none
+		sourceColumn: inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha y hora de fin del secado.
+	column fin
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 91fc892d-de59-48a8-9b76-87537db9a791
+		summarizeBy: none
+		sourceColumn: fin
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Especie de la madera cargada.
+	column especie
+		dataType: string
+		lineageTag: 09b7e713-3abc-4564-bce8-155a3c241020
+		summarizeBy: none
+		sourceColumn: especie
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Espesor de las tablas en mm.
+	column espesor_mm
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a9b06fa-2fcb-4fcf-a215-fec181d1c681
+		summarizeBy: none
+		sourceColumn: espesor_mm
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen cargado en m3.
+	column volumen_m3
+		dataType: double
+		isHidden
+		lineageTag: b0ea77ed-359a-404a-99d1-91e88510ed34
+		summarizeBy: none
+		sourceColumn: volumen_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Contenido de humedad inicial, % base seca.
+	column ch_inicial
+		dataType: double
+		lineageTag: 014b718a-79b0-4198-86b0-979137b6aa1e
+		summarizeBy: none
+		sourceColumn: ch_inicial
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Contenido de humedad final, % base seca.
+	column ch_final
+		dataType: double
+		lineageTag: 65427f34-7057-4651-936b-a74bf1973cb8
+		summarizeBy: none
+		sourceColumn: ch_final
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Porcentaje de defectos de secado.
+	column defectos_pct
+		dataType: double
+		lineageTag: 0796c818-0eb5-42fe-bfcb-11752d373c81
+		summarizeBy: none
+		sourceColumn: defectos_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Toneladas de vapor consumidas.
+	column vapor_t
+		dataType: double
+		isHidden
+		lineageTag: ce62e3b9-6c2f-43b0-9e09-3aa09d2fbf8d
+		summarizeBy: none
+		sourceColumn: vapor_t
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Duración del secado en horas.
+	column horas
+		dataType: double
+		isHidden
+		lineageTag: 385164e3-a558-4e83-be9b-6aa8920f7bb6
+		summarizeBy: none
+		sourceColumn: horas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Fecha de fin AAAAMMDD para relacionar con dim_fecha (oculta).
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 43833b84-90e8-4cba-8de9-7ac68dd35ab1
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Verdadero si la humedad final quedó entre 10 % y 12 %.
+	column en_rango
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e4348be4-77e9-4298-b298-52998bc261af
+		summarizeBy: none
+		sourceColumn: en_rango
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Toneladas de vapor por m3 de la carga.
+	column vapor_t_m3
+		dataType: double
+		lineageTag: b2a0ccf2-32aa-4ae8-8944-4a6355cfb0b2
+		summarizeBy: none
+		sourceColumn: vapor_t_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Humedad final agrupada en intervalos de 0,5 puntos, para el histograma.
+	column ch_final_bin = DIVIDE ( ROUNDDOWN ( fact_secado[ch_final] * 2, 0 ), 2 )
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3d7b1f78-1705-4f62-b1be-60c2126c7bbf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_secado = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_fact_secado = Source{[Schema="dbo",Item="fact_secado"]}[Data]
+				in
+				    dbo_fact_secado
+

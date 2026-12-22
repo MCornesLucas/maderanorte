@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "69bdc5cfd90c6c4cd50a",
+  "displayName": "Detalle cámara",
+  "displayOption": "FitToWidth",
+  "height": 1128,
+  "width": 1920,
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "949a1011dde3e9d87fa9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_camara"
+              }
+            },
+            "Property": "camara_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "f227c98aa2705754629c",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "5b0cd7320d28560abcba",
+        "boundFilter": "949a1011dde3e9d87fa9",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_camara"
+              }
+            },
+            "Property": "camara_id"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_ctl_vigia",
+    "description": "Apéndice D: ¿falla el dato o el proceso?"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1d9a1a06-64d0-587d-a06e-dc40af72e1d3"
+  }
+}

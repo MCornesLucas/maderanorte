@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_silver",
+    "description": "Silver: tablas limpias, sin duplicados, con SCD2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "20a55c54-e58f-54bc-993f-4b4e28d04df6"
+  }
+}

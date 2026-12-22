@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_ds_anomalias_secado",
+    "description": "Apéndice E: anomalías de secado con Isolation Forest"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "28540bdb-896d-540e-93b6-864f37783fcb"
+  }
+}

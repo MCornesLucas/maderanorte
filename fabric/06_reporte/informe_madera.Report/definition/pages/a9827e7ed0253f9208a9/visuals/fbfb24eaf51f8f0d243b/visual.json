@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "fbfb24eaf51f8f0d243b",
+  "position": {
+    "x": 652.66370309743252,
+    "y": 162.72,
+    "z": 8000,
+    "height": 120,
+    "width": 298,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Valor pedidos USD"
+                }
+              },
+              "queryRef": "Medidas.Valor pedidos USD",
+              "nativeQueryRef": "Valor pedidos USD"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

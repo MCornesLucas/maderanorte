@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "2b2bf2418a12dc7d0aed",
+  "position": {
+    "x": 400.9131603423923,
+    "y": 162.72,
+    "z": 3000,
+    "height": 120,
+    "width": 361,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Contenedores incompletos"
+                }
+              },
+              "queryRef": "Medidas.Contenedores incompletos",
+              "nativeQueryRef": "Contenedores incompletos"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

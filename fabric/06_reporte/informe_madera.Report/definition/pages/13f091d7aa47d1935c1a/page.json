@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "13f091d7aa47d1935c1a",
+  "displayName": "Calidad de datos",
+  "displayOption": "FitToWidth",
+  "height": 1128,
+  "width": 1920,
+  "visibility": "HiddenInViewMode"
+}

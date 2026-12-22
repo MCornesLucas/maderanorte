@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_generar_datos",
+    "description": "Una vez: genera los datos del caso MaderaNorte en Files/landing"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9e31c3a7-5d33-5e6a-b1cb-fbc97b647952"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ee8f8ad9ce43ea8235f3",
+  "position": {
+    "x": 24,
+    "y": 716,
+    "z": 11000,
+    "height": 400,
+    "width": 927,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vigia_diagnosticos"
+                    }
+                  },
+                  "Property": "fecha_control"
+                }
+              },
+              "queryRef": "vigia_diagnosticos.fecha_control",
+              "nativeQueryRef": "fecha_control"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vigia_diagnosticos"
+                    }
+                  },
+                  "Property": "tipo"
+                }
+              },
+              "queryRef": "vigia_diagnosticos.tipo",
+              "nativeQueryRef": "tipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vigia_diagnosticos"
+                    }
+                  },
+                  "Property": "titulo"
+                }
+              },
+              "queryRef": "vigia_diagnosticos.titulo",
+              "nativeQueryRef": "titulo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vigia_diagnosticos"
+                    }
+                  },
+                  "Property": "avisar_a"
+                }
+              },
+              "queryRef": "vigia_diagnosticos.avisar_a",
+              "nativeQueryRef": "avisar_a"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vigia_diagnosticos"
+                    }
+                  },
+                  "Property": "accion"
+                }
+              },
+              "queryRef": "vigia_diagnosticos.accion",
+              "nativeQueryRef": "accion"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "vigia_diagnosticos"
+                  }
+                },
+                "Property": "fecha_control"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Diagnósticos del vigía (IA)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

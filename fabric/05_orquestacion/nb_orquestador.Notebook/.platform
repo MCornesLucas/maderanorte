@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_orquestador",
+    "description": "Proceso diario completo en una sola sesión Spark (runMultiple)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a0ad7b4c-f5f2-537f-9312-ce514ce69f41"
+  }
+}

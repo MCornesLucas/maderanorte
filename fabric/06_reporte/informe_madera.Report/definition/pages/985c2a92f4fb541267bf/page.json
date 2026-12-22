@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "985c2a92f4fb541267bf",
+  "displayName": "Tooltip mes",
+  "displayOption": "FitToWidth",
+  "height": 240,
+  "width": 320,
+  "pageBinding": {
+    "name": "56ab98e4686c72e60dff",
+    "type": "Tooltip",
+    "parameters": []
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

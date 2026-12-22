@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a9827e7ed0253f9208a9",
+  "displayName": "Pedidos y stock",
+  "displayOption": "FitToWidth",
+  "height": 1128,
+  "width": 1920,
+  "visibility": "HiddenInViewMode"
+}

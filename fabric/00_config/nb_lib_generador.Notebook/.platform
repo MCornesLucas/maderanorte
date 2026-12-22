@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_lib_generador",
+    "description": "Funciones del generador de datos (%run nb_lib_generador)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "35afe84f-cacf-4d49-aa8d-c67892a02952"
+  }
+}

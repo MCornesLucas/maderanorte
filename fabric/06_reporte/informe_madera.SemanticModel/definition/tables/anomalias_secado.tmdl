@@ -1,0 +1,150 @@
+/// Resultado del modelo de detección de anomalías (Isolation Forest) sobre las cargas de secado.
+table anomalias_secado
+	lineageTag: a065293a-ba56-4428-ba2e-b8ab8d5a9f48
+
+	/// Fecha de corrida del modelo.
+	column fecha_proceso
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 33084e2e-75b7-4562-8e12-aac6c44b94fd
+		summarizeBy: none
+		sourceColumn: fecha_proceso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Carga de secado.
+	column carga_id
+		dataType: string
+		lineageTag: 9c32e91b-af0f-4f99-b289-a6c16e1ea30e
+		summarizeBy: none
+		sourceColumn: carga_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cámara de secado.
+	column camara_id
+		dataType: string
+		isHidden
+		lineageTag: ac706a3b-a019-4369-88a5-ce086f508076
+		summarizeBy: none
+		sourceColumn: camara_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Especie.
+	column especie
+		dataType: string
+		lineageTag: 06d510a8-3db8-457b-9416-0523c7199a5b
+		summarizeBy: none
+		sourceColumn: especie
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Espesor en mm.
+	column espesor_mm
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a463bdf-af56-40a6-85a1-a50f53a68edd
+		summarizeBy: none
+		sourceColumn: espesor_mm
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fin del secado.
+	column fin
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f9e9ef95-e4fc-4136-bc94-30079d99f7b7
+		summarizeBy: none
+		sourceColumn: fin
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Puntaje de anomalía: más alto = más raro.
+	column score
+		dataType: double
+		lineageTag: 81133015-3d99-40f0-89e8-e1c4845df707
+		summarizeBy: none
+		sourceColumn: score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Verdadero si el modelo marcó la carga como anómala.
+	column anomala
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a41bfa18-7d8b-47f6-9225-a908e3683ab6
+		summarizeBy: none
+		sourceColumn: anomala
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Variable que más se aleja de lo normal en esa carga.
+	column variable_principal
+		dataType: string
+		lineageTag: 05be4a57-90fd-49c1-82d2-5993c96f44b9
+		summarizeBy: none
+		sourceColumn: variable_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Valor de la variable principal en la carga.
+	column valor
+		dataType: double
+		lineageTag: dfc348d7-cc90-4870-9fa2-b6dcffb69639
+		summarizeBy: none
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Mediana de esa variable en todas las cargas.
+	column mediana
+		dataType: double
+		lineageTag: 792ce062-b792-4283-b779-101ca0f67ef8
+		summarizeBy: none
+		sourceColumn: mediana
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Distancia a la mediana medida en desvíos estándar.
+	column desvio_z
+		dataType: double
+		lineageTag: 3efb7e38-5a30-4da5-b0df-698849682b4b
+		summarizeBy: none
+		sourceColumn: desvio_z
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Fecha (sin hora) del fin del secado. Relación con dim_fecha.
+	column fecha_fin
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: cd656453-abe8-45d6-8654-84c311791fd9
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition anomalias_secado = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_anomalias_secado = Source{[Schema="dbo",Item="anomalias_secado"]}[Data],
+				    fecha_fin = Table.AddColumn(dbo_anomalias_secado, "fecha_fin", each if [fin] = null then null else DateTime.Date([fin]), type date)
+				in
+				    fecha_fin
+

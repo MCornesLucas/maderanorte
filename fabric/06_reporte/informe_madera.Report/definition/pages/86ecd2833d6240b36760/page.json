@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "86ecd2833d6240b36760",
+  "displayName": "Detalle cliente",
+  "displayOption": "FitToWidth",
+  "height": 1128,
+  "width": 1920,
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "40521f5e1ca567e03cbb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_cliente"
+              }
+            },
+            "Property": "nombre"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "71fc74b7a6186c0f715a",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "bed02d070f3a566c5f97",
+        "boundFilter": "40521f5e1ca567e03cbb",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_cliente"
+              }
+            },
+            "Property": "nombre"
+          }
+        }
+      }
+    ]
+  }
+}

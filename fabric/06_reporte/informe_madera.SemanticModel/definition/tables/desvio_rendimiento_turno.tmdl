@@ -1,0 +1,113 @@
+/// Rendimiento real contra esperado por fecha, línea y turno.
+table desvio_rendimiento_turno
+	lineageTag: 4d85e786-bf5e-423d-aa5d-82051c84adc1
+
+	/// Fecha.
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 6b19e2d2-7452-46b3-b67a-6fd9007fa853
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Línea de aserrado.
+	column linea
+		dataType: string
+		isHidden
+		lineageTag: fc3745c0-ddb6-4eaa-8e83-7ffed7be2b42
+		summarizeBy: none
+		sourceColumn: linea
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Turno: 1 o 2.
+	column turno
+		dataType: int64
+		formatString: 0
+		lineageTag: 44f6897d-90ce-42ff-a8a3-c80c4e3f6f3d
+		summarizeBy: none
+		sourceColumn: turno
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Trozas procesadas en el turno.
+	column trozas
+		dataType: int64
+		formatString: 0
+		lineageTag: 53f7daf1-b54e-44fc-a140-fd3a11992329
+		summarizeBy: none
+		sourceColumn: trozas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen de trozas en m3.
+	column m3_trozas
+		dataType: double
+		isHidden
+		lineageTag: c7b160b5-a44d-4a62-861b-768081a7fcc5
+		summarizeBy: none
+		sourceColumn: m3_trozas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Volumen de tablas en m3.
+	column m3_tablas
+		dataType: double
+		isHidden
+		lineageTag: 06c92d7b-1659-429b-a59d-1c05f909002c
+		summarizeBy: none
+		sourceColumn: m3_tablas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Rendimiento real del turno.
+	column rend_real
+		dataType: double
+		lineageTag: 26f4b7c7-c84a-410b-bf02-5676a04a39a7
+		summarizeBy: none
+		sourceColumn: rend_real
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Rendimiento esperado del turno, ponderado por volumen.
+	column rend_esperado
+		dataType: double
+		lineageTag: 496e06ad-6166-4f38-b3d5-23834db8aa2b
+		summarizeBy: none
+		sourceColumn: rend_esperado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Rendimiento real menos esperado (fracción: -0.07 = 7 puntos por debajo).
+	column desvio
+		dataType: double
+		lineageTag: 86c79159-fa23-4441-803c-6fd501031419
+		summarizeBy: none
+		sourceColumn: desvio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition desvio_rendimiento_turno = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_desvio_rendimiento_turno = Source{[Schema="dbo",Item="desvio_rendimiento_turno"]}[Data]
+				in
+				    dbo_desvio_rendimiento_turno
+

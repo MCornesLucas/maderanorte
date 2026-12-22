@@ -1,0 +1,82 @@
+/// Registro de ejecución de los notebooks (lh_control): una fila por corrida de cada notebook.
+table run_log
+	lineageTag: dcfb11be-97dc-49a9-955e-96bd8d0bee4d
+
+	/// Identificador de la corrida.
+	column run_id
+		dataType: string
+		lineageTag: a7fd9e73-6856-4fc6-9c76-a841cd2b93e5
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Notebook ejecutado.
+	column notebook
+		dataType: string
+		lineageTag: 6f724e13-fd99-4444-9546-f8e834df19ed
+		summarizeBy: none
+		sourceColumn: notebook
+
+		annotation SummarizationSetBy = Automatic
+
+	/// ok, alerta o error.
+	column estado
+		dataType: string
+		lineageTag: 2111795d-5db5-4a7d-9a29-e81f135018fb
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Filas procesadas.
+	column filas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 504c7e7e-5ff3-4ee6-923d-79223bbfa470
+		summarizeBy: none
+		sourceColumn: filas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Mensaje de la corrida.
+	column detalle
+		dataType: string
+		lineageTag: 7f3ca726-f912-493d-aa40-37e631dacba9
+		summarizeBy: none
+		sourceColumn: detalle
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Momento de la corrida.
+	column ts
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 9bb3db74-9535-4be7-8d10-fc3636ad9a4a
+		summarizeBy: none
+		sourceColumn: ts
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Duración en segundos. Usar la medida Duración promedio (s).
+	column segundos
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 2015f172-b408-4f58-ab96-06d8dc6de54e
+		summarizeBy: none
+		sourceColumn: segundos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition run_log = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatosControl),
+				    dbo_run_log = Source{[Schema="dbo",Item="run_log"]}[Data]
+				in
+				    dbo_run_log
+
+	annotation PBI_ResultType = Table
+

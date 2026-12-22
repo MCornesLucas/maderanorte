@@ -1,0 +1,96 @@
+/// Detalle de producción: una fila por troza y producto obtenido, valorizada al precio vigente.
+table fact_produccion
+	lineageTag: 49afeaf5-e42d-4699-aa9f-9100cac4337a
+
+	/// Troza de origen.
+	column troza_id
+		dataType: string
+		lineageTag: 0ff5feb3-a210-417e-b6a5-53688f24fd2d
+		summarizeBy: none
+		sourceColumn: troza_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha de producción.
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: d392b142-55ea-4a93-98c4-9ea817cc35ae
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Línea de aserrado.
+	column linea
+		dataType: string
+		isHidden
+		lineageTag: f08f559a-98fc-4f63-a16c-3bf991b19231
+		summarizeBy: none
+		sourceColumn: linea
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Producto obtenido.
+	column producto_id
+		dataType: string
+		isHidden
+		lineageTag: 57d1b1ff-497b-40f6-874b-9173857ba66a
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grado de calidad del producto al momento de producir.
+	column grado
+		dataType: string
+		lineageTag: 59b2391e-301a-4814-a02a-a11c51840094
+		summarizeBy: none
+		sourceColumn: grado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cantidad de piezas.
+	column piezas
+		dataType: int64
+		formatString: 0
+		lineageTag: 458a8aa1-a104-43ba-b886-f3dd87e5c27a
+		summarizeBy: none
+		sourceColumn: piezas
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen en verde (antes del secado), en m3.
+	column volumen_verde_m3
+		dataType: double
+		lineageTag: a30fb9ce-a7f8-4127-b823-770a5a49db43
+		summarizeBy: none
+		sourceColumn: volumen_verde_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Valor a precio de lista vigente en la fecha.
+	column valor_usd
+		dataType: double
+		lineageTag: 289bc0ca-d990-47f1-a62f-0ce1cf5c9817
+		summarizeBy: none
+		sourceColumn: valor_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_produccion = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_fact_produccion = Source{[Schema="dbo",Item="fact_produccion"]}[Data]
+				in
+				    dbo_fact_produccion
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "fee5b4caff5699d2ba6c",
+  "position": {
+    "x": 1155.296983763842,
+    "y": 164.773,
+    "z": 11000,
+    "height": 120,
+    "width": 361,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Horas promedio por carga"
+                }
+              },
+              "queryRef": "Medidas.Horas promedio por carga",
+              "nativeQueryRef": "Horas promedio por carga"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

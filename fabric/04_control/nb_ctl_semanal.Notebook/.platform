@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_ctl_semanal",
+    "description": "Lunes: métricas del modelo y mantenimiento"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "537b255d-709c-53dd-a2a6-df84f512a52d"
+  }
+}

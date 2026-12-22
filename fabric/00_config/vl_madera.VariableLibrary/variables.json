@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "entorno",
+      "note": "Nombre del entorno",
+      "type": "String",
+      "value": "DEV"
+    },
+    {
+      "name": "simular_datos",
+      "note": "true = nb_generar_incremental simula el envío diario de la planta",
+      "type": "Boolean",
+      "value": true
+    },
+    {
+      "name": "ia_habilitada",
+      "note": "false = no llama a la IA (ahorra capacidad)",
+      "type": "Boolean",
+      "value": true
+    },
+    {
+      "name": "ia_max_por_tipo",
+      "note": "Alertas por tipo que se mandan a la IA por día",
+      "type": "Integer",
+      "value": 10
+    },
+    {
+      "name": "umbral_desvio_rend",
+      "note": "Alerta si la línea rinde 3 puntos menos que lo esperado",
+      "type": "Number",
+      "value": 0.03
+    },
+    {
+      "name": "ch_min",
+      "note": "Humedad final mínima (%)",
+      "type": "Number",
+      "value": 10
+    },
+    {
+      "name": "ch_max",
+      "note": "Humedad final máxima (%)",
+      "type": "Number",
+      "value": 12
+    }
+  ]
+}

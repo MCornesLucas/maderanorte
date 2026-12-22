@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_bronze_archivos",
+    "description": "Bronze: archivos de landing a tablas, por origen"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dd1ea5bd-f213-5610-8c24-194d8b849ffa"
+  }
+}

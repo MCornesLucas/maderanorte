@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_gold_modelo",
+    "description": "Gold: dimensiones y hechos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4554d25-27bc-51c6-becc-7b59de5023d8"
+  }
+}

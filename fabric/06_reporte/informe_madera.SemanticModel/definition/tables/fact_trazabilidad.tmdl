@@ -1,0 +1,118 @@
+/// Trazabilidad contenedor, paquete y rodal. Una fila por paquete y rodal de origen: un paquete con varios rodales se repite, sumar volúmenes con la medida m3 trazados.
+table fact_trazabilidad
+	lineageTag: aeda55f0-ad86-4ba8-8142-817c487dad80
+
+	/// Contenedor embarcado.
+	column contenedor_id
+		dataType: string
+		lineageTag: 30dc8a73-7587-4f5e-9e77-2d3f4d885021
+		summarizeBy: none
+		sourceColumn: contenedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Pedido del contenedor.
+	column pedido_id
+		dataType: string
+		lineageTag: 90e77634-797f-4371-a653-5c55f48a12be
+		summarizeBy: none
+		sourceColumn: pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cliente.
+	column cliente_id
+		dataType: string
+		isHidden
+		lineageTag: f680c419-034e-4b5e-999b-204d2a5ba2b3
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha de embarque.
+	column fecha_embarque
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 55ac2204-9a61-4a8f-bfb8-636fab228781
+		summarizeBy: none
+		sourceColumn: fecha_embarque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Paquete de tablas.
+	column paquete_id
+		dataType: string
+		lineageTag: 00d5524b-4e32-42a6-bf4e-66286ec63d56
+		summarizeBy: none
+		sourceColumn: paquete_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Producto del paquete.
+	column producto_id
+		dataType: string
+		isHidden
+		lineageTag: 7d070322-671d-4d3a-917e-02d09f739bdd
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha de producción del paquete.
+	column fecha_produccion
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 7f5bb3a9-3dce-4c94-ae49-de9a2037b8f7
+		summarizeBy: none
+		sourceColumn: fecha_produccion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Línea que produjo el paquete.
+	column linea
+		dataType: string
+		isHidden
+		lineageTag: d3a6726a-8a15-4fe9-9238-19f456c75d25
+		summarizeBy: none
+		sourceColumn: linea
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen del paquete en m3 (repetido en cada rodal del paquete).
+	column volumen_m3
+		dataType: double
+		lineageTag: 7f9832fc-dd04-49e5-b69b-9bfabe0d7a7e
+		summarizeBy: none
+		sourceColumn: volumen_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Rodal de origen.
+	column rodal_id
+		dataType: string
+		isHidden
+		lineageTag: 4e6bde07-af7d-4b8f-8198-e3e93333b510
+		summarizeBy: none
+		sourceColumn: rodal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_trazabilidad = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_fact_trazabilidad = Source{[Schema="dbo",Item="fact_trazabilidad"]}[Data],
+				    tipos = Table.TransformColumnTypes(dbo_fact_trazabilidad, {{"fecha_embarque", type date}, {"fecha_produccion", type date}})
+				in
+				    tipos
+

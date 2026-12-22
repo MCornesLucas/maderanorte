@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "VariableLibrary",
+    "displayName": "vl_madera",
+    "description": "Valores por entorno"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fbcbe5f5-cf58-53c6-ad08-4a4763becf4b"
+  }
+}

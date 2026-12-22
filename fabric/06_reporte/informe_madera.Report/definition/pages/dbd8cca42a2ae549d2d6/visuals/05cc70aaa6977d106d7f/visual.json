@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "05cc70aaa6977d106d7f",
+  "position": {
+    "x": 968.23327615780454,
+    "y": 666.045,
+    "z": 12000,
+    "height": 442.401372212693,
+    "width": 927.61578044596922,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reclamos_ia"
+                    }
+                  },
+                  "Property": "fecha"
+                }
+              },
+              "queryRef": "reclamos_ia.fecha",
+              "nativeQueryRef": "fecha"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_cliente"
+                    }
+                  },
+                  "Property": "nombre"
+                }
+              },
+              "queryRef": "dim_cliente.nombre",
+              "nativeQueryRef": "nombre"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reclamos_ia"
+                    }
+                  },
+                  "Property": "defecto"
+                }
+              },
+              "queryRef": "reclamos_ia.defecto",
+              "nativeQueryRef": "defecto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reclamos_ia"
+                    }
+                  },
+                  "Property": "gravedad"
+                }
+              },
+              "queryRef": "reclamos_ia.gravedad",
+              "nativeQueryRef": "gravedad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reclamos_ia"
+                    }
+                  },
+                  "Property": "area"
+                }
+              },
+              "queryRef": "reclamos_ia.area",
+              "nativeQueryRef": "area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reclamos_ia"
+                    }
+                  },
+                  "Property": "respuesta"
+                }
+              },
+              "queryRef": "reclamos_ia.respuesta",
+              "nativeQueryRef": "respuesta"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "reclamos_ia"
+                  }
+                },
+                "Property": "fecha"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reclamos clasificados'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "670ba7c71269b04e2955",
+  "displayName": "Resumen",
+  "displayOption": "FitToWidth",
+  "height": 1128,
+  "width": 1920,
+  "visibility": "HiddenInViewMode"
+}

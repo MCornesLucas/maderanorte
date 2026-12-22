@@ -1,0 +1,969 @@
+/// Tabla contenedora de las medidas del informe, agrupadas en carpetas.
+table Medidas
+	lineageTag: a9134433-36de-4495-913f-36ad824ca96d
+
+	/// Cantidad de trozas procesadas.
+	measure Trozas = COUNTROWS ( fact_trozas )
+		formatString: #,0
+		displayFolder: Producción
+		lineageTag: d845c05b-c5f1-446c-8d46-a545092720e6
+
+	/// Volumen de trozas procesadas (entrada).
+	measure 'm3 trozas' = SUM ( fact_trozas[volumen_m3] )
+		formatString: #,0.0
+		displayFolder: Producción
+		lineageTag: 672224fc-4dde-490a-b2bb-e321e29d880a
+
+	/// Volumen de tablas obtenido (salida).
+	measure 'm3 tablas' = SUM ( fact_trozas[volumen_tablas_m3] )
+		formatString: #,0.0
+		displayFolder: Producción
+		lineageTag: 7ff8b328-3f66-4b39-955d-d192e7d4438c
+
+	/// Volumen de tablas en grados distintos de Industrial.
+	measure 'm3 primera' = SUM ( fact_trozas[volumen_primera_m3] )
+		formatString: #,0.0
+		displayFolder: Producción
+		lineageTag: d2b91f7e-7bbf-480f-8f77-e9d816c0766d
+
+	/// m3 tablas / m3 trozas. Ponderado por volumen.
+	measure 'Rendimiento %' = DIVIDE ( [m3 tablas], [m3 trozas] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Producción
+		lineageTag: dbc6e827-1f60-4dc0-bda0-77776a3c0ca6
+
+	/// m3 primera / m3 tablas.
+	measure '% primera' = DIVIDE ( [m3 primera], [m3 tablas] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Producción
+		lineageTag: 3079f676-52f8-482e-84db-c5775d0ae591
+
+	/// Valor de las tablas obtenidas a precio de lista vigente.
+	measure 'Valor USD' = SUM ( fact_trozas[valor_usd] )
+		formatString: \$#,0
+		displayFolder: Producción
+		lineageTag: e7c0f2fe-3404-4eb5-9b17-50ea2622c6ed
+
+	/// Valor USD / m3 trozas: cuánto rinde en dinero cada m3 de materia prima.
+	measure 'USD por m3 troza' = DIVIDE ( [Valor USD], [m3 trozas] )
+		formatString: \$#,0.00
+		displayFolder: Producción
+		lineageTag: f03e5d40-1382-4c14-be37-fc0c418c0c35
+
+	/// Rendimiento real según la tabla de desvíos por turno.
+	measure 'Rend. real %' = DIVIDE ( SUM ( desvio_rendimiento_turno[m3_tablas] ), SUM ( desvio_rendimiento_turno[m3_trozas] ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Rendimiento vs modelo
+		lineageTag: 88746809-25a5-4a95-8537-91edbc5da3ef
+
+	/// Rendimiento que predijo el modelo de ML, ponderado por m3 de trozas.
+	measure 'Rend. esperado %' =
+			DIVIDE (
+				SUMX ( desvio_rendimiento_turno, desvio_rendimiento_turno[rend_esperado] * desvio_rendimiento_turno[m3_trozas] ),
+				SUM ( desvio_rendimiento_turno[m3_trozas] )
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Rendimiento vs modelo
+		lineageTag: 2b5bafc0-0cdb-452b-8091-7ed202f24cdb
+
+	/// Rend. real menos esperado, en puntos porcentuales. Negativo = rinde menos de lo esperado.
+	measure 'Desvío rend. (pts)' = ( [Rend. real %] - [Rend. esperado %] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Rendimiento vs modelo
+		lineageTag: b5a6a03f-fb84-47db-9349-899f7d806ebe
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Turnos con rendimiento más de 3 puntos por debajo del esperado.
+	measure 'Turnos con desvío' = COUNTROWS ( FILTER ( desvio_rendimiento_turno, desvio_rendimiento_turno[desvio] < -0.03 ) ) + 0
+		formatString: #,0
+		displayFolder: Rendimiento vs modelo
+		lineageTag: e6d2eb25-9599-4599-9fbb-62239fca0a49
+
+	/// Minutos operativos / minutos disponibles.
+	measure Disponibilidad = DIVIDE ( SUM ( fact_oee_diario[min_operativos] ), SUM ( fact_oee_diario[min_disponibles] ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: OEE
+		lineageTag: 4de2c045-6e5a-4aa8-85de-8469727b92a9
+
+	/// Trozas reales / trozas posibles a capacidad nominal en los minutos operativos, máximo 100 %.
+	measure Desempeño =
+			MIN (
+				1,
+				DIVIDE (
+					SUM ( fact_oee_diario[trozas] ),
+					SUMX ( fact_oee_diario, DIVIDE ( fact_oee_diario[trozas_hora] * fact_oee_diario[min_operativos], 60 ) )
+				)
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: OEE
+		lineageTag: 9c47cc80-3728-4f85-b8d6-23780c014bb0
+
+	/// m3 de primera / m3 de tablas.
+	measure Calidad = DIVIDE ( SUM ( fact_oee_diario[m3_primera] ), SUM ( fact_oee_diario[m3_tablas] ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: OEE
+		lineageTag: 1d10dbaf-066f-4ec5-aa4e-2d7a40339a00
+
+	/// Disponibilidad x Desempeño x Calidad, calculados sobre los totales del período.
+	measure OEE = [Disponibilidad] * [Desempeño] * [Calidad]
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: OEE
+		lineageTag: 4b69e65d-99a3-4f91-a87c-83818e22dc87
+
+	/// Minutos de paradas no planificadas.
+	measure 'Min. paradas no planificadas' = SUM ( fact_oee_diario[min_no_planificadas] )
+		formatString: #,0
+		displayFolder: OEE
+		lineageTag: 3b0e5e2e-8369-4177-adec-599981054e7e
+
+	/// Cantidad de cargas de secado.
+	measure Cargas = COUNTROWS ( fact_secado )
+		formatString: #,0
+		displayFolder: Secado
+		lineageTag: fe0e1726-a8ba-4338-8347-33112695cdfb
+
+	/// Cargas con humedad final entre 10 % y 12 % / total de cargas.
+	measure '% humedad en rango' = DIVIDE ( CALCULATE ( COUNTROWS ( fact_secado ), fact_secado[en_rango] = TRUE () ), [Cargas] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Secado
+		lineageTag: eacaa6c9-4d91-4324-baba-ce50883608c8
+
+	/// Toneladas de vapor / m3 secados. Ponderado por volumen.
+	measure 'Vapor t por m3' = DIVIDE ( SUM ( fact_secado[vapor_t] ), SUM ( fact_secado[volumen_m3] ) )
+		formatString: 0.000
+		displayFolder: Secado
+		lineageTag: adedcc48-e122-40ae-b28d-255c2238ab7b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Duración promedio del secado.
+	measure 'Horas promedio por carga' = AVERAGE ( fact_secado[horas] )
+		formatString: #,0.0
+		displayFolder: Secado
+		lineageTag: f8d30e27-39d1-4d86-b3c9-1530e4224d00
+
+	/// Cargas marcadas como anómalas por el modelo de detección.
+	measure 'Cargas anómalas' = CALCULATE ( COUNTROWS ( anomalias_secado ), anomalias_secado[anomala] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: Secado
+		lineageTag: 9369e0ad-a5d9-4ae4-b406-a01610263c6b
+
+	/// Cantidad de pedidos.
+	measure Pedidos = COUNTROWS ( fact_pedidos )
+		formatString: #,0
+		displayFolder: Pedidos
+		lineageTag: ac15e147-8e1e-489f-801d-c39dd4e27019
+
+	/// Volumen pedido.
+	measure 'm3 pedidos' = SUM ( fact_pedidos[volumen_m3] )
+		formatString: #,0.0
+		displayFolder: Pedidos
+		lineageTag: a050b3fa-b332-4167-a3be-4e7adc378278
+
+	/// Valor de los pedidos.
+	measure 'Valor pedidos USD' = SUM ( fact_pedidos[valor_usd] )
+		formatString: \$#,0
+		displayFolder: Pedidos
+		lineageTag: e8e8a3a3-3655-46aa-b7f8-4f21c1e5883a
+
+	/// Pedidos con fecha de embarque.
+	measure 'Pedidos embarcados' = CALCULATE ( [Pedidos], fact_pedidos[estado] = "embarcado" )
+		formatString: #,0
+		displayFolder: Pedidos
+		lineageTag: b076b3e7-065a-450c-91ee-af32167b2ee3
+
+	/// Pedidos sin embarcar con la fecha prometida vencida.
+	measure 'Pedidos atrasados' = CALCULATE ( [Pedidos], fact_pedidos[estado] = "atrasado" ) + 0
+		formatString: #,0
+		displayFolder: Pedidos
+		lineageTag: 7792ffda-0ead-4d7a-af0e-f590299fd511
+
+	/// Pedidos embarcados sin atraso / pedidos embarcados.
+	measure '% embarcados a tiempo' =
+			DIVIDE (
+				CALCULATE ( [Pedidos], fact_pedidos[estado] = "embarcado", fact_pedidos[dias_atraso] = 0 ),
+				[Pedidos embarcados]
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Pedidos
+		lineageTag: 5fd56f6e-e78b-4605-9fc6-c74430e40048
+
+	/// Promedio de días de atraso de los pedidos embarcados.
+	measure 'Días de atraso promedio' = CALCULATE ( AVERAGE ( fact_pedidos[dias_atraso] ), fact_pedidos[estado] = "embarcado" )
+		formatString: #,0.0
+		displayFolder: Pedidos
+		lineageTag: ca827da8-75c0-46dd-929a-67720038967a
+
+	/// Volumen en stock sin embarcar.
+	measure 'm3 en stock' = SUM ( fact_stock[volumen_m3] )
+		formatString: #,0.0
+		displayFolder: Stock
+		lineageTag: d08cfd6a-18b7-4dee-a84a-6e3586b1976e
+
+	/// Paquetes en stock sin embarcar.
+	measure 'Paquetes en stock' = SUM ( fact_stock[paquetes] )
+		formatString: #,0
+		displayFolder: Stock
+		lineageTag: 17de8912-29fc-4ec7-b4f7-5bad5b699dac
+
+	/// Contenedores a la UE controlados para EUDR.
+	measure Contenedores = DISTINCTCOUNT ( eudr_contenedores[contenedor_id] )
+		formatString: #,0
+		displayFolder: EUDR y FSC
+		lineageTag: a83d02a8-d445-48b4-b43b-759730e2f704
+
+	/// Contenedores con al menos un rodal sin polígono: la declaración EUDR no puede presentarse.
+	measure 'Contenedores incompletos' = CALCULATE ( [Contenedores], eudr_contenedores[completo] = "Incompleto" ) + 0
+		formatString: #,0
+		displayFolder: EUDR y FSC
+		lineageTag: 24e9789e-b5fe-4dfe-a3f9-4349e29694e2
+
+	/// Contenedores con todos los rodales georreferenciados / total.
+	measure '% contenedores completos' = DIVIDE ( [Contenedores] - [Contenedores incompletos], [Contenedores] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: EUDR y FSC
+		lineageTag: 895e411a-e9c0-490d-88e0-08be6c131a0e
+
+	/// Combinaciones mes y especie donde se vendió más volumen FSC del producido.
+	measure 'Meses FSC fuera de balance' = CALCULATE ( COUNTROWS ( fsc_balance_mensual ), fsc_balance_mensual[ok_volumen] = FALSE () ) + 0
+		formatString: #,0
+		displayFolder: EUDR y FSC
+		lineageTag: 5ad140b0-7958-426f-be0a-bbd946ced9d8
+
+	/// Volumen de paquetes embarcados, contando cada paquete una sola vez.
+	measure 'm3 trazados' =
+			SUMX (
+				SUMMARIZE ( fact_trazabilidad, fact_trazabilidad[paquete_id], fact_trazabilidad[volumen_m3] ),
+				fact_trazabilidad[volumen_m3]
+			)
+		formatString: #,0.0
+		displayFolder: EUDR y FSC
+		lineageTag: e2b7afc9-9c59-4d37-a80f-39426e3dec3a
+
+	/// Cantidad de reclamos de clientes.
+	measure Reclamos = COUNTROWS ( reclamos_ia )
+		formatString: #,0
+		displayFolder: IA
+		lineageTag: b468fd67-ce01-4d5d-9b92-f116c0734d00
+
+	/// Reclamos que la IA clasificó con gravedad alta.
+	measure 'Reclamos de gravedad alta' = CALCULATE ( [Reclamos], reclamos_ia[gravedad] = "alta" ) + 0
+		formatString: #,0
+		displayFolder: IA
+		lineageTag: 04eb3722-e5e1-478f-901f-01c3b521b4bc
+
+	/// Cantidad de alertas de planta.
+	measure Alertas = COUNTROWS ( alertas_ia )
+		formatString: #,0
+		displayFolder: IA
+		lineageTag: b1b3fa31-618d-4887-98d4-159bd366322f
+
+	/// Alertas con prioridad alta.
+	measure 'Alertas de prioridad alta' = CALCULATE ( [Alertas], alertas_ia[prioridad] = "alta" ) + 0
+		formatString: #,0
+		displayFolder: IA
+		lineageTag: bbb756ec-88b6-4a8b-8e6b-5dbcf17ec898
+
+	/// Rendimiento % de todo el período filtrado, para la línea de referencia.
+	measure 'Rendimiento % promedio período' = CALCULATE ( [Rendimiento %], ALLSELECTED ( dim_fecha ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Producción
+		lineageTag: a197e0f4-bdd6-47b9-a88b-8559c3dd0b7e
+
+	/// Promedio del diámetro de punta fina de las trozas, en cm.
+	measure 'Diámetro punta fina medio (cm)' = AVERAGE ( fact_trozas[diam_punta_fina_cm] )
+		formatString: #,0.0
+		displayFolder: Producción
+		lineageTag: e249b1ce-6791-4267-8565-0550043fdb97
+
+	/// OEE de los últimos 7 días calculado sobre los totales de la ventana (no promedio de porcentajes).
+	measure 'OEE 7 días' = CALCULATE ( [OEE], DATESINPERIOD ( dim_fecha[fecha], MAX ( dim_fecha[fecha] ), -7, DAY ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: OEE
+		lineageTag: 3ca6782c-9dd0-48a5-a35c-ba6c5a3b10bf
+
+	/// Vapor t por m3 de todo el período filtrado, para la línea de referencia.
+	measure 'Vapor t por m3 promedio período' = CALCULATE ( [Vapor t por m3], ALLSELECTED ( dim_fecha ) )
+		formatString: 0.000
+		displayFolder: Secado
+		lineageTag: 8443d02b-5912-417c-980f-c6bff429156b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// % embarcados a tiempo de todo el período filtrado, para la línea de referencia.
+	measure '% embarcados a tiempo promedio período' = CALCULATE ( [% embarcados a tiempo], ALLSELECTED ( dim_fecha ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Pedidos
+		lineageTag: 8bfa340a-5749-4cb5-80e9-33ae1f741a30
+
+	/// Volumen de tablas producido según el balance FSC mensual.
+	measure 'm3 tablas FSC' = SUM ( fsc_balance_mensual[m3_tablas] )
+		formatString: #,0.0
+		displayFolder: EUDR y FSC
+		lineageTag: 7fec7762-4053-42dd-8fb3-2eee87c5f215
+
+	/// Volumen embarcado como FSC según el balance FSC mensual.
+	measure 'm3 vendidos FSC' = SUM ( fsc_balance_mensual[m3_vendidos_fsc] )
+		formatString: #,0.0
+		displayFolder: EUDR y FSC
+		lineageTag: 5ae90b8c-1d2a-436a-b377-9764ebdc3457
+
+	/// Texto: m3 trozas del último mes completo y variación % contra el mes anterior.
+	measure 'Comp. m3 trozas' =
+			VAR u = CALCULATE ( MAX ( fact_trozas[fecha] ) )
+			VAR ult = DATE ( YEAR ( u ), MONTH ( u ), DAY ( u ) )
+			VAR fin = IF ( EOMONTH ( ult, 0 ) < TODAY (), EOMONTH ( ult, 0 ), EOMONTH ( ult, -1 ) )
+			VAR iniA = EOMONTH ( fin, -1 ) + 1
+			VAR iniB = EOMONTH ( fin, -2 ) + 1
+			VAR a = CALCULATE ( [m3 trozas], DATESBETWEEN ( dim_fecha[fecha], iniA, fin ) )
+			VAR b = CALCULATE ( [m3 trozas], DATESBETWEEN ( dim_fecha[fecha], iniB, iniA - 1 ) )
+			RETURN
+			    IF ( ISBLANK ( u ), BLANK (),
+			        FORMAT ( fin, "mm/yyyy" ) & ": " & FORMAT ( a, "#,0" ) & "  (" & FORMAT ( DIVIDE ( a - b, b ), "+0.0%;-0.0%" ) & " vs mes anterior)" )
+		displayFolder: Títulos
+		lineageTag: 5fd3b403-a96a-4475-87cc-e5ca9e96231d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: rendimiento del último mes completo y diferencia en puntos contra el mes anterior.
+	measure 'Comp. Rendimiento %' =
+			VAR u = CALCULATE ( MAX ( fact_trozas[fecha] ) )
+			VAR ult = DATE ( YEAR ( u ), MONTH ( u ), DAY ( u ) )
+			VAR fin = IF ( EOMONTH ( ult, 0 ) < TODAY (), EOMONTH ( ult, 0 ), EOMONTH ( ult, -1 ) )
+			VAR iniA = EOMONTH ( fin, -1 ) + 1
+			VAR iniB = EOMONTH ( fin, -2 ) + 1
+			VAR a = CALCULATE ( [Rendimiento %], DATESBETWEEN ( dim_fecha[fecha], iniA, fin ) )
+			VAR b = CALCULATE ( [Rendimiento %], DATESBETWEEN ( dim_fecha[fecha], iniB, iniA - 1 ) )
+			RETURN
+			    IF ( ISBLANK ( u ), BLANK (),
+			        FORMAT ( fin, "mm/yyyy" ) & ": " & FORMAT ( a, "0.0%" ) & "  (" & FORMAT ( ( a - b ) * 100, "+0.0;-0.0" ) & " pts" & " vs mes anterior)" )
+		displayFolder: Títulos
+		lineageTag: 553ed180-dfa5-48b2-925d-1286f7674113
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: OEE del último mes completo y diferencia en puntos contra el mes anterior.
+	measure 'Comp. OEE' =
+			VAR u = CALCULATE ( MAX ( fact_oee_diario[fecha] ) )
+			VAR ult = DATE ( YEAR ( u ), MONTH ( u ), DAY ( u ) )
+			VAR fin = IF ( EOMONTH ( ult, 0 ) < TODAY (), EOMONTH ( ult, 0 ), EOMONTH ( ult, -1 ) )
+			VAR iniA = EOMONTH ( fin, -1 ) + 1
+			VAR iniB = EOMONTH ( fin, -2 ) + 1
+			VAR a = CALCULATE ( [OEE], DATESBETWEEN ( dim_fecha[fecha], iniA, fin ) )
+			VAR b = CALCULATE ( [OEE], DATESBETWEEN ( dim_fecha[fecha], iniB, iniA - 1 ) )
+			RETURN
+			    IF ( ISBLANK ( u ), BLANK (),
+			        FORMAT ( fin, "mm/yyyy" ) & ": " & FORMAT ( a, "0.0%" ) & "  (" & FORMAT ( ( a - b ) * 100, "+0.0;-0.0" ) & " pts" & " vs mes anterior)" )
+		displayFolder: Títulos
+		lineageTag: 95765ded-13ab-4f1a-8e8a-0b0a63c82e57
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: % de cargas en rango del último mes completo y diferencia en puntos contra el mes anterior.
+	measure 'Comp. % humedad en rango' =
+			VAR u = CALCULATE ( MAX ( fact_secado[fin] ) )
+			VAR ult = DATE ( YEAR ( u ), MONTH ( u ), DAY ( u ) )
+			VAR fin = IF ( EOMONTH ( ult, 0 ) < TODAY (), EOMONTH ( ult, 0 ), EOMONTH ( ult, -1 ) )
+			VAR iniA = EOMONTH ( fin, -1 ) + 1
+			VAR iniB = EOMONTH ( fin, -2 ) + 1
+			VAR a = CALCULATE ( [% humedad en rango], DATESBETWEEN ( dim_fecha[fecha], iniA, fin ) )
+			VAR b = CALCULATE ( [% humedad en rango], DATESBETWEEN ( dim_fecha[fecha], iniB, iniA - 1 ) )
+			RETURN
+			    IF ( ISBLANK ( u ), BLANK (),
+			        FORMAT ( fin, "mm/yyyy" ) & ": " & FORMAT ( a, "0.0%" ) & "  (" & FORMAT ( ( a - b ) * 100, "+0.0;-0.0" ) & " pts" & " vs mes anterior)" )
+		displayFolder: Títulos
+		lineageTag: 53823a2b-dbf5-4856-892c-f02756d9e3a7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: % embarcado a tiempo del último mes completo y diferencia en puntos contra el mes anterior.
+	measure 'Comp. % embarcados a tiempo' =
+			VAR u = CALCULATE ( MAX ( fact_pedidos[fecha] ) )
+			VAR ult = DATE ( YEAR ( u ), MONTH ( u ), DAY ( u ) )
+			VAR fin = IF ( EOMONTH ( ult, 0 ) < TODAY (), EOMONTH ( ult, 0 ), EOMONTH ( ult, -1 ) )
+			VAR iniA = EOMONTH ( fin, -1 ) + 1
+			VAR iniB = EOMONTH ( fin, -2 ) + 1
+			VAR a = CALCULATE ( [% embarcados a tiempo], DATESBETWEEN ( dim_fecha[fecha], iniA, fin ) )
+			VAR b = CALCULATE ( [% embarcados a tiempo], DATESBETWEEN ( dim_fecha[fecha], iniB, iniA - 1 ) )
+			RETURN
+			    IF ( ISBLANK ( u ), BLANK (),
+			        FORMAT ( fin, "mm/yyyy" ) & ": " & FORMAT ( a, "0.0%" ) & "  (" & FORMAT ( ( a - b ) * 100, "+0.0;-0.0" ) & " pts" & " vs mes anterior)" )
+		displayFolder: Títulos
+		lineageTag: 7da93134-dcee-4859-b2ae-e1a7091c8707
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: % de contenedores completos del último mes completo y diferencia en puntos contra el mes anterior.
+	measure 'Comp. % contenedores completos' =
+			VAR u = CALCULATE ( MAX ( eudr_contenedores[fecha_embarque] ) )
+			VAR ult = DATE ( YEAR ( u ), MONTH ( u ), DAY ( u ) )
+			VAR fin = IF ( EOMONTH ( ult, 0 ) < TODAY (), EOMONTH ( ult, 0 ), EOMONTH ( ult, -1 ) )
+			VAR iniA = EOMONTH ( fin, -1 ) + 1
+			VAR iniB = EOMONTH ( fin, -2 ) + 1
+			VAR a = CALCULATE ( [% contenedores completos], DATESBETWEEN ( dim_fecha[fecha], iniA, fin ) )
+			VAR b = CALCULATE ( [% contenedores completos], DATESBETWEEN ( dim_fecha[fecha], iniB, iniA - 1 ) )
+			RETURN
+			    IF ( ISBLANK ( u ), BLANK (),
+			        FORMAT ( fin, "mm/yyyy" ) & ": " & FORMAT ( a, "0.0%" ) & "  (" & FORMAT ( ( a - b ) * 100, "+0.0;-0.0" ) & " pts" & " vs mes anterior)" )
+		displayFolder: Títulos
+		lineageTag: 8b7b6b23-ae29-468d-bd77-52fae77e47a8
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: rendimiento del último mes completo comparado con el promedio del período.
+	measure 'Título rendimiento' =
+			VAR u = CALCULATE ( MAX ( fact_trozas[fecha] ) )
+			VAR ult = DATE ( YEAR ( u ), MONTH ( u ), DAY ( u ) )
+			VAR fin = IF ( EOMONTH ( ult, 0 ) < TODAY (), EOMONTH ( ult, 0 ), EOMONTH ( ult, -1 ) )
+			VAR r = CALCULATE ( [Rendimiento %], DATESBETWEEN ( dim_fecha[fecha], EOMONTH ( fin, -1 ) + 1, fin ) )
+			VAR dif = ( r - [Rendimiento % promedio período] ) * 100
+			RETURN
+			    "Rendimiento " & FORMAT ( fin, "mm/yyyy" ) & ": " & FORMAT ( r, "0.0%" ) & ", "
+			        & FORMAT ( ABS ( dif ), "0.0" ) & " pts " & IF ( dif >= 0, "sobre", "bajo" ) & " el promedio del período"
+		displayFolder: Títulos
+		lineageTag: f6148d2e-88a2-4aaa-9522-0faa2c04587b
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: rendimiento real contra el esperado por el modelo y turnos con desvío.
+	measure 'Título modelo' =
+			"Rendimiento real " & FORMAT ( [Rend. real %], "0.0%" ) & " vs esperado " & FORMAT ( [Rend. esperado %], "0.0%" )
+			    & " · " & FORMAT ( [Turnos con desvío], "0" ) & " turnos más de 3 pts bajo el modelo"
+		displayFolder: Títulos
+		lineageTag: 0be42d06-a645-478e-a5c0-489a9e265a0c
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: OEE del período y componente con mayor pérdida.
+	measure 'Título OEE' =
+			VAR d = [Disponibilidad]
+			VAR e = [Desempeño]
+			VAR c = [Calidad]
+			VAR m = MIN ( d, MIN ( e, c ) )
+			RETURN
+			    "OEE " & FORMAT ( [OEE], "0.0%" ) & ": la mayor pérdida está en "
+			        & SWITCH ( m, d, "disponibilidad", e, "desempeño", "calidad" ) & " (" & FORMAT ( m, "0.0%" ) & ")"
+		displayFolder: Títulos
+		lineageTag: 932c3fc3-2ea6-44bf-879d-05b384fe91b6
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: % de cargas en rango y cámara con peor resultado.
+	measure 'Título secado' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_camara[camara_id] ), "@p", [% humedad en rango] ), NOT ISBLANK ( [@p] ) )
+			VAR peor = TOPN ( 1, t, [@p], ASC )
+			RETURN
+			    FORMAT ( [% humedad en rango], "0.0%" ) & " de las cargas terminó con humedad de 10 a 12 %. Peor cámara: "
+			        & MAXX ( peor, dim_camara[camara_id] ) & " (" & FORMAT ( MAXX ( peor, [@p] ), "0.0%" ) & ")"
+		displayFolder: Títulos
+		lineageTag: b33910ac-5e5c-40e1-b7ae-2f9423755deb
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: % de pedidos embarcados a tiempo y pedidos atrasados.
+	measure 'Título pedidos' =
+			FORMAT ( [% embarcados a tiempo], "0.0%" ) & " de los pedidos embarcados salió a tiempo · "
+			    & FORMAT ( [Pedidos atrasados], "0" ) & " pedidos vencidos sin embarcar"
+		displayFolder: Títulos
+		lineageTag: 4505386a-fbd5-48f9-b8fe-ba840067e884
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: contenedores a la UE que no pueden declararse por EUDR.
+	measure 'Título EUDR' =
+			FORMAT ( [Contenedores incompletos], "0" ) & " de " & FORMAT ( [Contenedores], "0" )
+			    & " contenedores a la UE no pueden declararse: tienen rodales sin polígono"
+		displayFolder: Títulos
+		lineageTag: 1d0ea082-9247-4a66-b401-e6c05e247e04
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Rodal del punto (texto), para el tooltip del mapa.
+	measure Rodal = SELECTEDVALUE ( dim_rodal[rodal_id] )
+		displayFolder: EUDR y FSC
+		lineageTag: 8ec3e035-bc04-488c-82ce-9ddec4145434
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Última fecha con trozas procesadas, sin tener en cuenta el filtro de fechas. Limita los cálculos de tiempo al período con datos.
+	measure 'Última fecha con datos' = CALCULATE ( MAX ( fact_trozas[fecha] ), REMOVEFILTERS ( dim_fecha ) )
+		formatString: dd/mm/yyyy
+		displayFolder: Tiempo
+		lineageTag: 05712c9e-025b-496f-9f9f-cc31a0ca6378
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// m3 trozas del mes hasta la última fecha con datos (mes completo si ya terminó).
+	measure 'm3 trozas MTD' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			VAR ini = EOMONTH ( fin, -1 ) + 1
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [m3 trozas], DATESBETWEEN ( dim_fecha[fecha], ini, fin ) ) )
+		formatString: #,0.0
+		displayFolder: Tiempo
+		lineageTag: c1e7aac6-763d-4007-9c70-aa9bc8af447f
+
+	/// m3 trozas del mismo período del mes anterior.
+	measure 'm3 trozas mes anterior' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			VAR iniAnt = EOMONTH ( fin, -2 ) + 1
+			VAR finAnt = IF ( fin = EOMONTH ( fin, 0 ), EOMONTH ( fin, -1 ), EDATE ( fin, -1 ) )
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [m3 trozas], DATESBETWEEN ( dim_fecha[fecha], iniAnt, finAnt ) ) )
+		formatString: #,0.0
+		displayFolder: Tiempo
+		lineageTag: 5bd7e472-bd04-4757-abb9-34ce9af35612
+
+	/// Variación % de m3 trozas MTD contra el mismo período del mes anterior.
+	measure 'm3 trozas var. % mes anterior' = DIVIDE ( [m3 trozas MTD] - [m3 trozas mes anterior], [m3 trozas mes anterior] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Tiempo
+		lineageTag: 9a428688-7aa7-48dd-a730-5f9cb0e6773d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PERCENTAGE_FORMATTING"]}
+
+	/// m3 trozas acumulados en el año hasta la última fecha con datos.
+	measure 'm3 trozas YTD' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [m3 trozas], DATESBETWEEN ( dim_fecha[fecha], DATE ( YEAR ( fin ), 1, 1 ), fin ) ) )
+		formatString: #,0.0
+		displayFolder: Tiempo
+		lineageTag: 6d9efdc0-8822-4603-9025-9060d77e28f0
+
+	/// Rendimiento % del mes hasta la última fecha con datos. Ponderado por volumen.
+	measure 'Rendimiento % MTD' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			VAR ini = EOMONTH ( fin, -1 ) + 1
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [Rendimiento %], DATESBETWEEN ( dim_fecha[fecha], ini, fin ) ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempo
+		lineageTag: 7113864b-7648-459b-a0fd-ece4ee3e742f
+
+	/// Rendimiento % del mismo período del mes anterior.
+	measure 'Rendimiento % mes anterior' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			VAR iniAnt = EOMONTH ( fin, -2 ) + 1
+			VAR finAnt = IF ( fin = EOMONTH ( fin, 0 ), EOMONTH ( fin, -1 ), EDATE ( fin, -1 ) )
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [Rendimiento %], DATESBETWEEN ( dim_fecha[fecha], iniAnt, finAnt ) ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempo
+		lineageTag: ab76c8b3-8d3e-4b91-a3eb-25c86032dd12
+
+	/// Rendimiento % MTD menos el del mismo período del mes anterior, en puntos.
+	measure 'Rend. var. pts mes anterior' =
+			IF (
+			    NOT ISBLANK ( [Rendimiento % mes anterior] ),
+			    ( [Rendimiento % MTD] - [Rendimiento % mes anterior] ) * 100
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Tiempo
+		lineageTag: dba8791d-75ee-4d18-aa7c-94f02b20b07f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Rendimiento % acumulado en el año. Ponderado por volumen.
+	measure 'Rendimiento % YTD' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [Rendimiento %], DATESBETWEEN ( dim_fecha[fecha], DATE ( YEAR ( fin ), 1, 1 ), fin ) ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempo
+		lineageTag: d5a8bec0-4098-4554-bc12-35fce6bfbb3c
+
+	/// OEE del mes hasta la última fecha con datos, sobre los totales del período.
+	measure 'OEE MTD' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			VAR ini = EOMONTH ( fin, -1 ) + 1
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [OEE], DATESBETWEEN ( dim_fecha[fecha], ini, fin ) ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempo
+		lineageTag: a6aa7a91-1928-4af6-b662-18f6034ffdd8
+
+	/// OEE del mismo período del mes anterior.
+	measure 'OEE mes anterior' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			VAR iniAnt = EOMONTH ( fin, -2 ) + 1
+			VAR finAnt = IF ( fin = EOMONTH ( fin, 0 ), EOMONTH ( fin, -1 ), EDATE ( fin, -1 ) )
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [OEE], DATESBETWEEN ( dim_fecha[fecha], iniAnt, finAnt ) ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempo
+		lineageTag: 8976e3b0-1eb4-488e-9739-bc95ea9f69a8
+
+	/// OEE MTD menos el del mismo período del mes anterior, en puntos.
+	measure 'OEE var. pts mes anterior' =
+			IF (
+			    NOT ISBLANK ( [OEE mes anterior] ),
+			    ( [OEE MTD] - [OEE mes anterior] ) * 100
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Tiempo
+		lineageTag: 24b75401-511a-44d4-b910-f660b15e3994
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// % embarcados a tiempo del mes hasta la última fecha con datos.
+	measure '% embarcados a tiempo MTD' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			VAR ini = EOMONTH ( fin, -1 ) + 1
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [% embarcados a tiempo], DATESBETWEEN ( dim_fecha[fecha], ini, fin ) ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempo
+		lineageTag: ae333ec7-c2da-434a-9ebd-fec31f24d391
+
+	/// % embarcados a tiempo del mismo período del mes anterior.
+	measure '% embarcados a tiempo mes anterior' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			VAR iniAnt = EOMONTH ( fin, -2 ) + 1
+			VAR finAnt = IF ( fin = EOMONTH ( fin, 0 ), EOMONTH ( fin, -1 ), EDATE ( fin, -1 ) )
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [% embarcados a tiempo], DATESBETWEEN ( dim_fecha[fecha], iniAnt, finAnt ) ) )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Tiempo
+		lineageTag: f07698ba-b929-4d3c-bf51-85b9266c9d70
+
+	/// % embarcados a tiempo MTD menos el del mismo período del mes anterior, en puntos.
+	measure 'A tiempo var. pts mes anterior' =
+			IF (
+			    NOT ISBLANK ( [% embarcados a tiempo mes anterior] ),
+			    ( [% embarcados a tiempo MTD] - [% embarcados a tiempo mes anterior] ) * 100
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Tiempo
+		lineageTag: c3cb5e4a-c18f-4c9e-97c8-b4ccdf3e1277
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Valor de las tablas obtenidas acumulado en el año.
+	measure 'Valor USD YTD' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [Valor USD], DATESBETWEEN ( dim_fecha[fecha], DATE ( YEAR ( fin ), 1, 1 ), fin ) ) )
+		formatString: \$#,0
+		displayFolder: Tiempo
+		lineageTag: 152bf1f8-8cc0-4ce1-b3d6-c8d086e0b549
+
+	/// Valor de los pedidos acumulado en el año.
+	measure 'Valor pedidos USD YTD' =
+			VAR fin = MIN ( MAX ( dim_fecha[fecha] ), [Última fecha con datos] )
+			RETURN
+			    IF ( ISBLANK ( fin ), BLANK (), CALCULATE ( [Valor pedidos USD], DATESBETWEEN ( dim_fecha[fecha], DATE ( YEAR ( fin ), 1, 1 ), fin ) ) )
+		formatString: \$#,0
+		displayFolder: Tiempo
+		lineageTag: bd4f00a9-abd2-472e-ac2f-c6a0873455f9
+
+	/// Meta de rendimiento de cada línea, ponderada por m3 de trozas de la línea.
+	measure 'Meta rendimiento %' =
+			DIVIDE (
+			    SUMX (
+			        VALUES ( dim_linea[linea] ),
+			        CALCULATE ( [m3 trozas] )
+			            * LOOKUPVALUE ( metas[valor], metas[indicador], "Rendimiento %", metas[linea], dim_linea[linea] )
+			    ),
+			    [m3 trozas]
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Metas
+		lineageTag: cfbd6780-937b-46b8-b549-b6643e57eb02
+
+	/// Rendimiento % menos la meta, en puntos. Negativo = bajo la meta.
+	measure 'Rend. vs meta (pts)' = IF ( NOT ISBLANK ( [Meta rendimiento %] ), ( [Rendimiento %] - [Meta rendimiento %] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Metas
+		lineageTag: aad7cec8-3930-436e-a0d3-c05a291e4693
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Meta de OEE de cada línea, ponderada por los minutos disponibles de la línea.
+	measure 'Meta OEE' =
+			DIVIDE (
+			    SUMX (
+			        VALUES ( dim_linea[linea] ),
+			        CALCULATE ( SUM ( fact_oee_diario[min_disponibles] ) )
+			            * LOOKUPVALUE ( metas[valor], metas[indicador], "OEE", metas[linea], dim_linea[linea] )
+			    ),
+			    SUM ( fact_oee_diario[min_disponibles] )
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Metas
+		lineageTag: 79b1b8dc-aaf6-4ae3-b356-b0aa7fa080ef
+
+	/// OEE menos la meta, en puntos. Negativo = bajo la meta.
+	measure 'OEE vs meta (pts)' = IF ( NOT ISBLANK ( [Meta OEE] ), ( [OEE] - [Meta OEE] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Metas
+		lineageTag: 89bccc60-0aae-416f-8148-8e731dc447d0
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Meta de cargas con humedad final en rango, para toda la planta.
+	measure 'Meta % humedad en rango' = LOOKUPVALUE ( metas[valor], metas[indicador], "% humedad en rango", metas[linea], "Planta" )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Metas
+		lineageTag: 5865d90f-d6a4-446f-bba7-514a20a4f39d
+
+	/// % humedad en rango menos la meta, en puntos.
+	measure 'Humedad vs meta (pts)' = IF ( NOT ISBLANK ( [% humedad en rango] ), ( [% humedad en rango] - [Meta % humedad en rango] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Metas
+		lineageTag: 2ce83c8a-0fa8-43d5-a6d6-ad17835bd551
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Meta de pedidos embarcados a tiempo, para toda la planta.
+	measure 'Meta % embarcados a tiempo' = LOOKUPVALUE ( metas[valor], metas[indicador], "% embarcados a tiempo", metas[linea], "Planta" )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Metas
+		lineageTag: e9135184-a8bf-4d91-b869-c38636376503
+
+	/// % embarcados a tiempo menos la meta, en puntos.
+	measure 'A tiempo vs meta (pts)' = IF ( NOT ISBLANK ( [% embarcados a tiempo] ), ( [% embarcados a tiempo] - [Meta % embarcados a tiempo] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Metas
+		lineageTag: 99d07ca3-4ea8-4e16-890a-11f9ede57d34
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Meta de contenedores a la UE con la declaración EUDR completa.
+	measure 'Meta % contenedores completos' = LOOKUPVALUE ( metas[valor], metas[indicador], "% contenedores completos", metas[linea], "Planta" )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Metas
+		lineageTag: 04592bdc-02da-49c8-be47-dc8e747349c1
+
+	/// % contenedores completos menos la meta, en puntos.
+	measure 'EUDR vs meta (pts)' = IF ( NOT ISBLANK ( [% contenedores completos] ), ( [% contenedores completos] - [Meta % contenedores completos] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Metas
+		lineageTag: e4e88d1d-c612-44d0-af9c-721e43230474
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Cuántos de los 5 indicadores con meta (rendimiento, OEE, humedad, a tiempo, EUDR) la cumplen en el período.
+	measure 'Indicadores en meta' =
+			VAR r = [Rend. vs meta (pts)]
+			VAR o = [OEE vs meta (pts)]
+			VAR h = [Humedad vs meta (pts)]
+			VAR t = [A tiempo vs meta (pts)]
+			VAR e = [EUDR vs meta (pts)]
+			RETURN
+			    IF ( NOT ISBLANK ( r ) && r >= 0, 1, 0 ) + IF ( NOT ISBLANK ( o ) && o >= 0, 1, 0 )
+			        + IF ( NOT ISBLANK ( h ) && h >= 0, 1, 0 ) + IF ( NOT ISBLANK ( t ) && t >= 0, 1, 0 )
+			        + IF ( NOT ISBLANK ( e ) && e >= 0, 1, 0 )
+		formatString: #,0
+		displayFolder: Metas
+		lineageTag: d8ebea13-bfbb-4fb6-af64-048f41b248ac
+
+	/// m3 trazados asignados a la fecha de producción del paquete (activa la relación inactiva con dim_fecha) en vez de la de embarque.
+	measure 'm3 trazados por fecha de producción' = CALCULATE ( [m3 trazados], USERELATIONSHIP ( fact_trazabilidad[fecha_produccion], dim_fecha[fecha] ) )
+		formatString: #,0.0
+		displayFolder: EUDR y FSC
+		lineageTag: aa247287-8481-4b77-95e4-d81c0abf716e
+
+	/// Paquetes embarcados (fecha de embarque, la relación activa), contando cada paquete una vez.
+	measure 'Paquetes embarcados' = DISTINCTCOUNT ( fact_trazabilidad[paquete_id] )
+		formatString: #,0
+		displayFolder: EUDR y FSC
+		lineageTag: c09ca542-fb85-4b23-8ca4-00c80b8f127d
+
+	/// Color del valor según la meta: verde si cumple, naranja si está por debajo. Para formato condicional.
+	measure 'Color rendimiento' =
+			VAR d = [Rend. vs meta (pts)]
+			RETURN
+			    IF ( ISBLANK ( d ), BLANK (), IF ( d >= 0, "#009E73", "#D55E00" ) )
+		displayFolder: Formato
+		lineageTag: 076f63fb-da52-46e3-b72a-e6f5db11651e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Color del OEE según la meta. Para formato condicional.
+	measure 'Color OEE' =
+			VAR d = [OEE vs meta (pts)]
+			RETURN
+			    IF ( ISBLANK ( d ), BLANK (), IF ( d >= 0, "#009E73", "#D55E00" ) )
+		displayFolder: Formato
+		lineageTag: 9ae17faa-eef9-4df5-98cd-ea83029ff4a5
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Color del % humedad en rango según la meta. Para formato condicional.
+	measure 'Color humedad' =
+			VAR d = [Humedad vs meta (pts)]
+			RETURN
+			    IF ( ISBLANK ( d ), BLANK (), IF ( d >= 0, "#009E73", "#D55E00" ) )
+		displayFolder: Formato
+		lineageTag: 2fdf5f4c-1fa4-4016-a9ca-b8a898463233
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Color del % embarcados a tiempo según la meta. Para formato condicional.
+	measure 'Color a tiempo' =
+			VAR d = [A tiempo vs meta (pts)]
+			RETURN
+			    IF ( ISBLANK ( d ), BLANK (), IF ( d >= 0, "#009E73", "#D55E00" ) )
+		displayFolder: Formato
+		lineageTag: d6b1bf27-746c-4411-9788-3e7f2401b0f5
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Color del % contenedores completos según la meta. Para formato condicional.
+	measure 'Color EUDR' =
+			VAR d = [EUDR vs meta (pts)]
+			RETURN
+			    IF ( ISBLANK ( d ), BLANK (), IF ( d >= 0, "#009E73", "#D55E00" ) )
+		displayFolder: Formato
+		lineageTag: cb6b2577-ff81-4d3d-9fcc-9d4fdd308e4a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: rodal seleccionado con predio, especie y certificación. Título de la página de detalle.
+	measure 'Título detalle rodal' =
+			"Rodal " & SELECTEDVALUE ( dim_rodal[rodal_id], "(varios)" )
+			    & " · predio " & SELECTEDVALUE ( dim_rodal[predio], "-" )
+			    & " · " & SELECTEDVALUE ( dim_rodal[especie], "-" )
+			    & " · certificación " & SELECTEDVALUE ( dim_rodal[certificacion], "-" )
+		displayFolder: Títulos
+		lineageTag: f8b2e9d7-1f31-4da5-b639-e2dbf7e9c36d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: cámara seleccionada con tipo y capacidad. Título de la página de detalle.
+	measure 'Título detalle cámara' =
+			"Cámara " & SELECTEDVALUE ( dim_camara[camara_id], "(varias)" )
+			    & " · " & SELECTEDVALUE ( dim_camara[tipo], "-" )
+			    & " · " & FORMAT ( SELECTEDVALUE ( dim_camara[capacidad_m3] ), "#,0" ) & " m3"
+		displayFolder: Títulos
+		lineageTag: 48ab1a05-22c7-4ced-b8b4-514a851ec876
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: cliente seleccionado con país y mercado. Título de la página de detalle.
+	measure 'Título detalle cliente' =
+			SELECTEDVALUE ( dim_cliente[nombre], "(varios clientes)" )
+			    & " · " & SELECTEDVALUE ( dim_cliente[pais], "-" )
+			    & " · mercado " & SELECTEDVALUE ( dim_cliente[mercado], "-" )
+		displayFolder: Títulos
+		lineageTag: b2303ced-3c45-42bd-823a-a867fb21a9bc
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Texto: cuántos de los 5 indicadores con meta la cumplen, como 3 de 5. Para tarjetas.
+	measure 'Texto indicadores en meta' = FORMAT ( [Indicadores en meta], "0" ) & " de 5"
+		displayFolder: Metas
+		lineageTag: 71dfd1b1-accd-4d1f-8736-c929a3922c4f
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Fecha y hora de la última corrida registrada de un notebook.
+	measure 'Última corrida' = MAX ( run_log[ts] )
+		formatString: dd/mm/yyyy hh:nn
+		displayFolder: Calidad de datos
+		lineageTag: 505dc366-8c43-4afc-9c09-5d6429a47db0
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Corridas de notebooks que terminaron con error.
+	measure 'Corridas con error' = COALESCE ( CALCULATE ( COUNTROWS ( run_log ), run_log[estado] = "error" ), 0 )
+		formatString: #,0
+		displayFolder: Calidad de datos
+		lineageTag: bb42099d-ba1e-41e0-8815-6eb34baedbb6
+
+	/// Duración promedio de una corrida, en segundos.
+	measure 'Duración promedio (s)' = AVERAGE ( run_log[segundos] )
+		formatString: #,0.0
+		displayFolder: Calidad de datos
+		lineageTag: 48641712-d079-4a09-baca-9d2426ce58bf
+
+	/// Último día controlado por el vigía.
+	measure 'Última fecha control' = MAX ( dq_resultados[fecha_control] )
+		formatString: dd/mm/yyyy
+		displayFolder: Calidad de datos
+		lineageTag: 30ab971b-d8f5-4f65-8087-f5d3fdafeec4
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["INTEGER_FORMATTING"]}
+
+	/// Controles ejecutados el último día controlado.
+	measure 'Controles último día' =
+			VAR f = [Última fecha control]
+			RETURN
+			    COALESCE ( CALCULATE ( COUNTROWS ( dq_resultados ), dq_resultados[fecha_control] = f ), 0 )
+		formatString: #,0
+		displayFolder: Calidad de datos
+		lineageTag: 5145f9c8-ecff-4a12-a382-f7c767e371eb
+
+	/// Controles que pasaron el último día controlado.
+	measure 'Controles OK último día' =
+			VAR f = [Última fecha control]
+			RETURN
+			    COALESCE ( CALCULATE ( COUNTROWS ( dq_resultados ), dq_resultados[fecha_control] = f, dq_resultados[ok] = TRUE () ), 0 )
+		formatString: #,0
+		displayFolder: Calidad de datos
+		lineageTag: 6b7afd70-b68e-49aa-9ff4-fe1b35373f4d
+
+	/// Controles que fallaron el último día controlado.
+	measure 'Controles fallidos último día' = [Controles último día] - [Controles OK último día]
+		formatString: #,0
+		displayFolder: Calidad de datos
+		lineageTag: 7d6ae6b1-90ce-4ee1-bcb9-c1e910c58ac3
+
+	/// Porcentaje de controles que pasaron el último día controlado.
+	measure '% controles OK' = DIVIDE ( [Controles OK último día], [Controles último día] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Calidad de datos
+		lineageTag: 19ddb37a-ff62-4aae-93ba-04dc0696be10
+
+	/// Hallazgos del último diagnóstico del vigía.
+	measure 'Hallazgos vigía' =
+			VAR f = MAX ( vigia_diagnosticos[fecha_control] )
+			RETURN
+			    COALESCE ( CALCULATE ( SUM ( vigia_diagnosticos[hallazgos] ), vigia_diagnosticos[fecha_control] = f ), 0 )
+		formatString: #,0
+		displayFolder: Calidad de datos
+		lineageTag: ba896b2d-e013-4d33-bcfe-699bfe78ff82
+
+	/// Llamadas a las AI Functions de Fabric.
+	measure 'Llamadas IA' = SUM ( ia_log[llamadas] )
+		formatString: #,0
+		displayFolder: Calidad de datos
+		lineageTag: f3e6c7db-49b9-46ec-a4a1-ddb5193ffff2
+
+	/// Llamadas a las AI Functions que terminaron con error.
+	measure 'Errores IA' = SUM ( ia_log[errores] )
+		formatString: #,0
+		displayFolder: Calidad de datos
+		lineageTag: aeefead1-7c23-4b6c-be46-2d52394658ef
+
+	/// Porcentaje de llamadas a la IA con error.
+	measure '% errores IA' = DIVIDE ( [Errores IA], [Llamadas IA] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Calidad de datos
+		lineageTag: 041edd78-d24d-4feb-b25c-004cacc1882b
+
+	/// Tokens de entrada y salida usados por la IA.
+	measure 'Tokens IA' = SUM ( ia_log[tokens_in] ) + SUM ( ia_log[tokens_out] )
+		formatString: #,0
+		displayFolder: Calidad de datos
+		lineageTag: e199fa3d-9e49-4644-8beb-a8c77675ca28
+
+	/// Columna técnica vacía (oculta).
+	column Columna
+		dataType: int64
+		isHidden
+		lineageTag: 5dacae63-8cc7-4860-8dfc-344c5594adb0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Columna]
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["UNNECESSARY_COLUMNS"]}
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "Columna", 0 )
+
+	annotation PBI_Id = 1688897a202e42a8beb38c1d7f91a4c5
+

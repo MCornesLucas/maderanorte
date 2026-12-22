@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_utils",
+    "description": "Funciones comunes (%run nb_utils)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0a5a3a26-dbab-5e89-aca6-4c0d6e3b2f19"
+  }
+}

@@ -1,0 +1,57 @@
+# fabric-cicd: valores que cambian al publicar en PROD.
+# nb_00_configurar asocia en DEV el lakehouse de cada capa; estas reglas lo cambian por el de PROD.
+# Los pipelines se re-apuntan solos.
+find_replace:
+  - find_value: '#\s*META\s+"default_lakehouse":\s*"([0-9a-fA-F-]{36})"'
+    replace_value:
+      PROD: "$items.Lakehouse.lh_bronze.$id"
+    is_regex: "true"
+    item_type: "Notebook"
+    item_name: ["nb_generar_datos", "nb_bronze_archivos"]
+  - find_value: '#\s*META\s+"id":\s*"([0-9a-fA-F-]{36})"'
+    replace_value:
+      PROD: "$items.Lakehouse.lh_bronze.$id"
+    is_regex: "true"
+    item_type: "Notebook"
+    item_name: ["nb_generar_datos", "nb_bronze_archivos"]
+  - find_value: '#\s*META\s+"default_lakehouse":\s*"([0-9a-fA-F-]{36})"'
+    replace_value:
+      PROD: "$items.Lakehouse.lh_silver.$id"
+    is_regex: "true"
+    item_type: "Notebook"
+    item_name: ["nb_silver_maestros", "nb_silver_trozas", "nb_silver_operacion"]
+  - find_value: '#\s*META\s+"id":\s*"([0-9a-fA-F-]{36})"'
+    replace_value:
+      PROD: "$items.Lakehouse.lh_silver.$id"
+    is_regex: "true"
+    item_type: "Notebook"
+    item_name: ["nb_silver_maestros", "nb_silver_trozas", "nb_silver_operacion"]
+  - find_value: '#\s*META\s+"default_lakehouse":\s*"([0-9a-fA-F-]{36})"'
+    replace_value:
+      PROD: "$items.Lakehouse.lh_gold.$id"
+    is_regex: "true"
+    item_type: "Notebook"
+    item_name: ["nb_gold_modelo", "nb_gold_eudr_fsc", "nb_ds_rendimiento", "nb_ds_anomalias_secado", "nb_ia_alertas", "nb_ia_reclamos", "nb_orquestador"]
+  - find_value: '#\s*META\s+"id":\s*"([0-9a-fA-F-]{36})"'
+    replace_value:
+      PROD: "$items.Lakehouse.lh_gold.$id"
+    is_regex: "true"
+    item_type: "Notebook"
+    item_name: ["nb_gold_modelo", "nb_gold_eudr_fsc", "nb_ds_rendimiento", "nb_ds_anomalias_secado", "nb_ia_alertas", "nb_ia_reclamos", "nb_orquestador"]
+  - find_value: '#\s*META\s+"default_lakehouse":\s*"([0-9a-fA-F-]{36})"'
+    replace_value:
+      PROD: "$items.Lakehouse.lh_control.$id"
+    is_regex: "true"
+    item_type: "Notebook"
+    item_name: ["nb_ctl_vigia", "nb_ctl_semanal", "nb_ctl_salud"]
+  - find_value: '#\s*META\s+"id":\s*"([0-9a-fA-F-]{36})"'
+    replace_value:
+      PROD: "$items.Lakehouse.lh_control.$id"
+    is_regex: "true"
+    item_type: "Notebook"
+    item_name: ["nb_ctl_vigia", "nb_ctl_semanal", "nb_ctl_salud"]
+  - find_value: '#\s*META\s+"default_lakehouse_workspace_id":\s*"([0-9a-fA-F-]{36})"'
+    replace_value:
+      PROD: "$workspace.$id"
+    is_regex: "true"
+    item_type: "Notebook"

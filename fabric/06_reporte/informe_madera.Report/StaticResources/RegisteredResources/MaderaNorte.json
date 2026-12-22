@@ -1,0 +1,22 @@
+{
+  "name": "MaderaNorte",
+  "dataColors": [
+    "#0072B2",
+    "#E69F00",
+    "#7F7F7F",
+    "#56B4E9",
+    "#009E73",
+    "#D55E00",
+    "#CC79A7",
+    "#F0E442"
+  ],
+  "foreground": "#252423",
+  "background": "#FFFFFF",
+  "tableAccent": "#0072B2",
+  "good": "#009E73",
+  "neutral": "#7F7F7F",
+  "bad": "#D55E00",
+  "maximum": "#0072B2",
+  "center": "#F2F2F2",
+  "minimum": "#D55E00"
+}

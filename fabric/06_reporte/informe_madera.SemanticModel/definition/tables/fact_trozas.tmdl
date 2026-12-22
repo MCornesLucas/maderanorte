@@ -1,0 +1,240 @@
+/// Hecho principal: una fila por troza procesada, con su volumen y el resultado del aserrado.
+table fact_trozas
+	lineageTag: bc765bcd-d731-44ac-bdf4-9d7a51be2da5
+
+	/// Identificador de la troza. Clave.
+	column troza_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 4eee305e-e926-4853-9572-5c45898af5f2
+		summarizeBy: none
+		sourceColumn: troza_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fecha de procesamiento.
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a8971fea-0795-40da-943c-9f5fe35abcef
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Turno: 1 o 2.
+	column turno
+		dataType: int64
+		formatString: 0
+		lineageTag: 97a4057b-27f6-4ad0-a5db-4fa1eb28c1d1
+		summarizeBy: none
+		sourceColumn: turno
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Línea de aserrado (L1 o L2).
+	column linea
+		dataType: string
+		isHidden
+		lineageTag: f58f2d15-a6cc-4427-aad4-6f56d0a02b67
+		summarizeBy: none
+		sourceColumn: linea
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rodal de origen.
+	column rodal_id
+		dataType: string
+		isHidden
+		lineageTag: f5f891e0-c03a-4aca-95af-3b1807f4c00d
+		summarizeBy: none
+		sourceColumn: rodal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Especie de la troza.
+	column especie
+		dataType: string
+		lineageTag: d760390f-92c8-48ab-83be-52dfd41ee4d8
+		summarizeBy: none
+		sourceColumn: especie
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Diámetro en la punta fina, en cm.
+	column diam_punta_fina_cm
+		dataType: double
+		isHidden
+		lineageTag: 8d2bc769-d8c8-4990-9eac-cbb1fad8fb83
+		summarizeBy: none
+		sourceColumn: diam_punta_fina_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Diámetro en la punta gruesa, en cm.
+	column diam_punta_gruesa_cm
+		dataType: double
+		lineageTag: ed30cd2c-8a9d-45b5-ab2a-bfedbafec9b4
+		summarizeBy: none
+		sourceColumn: diam_punta_gruesa_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Largo de la troza en metros.
+	column largo_m
+		dataType: double
+		lineageTag: e15c98e1-1c71-45ee-a1b2-41e59979444c
+		summarizeBy: none
+		sourceColumn: largo_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Curvatura en mm por metro de largo.
+	column curvatura_mm_m
+		dataType: double
+		lineageTag: fde29e40-6952-42ce-89c6-4a715dd3a4d1
+		summarizeBy: none
+		sourceColumn: curvatura_mm_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Verdadero si la troza llega con rajadura de punta.
+	column rajadura_punta
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 55da6fa4-01b9-45a6-91e2-1250a3369ad9
+		summarizeBy: none
+		sourceColumn: rajadura_punta
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen de la troza en m3 (entrada).
+	column volumen_m3
+		dataType: double
+		isHidden
+		lineageTag: 7d4294e0-0f7b-4e58-9782-e1798531c59a
+		summarizeBy: none
+		sourceColumn: volumen_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Conicidad: diferencia de diámetros por metro de largo.
+	column conicidad_cm_m
+		dataType: double
+		lineageTag: a565cdbc-8151-4044-8500-6a269b9773d5
+		summarizeBy: none
+		sourceColumn: conicidad_cm_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Clase de diámetro de la troza.
+	column clase_diametrica
+		dataType: string
+		lineageTag: 16edce6d-2126-4ef0-be03-e9670d9b1e0b
+		summarizeBy: none
+		sourceColumn: clase_diametrica
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Volumen de tablas obtenido de la troza, en m3 (salida).
+	column volumen_tablas_m3
+		dataType: double
+		isHidden
+		lineageTag: c1b63b02-26ef-4d5d-8f7e-09f331e42259
+		summarizeBy: none
+		sourceColumn: volumen_tablas_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Parte del volumen de tablas en grados distintos de Industrial.
+	column volumen_primera_m3
+		dataType: double
+		isHidden
+		lineageTag: 7e0ad4cd-9d09-4dba-92a0-b234b516b8df
+		summarizeBy: none
+		sourceColumn: volumen_primera_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Valor de las tablas obtenidas, a precio de lista vigente.
+	column valor_usd
+		dataType: double
+		isHidden
+		lineageTag: 05792765-16fa-4901-9d3b-b3787bba63d0
+		summarizeBy: none
+		sourceColumn: valor_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Fecha AAAAMMDD para relacionar con dim_fecha (oculta).
+	column fecha_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3badf1f3-4b7e-4483-8bb6-2d3261116e85
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rendimiento de la troza: m3 tablas / m3 troza. Para totales usar la medida Rendimiento %.
+	column rendimiento
+		dataType: double
+		lineageTag: 3a5bccd8-259a-4150-9445-a61c51266a37
+		summarizeBy: none
+		sourceColumn: rendimiento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Valor obtenido por m3 de troza.
+	column valor_usd_m3_troza
+		dataType: double
+		lineageTag: b01eb035-df3f-45ba-8e6b-a595bd351c08
+		summarizeBy: none
+		sourceColumn: valor_usd_m3_troza
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Rendimiento de la troza agrupado en intervalos de 2 puntos, para el histograma.
+	column rendimiento_bin = ROUNDDOWN ( DIVIDE ( fact_trozas[rendimiento], 0.02 ), 0 ) * 0.02
+		dataType: double
+		formatString: 0%
+		lineageTag: 3045d4fc-dd63-4ec2-9436-a690bfac449a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_trozas = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_fact_trozas = Source{[Schema="dbo",Item="fact_trozas"]}[Data]
+				in
+				    dbo_fact_trozas
+

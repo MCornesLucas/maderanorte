@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_diario",
+    "description": "Proceso diario: orquestador y aviso de error"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5571bed2-1547-5569-b80c-7adefb22b661"
+  }
+}

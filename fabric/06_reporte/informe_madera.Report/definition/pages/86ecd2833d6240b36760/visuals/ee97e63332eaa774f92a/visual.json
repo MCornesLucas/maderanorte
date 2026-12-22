@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ee97e63332eaa774f92a",
+  "position": {
+    "x": 968,
+    "y": 236,
+    "z": 10000,
+    "height": 400,
+    "width": 928,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reclamos_ia"
+                    }
+                  },
+                  "Property": "fecha"
+                }
+              },
+              "queryRef": "reclamos_ia.fecha",
+              "nativeQueryRef": "fecha"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reclamos_ia"
+                    }
+                  },
+                  "Property": "defecto"
+                }
+              },
+              "queryRef": "reclamos_ia.defecto",
+              "nativeQueryRef": "defecto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reclamos_ia"
+                    }
+                  },
+                  "Property": "gravedad"
+                }
+              },
+              "queryRef": "reclamos_ia.gravedad",
+              "nativeQueryRef": "gravedad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "reclamos_ia"
+                    }
+                  },
+                  "Property": "respuesta"
+                }
+              },
+              "queryRef": "reclamos_ia.respuesta",
+              "nativeQueryRef": "respuesta"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reclamos del cliente (clasificados con IA)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

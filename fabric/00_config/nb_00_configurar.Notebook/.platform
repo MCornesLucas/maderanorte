@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_00_configurar",
+    "description": "Una vez por workspace: asocia lh_madera a todos los notebooks"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f320801f-3214-532c-975e-2676a5c221ad"
+  }
+}

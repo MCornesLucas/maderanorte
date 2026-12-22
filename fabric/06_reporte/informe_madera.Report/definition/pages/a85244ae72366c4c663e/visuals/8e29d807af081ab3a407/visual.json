@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "8e29d807af081ab3a407",
+  "position": {
+    "x": 24,
+    "y": 1050,
+    "z": 5000,
+    "height": 60,
+    "width": 1872,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Marcelo Cornes Lucas",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt"
+                    }
+                  },
+                  {
+                    "value": " · BI y datos · Rivera, Uruguay · Contacto: [",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  },
+                  {
+                    "value": "www.linkedin.com/in/lic-marcelo-cornes-lucas",
+                    "textStyle": {
+                      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Ubuntu, Oxygen, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol",
+                      "fontSize": "14px",
+                      "color": "rgba(0, 0, 0, 0.6)"
+                    }
+                  },
+                  {
+                    "value": "]",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Datos ficticios generados para este caso; no corresponden a ninguna empresa.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#605e5c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
