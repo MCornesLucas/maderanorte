@@ -9,11 +9,11 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["dim_fecha","alertas_ia","anomalias_secado","desvio_rendimiento_turno","dim_camara","dim_cliente","dim_producto","dim_rodal","eudr_contenedores","fact_oee_diario","fact_pedidos","fact_produccion","fact_secado","fact_stock","fact_trazabilidad","fact_trozas","fsc_balance_mensual","pred_rendimiento","reclamos_ia","dq_resultados","run_log","vigia_diagnosticos","ia_log","Servidor","BaseDatos","BaseDatosControl"]
+annotation PBI_QueryOrder = ["dim_fecha","alertas_ia","anomalias_secado","desvio_rendimiento_turno","dim_camara","dim_cliente","dim_producto","dim_rodal","eudr_contenedores","fact_oee_diario","fact_pedidos","fact_produccion","fact_secado","fact_stock","fact_trazabilidad","fact_trozas","fsc_balance_mensual","pred_rendimiento","reclamos_ia","dq_resultados","run_log","vigia_diagnosticos","ia_log","Servidor","BaseDatos","BaseDatosControl","vivo_camaras","vivo_camaras_minuto","vivo_lineas","vivo_lineas_minuto","paradas_sensor","ClusterKQL","BaseKQL"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["AVOID_FLOATING_POINT_DATA_TYPES", "FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED", "RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE", "REDUCE_USAGE_OF_CALCULATED_TABLES", "ENSURE_TABLES_HAVE_RELATIONSHIPS", "ISAVAILABLEINMDX_FALSE_NONATTRIBUTE_COLUMNS", "MINIMIZE_POWER_QUERY_TRANSFORMATIONS", "REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES", "SNOWFLAKE_SCHEMA_ARCHITECTURE"]}
+annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["AVOID_FLOATING_POINT_DATA_TYPES", "FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED", "RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE", "REDUCE_USAGE_OF_CALCULATED_TABLES", "ENSURE_TABLES_HAVE_RELATIONSHIPS", "ISAVAILABLEINMDX_FALSE_NONATTRIBUTE_COLUMNS", "MINIMIZE_POWER_QUERY_TRANSFORMATIONS", "REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES", "SNOWFLAKE_SCHEMA_ARCHITECTURE", "MODEL_USING_DIRECT_QUERY_AND_NO_AGGREGATIONS", "MEASURES_USING_TIME_INTELLIGENCE_AND_MODEL_IS_USING_DIRECT_QUERY"]}
 
 ref table dim_fecha
 ref table alertas_ia
@@ -42,6 +42,11 @@ ref table dq_resultados
 ref table run_log
 ref table vigia_diagnosticos
 ref table ia_log
+ref table vivo_camaras
+ref table vivo_camaras_minuto
+ref table vivo_lineas
+ref table vivo_lineas_minuto
+ref table paradas_sensor
 
 ref cultureInfo en-US
 

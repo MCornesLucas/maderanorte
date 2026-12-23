@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_gold_paradas_sensor",
+    "description": "Paradas medidas por el sensor contra el parte de planta"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8bf53820-2627-57ad-a4d5-7003818edce7"
+  }
+}

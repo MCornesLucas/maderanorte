@@ -148,6 +148,7 @@ if existe("lh_control.ia_cache"):
     ya = {r.clave for r in spark.read.table("lh_control.ia_cache").select("clave").collect()}
 nuevas = [a for a in alertas if a["_clave"] not in ya]
 usar_ia = ia_habilitada(vl)
+modelo_ia = configurar_ia(vl)
 
 ESQ = "clave STRING, tipo STRING, objeto STRING, importe_usd DOUBLE, datos STRING"
 pend = spark.createDataFrame(
@@ -174,7 +175,7 @@ if n:
 errores = res.filter("NOT ok").count() if usar_ia else 0
 if n and usar_ia:
     (spark.createDataFrame([(hoy, n, errores, None, None, round((time.time() - t0) / n, 2),
-                             "gpt-5-mini (AI Functions)", version_prompt)],
+                             modelo_ia, version_prompt)],
                            "fecha_proceso DATE, llamadas BIGINT, errores BIGINT, tokens_in BIGINT, "
                            "tokens_out BIGINT, seg_prom DOUBLE, modelo STRING, version_prompt STRING")
           .write.format("delta").mode("append").saveAsTable("lh_control.ia_log"))

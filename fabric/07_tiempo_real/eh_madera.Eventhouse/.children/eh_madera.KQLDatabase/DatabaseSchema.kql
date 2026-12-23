@@ -1,0 +1,75 @@
+// eh_madera: sensores de planta en tiempo real (cámaras de secado y líneas de aserrado)
+// Tabla de llegada: un registro por evento, del tipo que sea
+.create-merge table eventos_raw (tipo:string, id:string, ts:datetime, valores:dynamic)
+.create-merge table sensores_camara (ts:datetime, camara_id:string, temp_bs:real, temp_bh:real, hr:real, ch_est:real)
+.create-merge table estado_linea (ts:datetime, linea:string, estado:string, velocidad_m_min:real, diam_cm:real)
+
+// Separan los eventos por tipo (mismo orden y tipos que la tabla destino)
+.create-or-alter function with (folder = "parse", skipvalidation = "true") ParseCamaras() {
+    eventos_raw
+    | where tipo == "camara"
+    | project ts, camara_id = id, temp_bs = toreal(valores.temp_bs), temp_bh = toreal(valores.temp_bh),
+              hr = toreal(valores.hr), ch_est = toreal(valores.ch_est)
+}
+.create-or-alter function with (folder = "parse", skipvalidation = "true") ParseLineas() {
+    eventos_raw
+    | where tipo == "linea"
+    | project ts, linea = id, estado = tostring(valores.estado),
+              velocidad_m_min = toreal(valores.velocidad_m_min), diam_cm = toreal(valores.diam_cm)
+}
+
+// Estado actual de las 12 cámaras: siempre 12 filas, aunque una no mande señal
+.create-or-alter function with (folder = "powerbi", skipvalidation = "true") pbi_camaras_ahora() {
+    let programa = 62.0;
+    let lecturas = sensores_camara
+        | where ts between (ago(15m) .. now())
+        | summarize ultima = max(ts), temp = avgif(temp_bs, ts > ago(2m)), humedad = avgif(hr, ts > ago(2m)),
+                    minutos_bajo = dcountif(bin(ts, 1m), temp_bs < programa - 5) by camara_id;
+    range n from 1 to 12 step 1
+    | project camara_id = strcat("K", iff(n < 10, "0", ""), tostring(n))
+    | join kind = leftouter lecturas on camara_id
+    // sin lecturas en los últimos 2 minutos, avgif devuelve NaN: se deja vacío
+    | project camara_id, ultima_lectura = ultima - 3h, temp_bs = iff(isfinite(temp), round(temp, 1), real(null)),
+              hr = iff(isfinite(humedad), round(humedad, 1), real(null)),
+              minutos_bajo = coalesce(minutos_bajo, 0), programa = programa,
+              estado = case(isnull(ultima) or ultima < ago(2m), "Sin señal",
+                            temp < programa - 5, "Fuera de programa", "En programa")
+}
+// Temperatura por cámara y minuto, última hora (hora de Uruguay)
+.create-or-alter function with (folder = "powerbi", skipvalidation = "true") pbi_camaras_minuto() {
+    sensores_camara
+    | where ts between (ago(1h) .. now())
+    | summarize temp_bs = round(avg(temp_bs), 1) by camara_id, minuto = bin(ts, 1m) - 3h
+    | extend programa = 62.0
+}
+// Estado actual de las 2 líneas
+.create-or-alter function with (folder = "powerbi", skipvalidation = "true") pbi_lineas_ahora() {
+    let lecturas = estado_linea
+        | where ts between (ago(1h) .. now())
+        | summarize arg_max(ts, estado), minutos_parada = dcountif(bin(ts, 1m), estado == "parada") by linea;
+    datatable (linea:string) ["L1", "L2"]
+    | join kind = leftouter lecturas on linea
+    | project linea, ultima_lectura = ts - 3h, minutos_parada = coalesce(minutos_parada, 0),
+              estado = case(isnull(ts) or ts < ago(2m), "Sin señal", estado == "parada", "Detenida", "En marcha")
+}
+// Velocidad y trozas por línea y minuto, última hora (hora de Uruguay)
+.create-or-alter function with (folder = "powerbi", skipvalidation = "true") pbi_lineas_minuto() {
+    estado_linea
+    | where ts between (ago(1h) .. now())
+    | summarize velocidad_m_min = round(avg(velocidad_m_min), 1), trozas = countif(isnotnull(diam_cm))
+      by linea, minuto = bin(ts, 1m) - 3h
+}
+
+// Cada ingesta en eventos_raw llena las tablas por tipo
+.alter table sensores_camara policy update ```[{"IsEnabled":true,"Source":"eventos_raw","Query":"ParseCamaras()","IsTransactional":false,"PropagateIngestionProperties":false}]```
+.alter table estado_linea policy update ```[{"IsEnabled":true,"Source":"eventos_raw","Query":"ParseLineas()","IsTransactional":false,"PropagateIngestionProperties":false}]```
+
+// Lotes de 10 segundos: por defecto KQL espera hasta 5 minutos para mostrar un dato
+.alter table eventos_raw policy ingestionbatching ```{"MaximumBatchingTimeSpan":"00:00:10","MaximumNumberOfItems":500,"MaximumRawDataSizeMB":100}```
+.alter table sensores_camara policy ingestionbatching ```{"MaximumBatchingTimeSpan":"00:00:10","MaximumNumberOfItems":500,"MaximumRawDataSizeMB":100}```
+.alter table estado_linea policy ingestionbatching ```{"MaximumBatchingTimeSpan":"00:00:10","MaximumNumberOfItems":500,"MaximumRawDataSizeMB":100}```
+
+// 30 días de historia
+.alter table eventos_raw policy retention ```{"SoftDeletePeriod":"30.00:00:00","Recoverability":"Enabled"}```
+.alter table sensores_camara policy retention ```{"SoftDeletePeriod":"30.00:00:00","Recoverability":"Enabled"}```
+.alter table estado_linea policy retention ```{"SoftDeletePeriod":"30.00:00:00","Recoverability":"Enabled"}```

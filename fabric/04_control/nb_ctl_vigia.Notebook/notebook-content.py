@@ -139,6 +139,7 @@ display(resultados)
 vl = notebookutils.variableLibrary.getLibrary("vl_madera")
 diag = None
 if hallazgos and ia_habilitada(vl):
+    configurar_ia(vl)
     entrada = spark.createDataFrame([(json.dumps(hallazgos, ensure_ascii=False, default=str),)],
                                     "hallazgos STRING")
     r = generar(entrada, PROMPT_VIGIA, DIAGNOSTICO, "diagnostico_vigia").first()

@@ -1,0 +1,102 @@
+{
+  "sources": [
+    {
+      "id": "fbf8c6f8-77b0-589d-aa44-f9c9ef6f57bf",
+      "name": "planta",
+      "type": "CustomEndpoint",
+      "properties": {}
+    }
+  ],
+  "destinations": [
+    {
+      "id": "7d4fdbef-da66-5687-bdb7-b0e98785ac60",
+      "name": "eventhouse",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "435b356d-542e-5add-9f80-d95edd822048",
+        "databaseName": "eh_madera",
+        "tableName": "eventos_raw",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "es_planta-stream"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "es_planta-stream",
+          "schema": {
+            "columns": [
+              {
+                "name": "tipo",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "id",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "ts",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "valores",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "estado",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "velocidad_m_min",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "diam_cm",
+                    "type": "Record",
+                    "fields": [],
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "aeb7f261-bce4-5f3f-b2d7-ff390f7feee6",
+      "name": "es_planta-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "planta"
+        }
+      ]
+    }
+  ],
+  "operators": [],
+  "compatibilityLevel": "1.1"
+}

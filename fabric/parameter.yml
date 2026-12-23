@@ -31,13 +31,13 @@ find_replace:
       PROD: "$items.Lakehouse.lh_gold.$id"
     is_regex: "true"
     item_type: "Notebook"
-    item_name: ["nb_gold_modelo", "nb_gold_eudr_fsc", "nb_ds_rendimiento", "nb_ds_anomalias_secado", "nb_ia_alertas", "nb_ia_reclamos", "nb_orquestador"]
+    item_name: ["nb_gold_modelo", "nb_gold_eudr_fsc", "nb_ds_rendimiento", "nb_ds_anomalias_secado", "nb_ia_alertas", "nb_ia_reclamos", "nb_orquestador", "nb_gold_paradas_sensor"]
   - find_value: '#\s*META\s+"id":\s*"([0-9a-fA-F-]{36})"'
     replace_value:
       PROD: "$items.Lakehouse.lh_gold.$id"
     is_regex: "true"
     item_type: "Notebook"
-    item_name: ["nb_gold_modelo", "nb_gold_eudr_fsc", "nb_ds_rendimiento", "nb_ds_anomalias_secado", "nb_ia_alertas", "nb_ia_reclamos", "nb_orquestador"]
+    item_name: ["nb_gold_modelo", "nb_gold_eudr_fsc", "nb_ds_rendimiento", "nb_ds_anomalias_secado", "nb_ia_alertas", "nb_ia_reclamos", "nb_orquestador", "nb_gold_paradas_sensor"]
   - find_value: '#\s*META\s+"default_lakehouse":\s*"([0-9a-fA-F-]{36})"'
     replace_value:
       PROD: "$items.Lakehouse.lh_control.$id"

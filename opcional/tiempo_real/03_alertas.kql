@@ -1,21 +1,21 @@
-// Cámara que no llega a la temperatura de la etapa: toda la ventana más de 5 °C debajo del set point
+// Cámara que no llega a la temperatura de la etapa: más de 5 °C debajo del programa en toda la ventana
 .create-or-alter function with (folder = "alertas")
 CamaraFueraDePrograma(set_point: real = 62.0, ventana: timespan = 15m) {
-    mv_camaras_1m
+    sensores_camara
     | where ts > ago(ventana)
-    | summarize minutos_bajo = countif(temp_bs < set_point - 5), temp_prom = avg(temp_bs) by camara_id
+    | summarize minutos_bajo = dcountif(bin(ts, 1m), temp_bs < set_point - 5), temp_prom = avg(temp_bs) by camara_id
     | where minutos_bajo >= toint(ventana / 1m) - 1
     | project camara_id, temp_prom = round(temp_prom, 1), minutos_bajo
 }
 
-// Línea detenida: ninguna troza en la ventana
+// Línea detenida: toda la ventana con la línea parada
 .create-or-alter function with (folder = "alertas")
 LineaDetenida(ventana: timespan = 10m) {
-    mv_lineas_1m
+    estado_linea
     | where ts > ago(ventana)
-    | summarize trozas = sum(trozas), ultima = max(ts) by linea
-    | where trozas == 0
+    | summarize senales = count(), paradas = countif(estado == "parada"), ultima = max(ts) by linea
+    | where senales == paradas
 }
 
-CamaraFueraDePrograma()     // con el simulador, después de 20 minutos aparece K07
-LineaDetenida()             // y L1
+CamaraFueraDePrograma(ventana = 8m)     // con el simulador, entre los minutos 13 y 15 aparece K07
+LineaDetenida(ventana = 8m)             // y L1

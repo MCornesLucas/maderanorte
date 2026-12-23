@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_simulador_planta",
+    "description": "Simula los sensores de planta y los manda a es_planta"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6a446410-9642-525d-b44c-bb8f85eb61bf"
+  }
+}

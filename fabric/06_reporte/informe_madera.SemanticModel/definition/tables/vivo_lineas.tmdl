@@ -1,0 +1,53 @@
+/// Estado actual de las líneas de aserrado, según los sensores (DirectQuery a eh_madera).
+table vivo_lineas
+	lineageTag: 9cb0fcd2-41f6-5b67-828b-37a804716e95
+
+	/// Código de la línea: L1 o L2.
+	column linea
+		dataType: string
+		lineageTag: 95f99f58-5214-5064-96d2-bf88439aafbc
+		summarizeBy: none
+		sourceColumn: linea
+
+		annotation SummarizationSetBy = Automatic
+
+	/// En marcha, Detenida o Sin señal.
+	column estado
+		dataType: string
+		lineageTag: 1a17b6d0-f36c-5d0e-9db4-21db727ac0bd
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutos con parada en la última hora. Usar la medida.
+	column minutos_parada
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 32fb5e84-e519-53e3-9a85-2a592fc0b64a
+		summarizeBy: none
+		sourceColumn: minutos_parada
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Hora de la última señal (Uruguay).
+	column ultima_lectura
+		dataType: dateTime
+		formatString: HH:nn:ss
+		lineageTag: 1215ee61-592d-5ac9-9323-bae9e535a815
+		summarizeBy: none
+		sourceColumn: ultima_lectura
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vivo_lineas = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents(ClusterKQL, BaseKQL, "pbi_lineas_ahora()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

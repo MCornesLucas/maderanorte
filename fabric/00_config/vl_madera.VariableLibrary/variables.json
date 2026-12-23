@@ -26,6 +26,18 @@
       "value": 10
     },
     {
+      "name": "ia_modelo",
+      "note": "Modelo incluido en Fabric para AI Functions: gpt-5-mini o gpt-5.1",
+      "type": "String",
+      "value": "gpt-5-mini"
+    },
+    {
+      "name": "ia_razonamiento",
+      "note": "Nivel de razonamiento: minimal, low, medium o high (más alto = más consumo)",
+      "type": "String",
+      "value": "medium"
+    },
+    {
       "name": "umbral_desvio_rend",
       "note": "Alerta si la línea rinde 3 puntos menos que lo esperado",
       "type": "Number",

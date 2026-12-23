@@ -1,6 +1,5 @@
 eventos_raw | count
 sensores_camara | take 10
-mv_lineas_1m | summarize sum(trozas) by linea
 
 // Temperatura de bulbo seco por cámara, cada 5 minutos, última hora
 sensores_camara
@@ -13,15 +12,16 @@ sensores_camara
 | summarize arg_max(ts, *) by camara_id
 | project camara_id, ts, temp_bs, temp_bh, hr
 
-// Trozas por minuto y diámetro medio por línea, última media hora
-mv_lineas_1m
+// Trozas y velocidad media por línea, última media hora
+estado_linea
 | where ts > ago(30m)
-| summarize trozas = sum(trozas), diam = avg(diam_prom) by linea
+| summarize trozas = countif(isnotnull(diam_cm)), velocidad = avg(velocidad_m_min) by linea
 
 // Anomalías de temperatura por cámara (serie de 1 minuto, 24 horas)
-mv_camaras_1m
+sensores_camara
 | where ts > ago(24h)
-| make-series temp = avg(temp_bs) default = 0 on ts step 1m by camara_id
+| make-series temp = avg(temp_bs) on ts step 1m by camara_id
+| extend temp = series_fill_linear(temp)
 | extend (anomalia, score, base) = series_decompose_anomalies(temp, 2.5)
 | mv-expand ts to typeof(datetime), temp to typeof(real), anomalia to typeof(int)
 | where anomalia != 0

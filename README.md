@@ -1,7 +1,7 @@
 # MaderaNorte: analítica de un aserradero en Microsoft Fabric
 
 Prueba de concepto de punta a punta: desde los archivos de planta hasta un informe Power BI con modelos de
-machine learning, IA y control de calidad de datos, publicada con DEV, PROD y CI/CD.
+machine learning, IA, tiempo real y control de calidad de datos, publicada con DEV, PROD y CI/CD.
 
 > La empresa es ficticia y los datos se generan dentro del proyecto. No son datos de ninguna empresa real.
 
@@ -15,6 +15,7 @@ Un aserradero exportador tiene dos líneas (eucalipto y pino) y 12 cámaras de s
 
 - si el **rendimiento** de cada turno es bajo por la operación o por la materia prima que entró;
 - qué **cámaras de secado** se están comportando raro;
+- qué está pasando **ahora** en las cámaras y las líneas, con aviso si algo falla;
 - qué **pedidos** van a salir tarde;
 - qué **contenedores a la Unión Europea** no cumplen con la geolocalización que exige la EUDR;
 - si puede **confiar en los datos** de hoy.
@@ -33,6 +34,10 @@ flowchart LR
   D --> G[Modelo semántico<br/>Import]
   G --> H[Informe Power BI]
   D --> I[Data Agent]
+  S[Sensores<br/>simulados] --> T[Eventstream] --> K[(Eventhouse<br/>KQL)]
+  K -- DirectQuery --> G
+  K -- acceso directo --> B
+  K --> N[Activator<br/>avisos por Teams]
   J[(lh_control<br/>corridas, calidad, vigía)] --> G
   J --> I
 ```
@@ -48,7 +53,7 @@ flowchart LR
 
 ## El informe
 
-Proyecto PBIP con 27 tablas, 32 relaciones y 112 medidas DAX. Tiene 9 páginas principales, 3 de detalle
+Proyecto PBIP con 32 tablas, 34 relaciones y 126 medidas DAX. Tiene 10 páginas principales, 3 de detalle
 (drill through) y un tooltip. Incluye un diccionario de datos dentro del modelo.
 
 **Producción y rendimiento.** Compara el rendimiento real con el que el modelo esperaba para esas trozas. En noviembre
@@ -60,6 +65,15 @@ la línea L1 cae y el modelo no: el problema es de operación, no de materia pri
 
 ![EUDR y FSC](docs/img/eudr.png)
 
+**En vivo.** Lee por DirectQuery los sensores de las cámaras y las líneas (Eventstream → Eventhouse) y se actualiza sola.
+Compara además las paradas que midió el sensor con las que se anotaron en el parte. Esta página está en el proyecto, no en
+el informe interactivo publicado: solo tiene datos con la capacidad de Fabric encendida.
+
+![En vivo](docs/img/en_vivo.png)
+
+**Avisos.** Activator manda un mensaje de Teams cuando una cámara baja más de 5 °C de su programa o una línea lleva
+3 minutos detenida. Avisa una vez por falla, no en cada lectura.
+
 **Calidad de datos.** Controles diarios que separan las fallas del origen de las fallas del proceso.
 
 ![Calidad de datos](docs/img/calidad.png)
@@ -70,6 +84,7 @@ la línea L1 cae y el modelo no: el problema es de operación, no de materia pri
 - **LightGBM** estima el rendimiento esperado de cada troza. **Isolation Forest** marca cargas de secado anómalas.
 - **AI Functions de Fabric** redactan alertas, clasifican reclamos y proponen un borrador de respuesta en el idioma del
   cliente, para que lo revise una persona: no se envía nada.
+  Usan `gpt-5-mini` con razonamiento `medium`, configurable por ambiente.
   Las reglas deciden qué es una alerta; la IA no calcula volúmenes ni montos.
 - **Vigía**: cuando un control falla, la IA redacta un diagnóstico con la evidencia.
 - **Data Agent** para preguntar en lenguaje natural sobre `lh_gold` y `lh_control`.
@@ -92,14 +107,14 @@ El desarrollo se hizo en Azure DevOps. Este repo es la copia pública, sin IDs d
 
 | Carpeta | Contenido |
 |---|---|
-| `fabric/` | Lakehouses, 21 notebooks, pipeline, informe, modelo semántico y Data Agent |
+| `fabric/` | Lakehouses, 23 notebooks, pipeline, Eventhouse, Eventstream, Activator, informe, modelo semántico y Data Agent |
 | `src/`, `tests/` | Reglas de negocio en Python puro y sus tests |
-| `docs/` | [Instalación](docs/instalacion.md), [ramas y pull requests](docs/ramas_y_pr.md), [Data Agent](docs/data_agent.md), SQL de control y enmascaramiento |
-| `opcional/` | Tiempo real (Eventstream y KQL) y revisión de pull requests con Claude |
+| `docs/` | [Instalación](docs/instalacion.md), [tiempo real](docs/tiempo_real.md), [ramas y pull requests](docs/ramas_y_pr.md), [Data Agent](docs/data_agent.md), SQL de control y enmascaramiento |
+| `opcional/` | Consultas y alertas KQL de ejemplo, y revisión de pull requests con Claude |
 
 ## Tecnologías
 
-Microsoft Fabric · Power BI (DAX, TMDL, PBIP) · PySpark · Delta Lake · SQL · Python · MLflow · Azure DevOps · Git
+Microsoft Fabric (Data Engineering, Real-Time Intelligence, Activator) · Power BI (DAX, TMDL, PBIP) · PySpark · Delta Lake · SQL · KQL · Python · MLflow · Azure DevOps · Git
 
 ## Autor
 

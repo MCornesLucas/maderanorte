@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "name": "estado_linea",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/estado_linea",
+        "itemId": "435b356d-542e-5add-9f80-d95edd822048",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  }
+]

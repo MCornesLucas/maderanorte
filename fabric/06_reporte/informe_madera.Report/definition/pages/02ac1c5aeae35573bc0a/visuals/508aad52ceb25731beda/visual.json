@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "508aad52ceb25731beda",
+  "position": {
+    "x": 24,
+    "y": 708,
+    "z": 11000,
+    "height": 396,
+    "width": 928,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vivo_camaras"
+                    }
+                  },
+                  "Property": "camara_id"
+                }
+              },
+              "queryRef": "vivo_camaras.camara_id",
+              "nativeQueryRef": "camara_id",
+              "displayName": "Cámara"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vivo_camaras"
+                    }
+                  },
+                  "Property": "estado"
+                }
+              },
+              "queryRef": "vivo_camaras.estado",
+              "nativeQueryRef": "estado",
+              "displayName": "Estado"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vivo_camaras"
+                    }
+                  },
+                  "Property": "temp_bs"
+                }
+              },
+              "queryRef": "vivo_camaras.temp_bs",
+              "nativeQueryRef": "temp_bs",
+              "displayName": "Temp. °C"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vivo_camaras"
+                    }
+                  },
+                  "Property": "programa"
+                }
+              },
+              "queryRef": "vivo_camaras.programa",
+              "nativeQueryRef": "programa",
+              "displayName": "Programa °C"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vivo_camaras"
+                    }
+                  },
+                  "Property": "hr"
+                }
+              },
+              "queryRef": "vivo_camaras.hr",
+              "nativeQueryRef": "hr",
+              "displayName": "Humedad rel. %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vivo_camaras"
+                    }
+                  },
+                  "Property": "minutos_bajo"
+                }
+              },
+              "queryRef": "vivo_camaras.minutos_bajo",
+              "nativeQueryRef": "minutos_bajo",
+              "displayName": "Min. debajo (últ. 15)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vivo_camaras"
+                    }
+                  },
+                  "Property": "ultima_lectura"
+                }
+              },
+              "queryRef": "vivo_camaras.ultima_lectura",
+              "nativeQueryRef": "ultima_lectura",
+              "displayName": "Última lectura"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "vivo_camaras"
+                  }
+                },
+                "Property": "camara_id"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Color estado"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "vivo_camaras.estado"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Estado de cada cámara ahora'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

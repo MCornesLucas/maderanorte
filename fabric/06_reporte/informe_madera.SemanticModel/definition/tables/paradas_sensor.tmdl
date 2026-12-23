@@ -1,0 +1,91 @@
+/// Paradas medidas por el sensor contra las anotadas en el parte, por día y línea (lh_gold).
+table paradas_sensor
+	lineageTag: a5d99a4f-b622-51f4-8888-a345320297b5
+
+	/// Día de producción. Clave de dim_fecha.
+	column fecha
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 94fb16d4-ad38-500d-9a75-519208fc2c29
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Código de la línea: L1 o L2. Clave de dim_linea.
+	column linea
+		dataType: string
+		isHidden
+		lineageTag: d6de0737-4123-53c1-a423-578d2d85620a
+		summarizeBy: none
+		sourceColumn: linea
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutos con señal en los dos turnos.
+	column min_medidos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 42838414-05ea-57d0-a94c-d1a3ae8136ca
+		summarizeBy: none
+		sourceColumn: min_medidos
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Parte de los dos turnos con señal del sensor.
+	column cobertura
+		dataType: double
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: 681d685e-a7fb-54e4-9bfa-b2bec6e9ac4a
+		summarizeBy: none
+		sourceColumn: cobertura
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutos de parada que midió el sensor. Usar la medida.
+	column min_parada_sensor
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 604c4aa5-b63c-58e6-9706-e079b3a34a16
+		summarizeBy: none
+		sourceColumn: min_parada_sensor
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutos de parada anotados en el parte. Usar la medida.
+	column min_parada_parte
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 90b0ec94-cba7-5df1-85d9-10e3abb39cf5
+		summarizeBy: none
+		sourceColumn: min_parada_parte
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sensor menos parte, en minutos. Usar la medida.
+	column min_sin_registrar
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: c3a7609f-8af8-59e1-829f-74fa2cceda6c
+		summarizeBy: none
+		sourceColumn: min_sin_registrar
+
+		annotation SummarizationSetBy = Automatic
+
+	partition paradas_sensor = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Servidor, BaseDatos),
+				    dbo_paradas_sensor = Source{[Schema="dbo",Item="paradas_sensor"]}[Data]
+				in
+				    dbo_paradas_sensor
+
+	annotation PBI_ResultType = Table
+

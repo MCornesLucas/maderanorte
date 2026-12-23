@@ -20,3 +20,18 @@ expression BaseDatosControl = "lh_control" meta [IsParameterQuery=true, Type="Te
 
 	annotation PBI_NavigationStepName = Navigation
 
+/// Query URI de la base KQL de tiempo real. Es distinto en DEV y PROD.
+expression ClusterKQL = "https://<cluster>.kusto.fabric.microsoft.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 40be107b-8647-5d8a-83a7-ae64898e2889
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+/// Base KQL de tiempo real: eh_madera.
+expression BaseKQL = "eh_madera" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8031b8b7-5642-51f7-8914-d46de440406d
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation

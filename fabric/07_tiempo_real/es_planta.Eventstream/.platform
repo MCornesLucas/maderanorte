@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventstream",
+    "displayName": "es_planta",
+    "description": "Eventos de planta: custom endpoint hacia eh_madera"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b01b5011-5c05-5647-a596-b2bb7b3c867f"
+  }
+}

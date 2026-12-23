@@ -127,3 +127,10 @@ relationship 63b48fa3-4978-4719-893e-75fc4bdd9b43
 	fromColumn: anomalias_secado.fecha_fin
 	toColumn: dim_fecha.fecha
 
+relationship 94fb16d4-ad38-500d-9a75-519208fc2c29
+	fromColumn: paradas_sensor.fecha
+	toColumn: dim_fecha.fecha
+
+relationship d6de0737-4123-53c1-a423-578d2d85620a
+	fromColumn: paradas_sensor.linea
+	toColumn: dim_linea.linea

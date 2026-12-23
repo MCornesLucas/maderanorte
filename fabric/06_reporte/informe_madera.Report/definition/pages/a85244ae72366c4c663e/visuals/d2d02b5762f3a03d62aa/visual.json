@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Power BI en Import: 27 tablas, 112 medidas DAX documentadas, metas y diccionario",
+                    "value": "Power BI en Import y DirectQuery: 32 tablas, 126 medidas DAX documentadas, metas y diccionario",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

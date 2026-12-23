@@ -59,6 +59,7 @@ actividades += [
     act("ds_rendimiento", "nb_ds_rendimiento", ["gold_modelo"], {"reentrenar": reentrenar_b}),
     act("gold_eudr_fsc", "nb_gold_eudr_fsc", ["gold_modelo"]),
     act("ds_anomalias_secado", "nb_ds_anomalias_secado", ["gold_modelo"]),
+    act("gold_paradas_sensor", "nb_gold_paradas_sensor", ["silver_trozas", "silver_operacion"]),
 ]
 DAG_DATOS = {"activities": actividades, "timeoutInSeconds": 7200, "concurrency": 4}
 

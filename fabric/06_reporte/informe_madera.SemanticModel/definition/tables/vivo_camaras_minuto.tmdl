@@ -1,0 +1,55 @@
+/// Temperatura por cámara y minuto de la última hora (DirectQuery a eh_madera).
+table vivo_camaras_minuto
+	lineageTag: 3a43e0c6-9318-511d-bc80-c495251e2bdc
+
+	/// Minuto de la lectura (hora de Uruguay).
+	column minuto
+		dataType: dateTime
+		formatString: HH:nn
+		lineageTag: 87d8b961-3203-534f-ac06-01847f46a764
+		summarizeBy: none
+		sourceColumn: minuto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Código de la cámara (K01 a K12).
+	column camara_id
+		dataType: string
+		lineageTag: 50ec326c-8e95-5142-95ea-4b9ca8e4e866
+		summarizeBy: none
+		sourceColumn: camara_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Temperatura de bulbo seco promedio del minuto, en °C. Usar las medidas.
+	column temp_bs
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: a8d6a8d7-f999-5f16-b7fc-0bc87cf33e38
+		summarizeBy: none
+		sourceColumn: temp_bs
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Temperatura que pide la etapa de secado, en °C. Usar la medida.
+	column programa
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 79efc913-402d-5aa7-9533-1c110ebdc666
+		summarizeBy: none
+		sourceColumn: programa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vivo_camaras_minuto = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents(ClusterKQL, BaseKQL, "pbi_camaras_minuto()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

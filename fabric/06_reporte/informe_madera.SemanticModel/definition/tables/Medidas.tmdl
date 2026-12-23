@@ -950,6 +950,92 @@ table Medidas
 		displayFolder: Calidad de datos
 		lineageTag: e199fa3d-9e49-4644-8beb-a8c77675ca28
 
+	/// Hora de la última lectura de los sensores (Uruguay), o Sin señal.
+	measure 'Última señal' = IF ( ISBLANK ( MAX ( vivo_camaras[ultima_lectura] ) ), "Sin señal", FORMAT ( MAX ( vivo_camaras[ultima_lectura] ), "HH:nn:ss" ) )
+		displayFolder: En vivo
+		lineageTag: 4e3dfcdc-dd53-5f1e-89c6-8124bab9b245
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Cámaras que están a la temperatura de su etapa.
+	measure 'Cámaras en programa' = COUNTROWS ( FILTER ( vivo_camaras, vivo_camaras[estado] = "En programa" ) ) + 0
+		formatString: #,0
+		displayFolder: En vivo
+		lineageTag: f14a6342-be69-51e8-9f8d-efdccf400799
+
+	/// Cámaras con más de 5 °C debajo del programa.
+	measure 'Cámaras fuera de programa' = COUNTROWS ( FILTER ( vivo_camaras, vivo_camaras[estado] = "Fuera de programa" ) ) + 0
+		formatString: #,0
+		displayFolder: En vivo
+		lineageTag: 1b1f48b0-86ef-54ae-9466-ffdf98d5f995
+
+	/// Líneas de aserrado en marcha.
+	measure 'Líneas en marcha' = COUNTROWS ( FILTER ( vivo_lineas, vivo_lineas[estado] = "En marcha" ) ) + 0
+		formatString: #,0
+		displayFolder: En vivo
+		lineageTag: d7fa1cff-b8c3-521b-8b6f-a7be70f1eb37
+
+	/// Trozas que pasaron por el escáner en la última hora.
+	measure 'Trozas última hora' = SUM ( vivo_lineas_minuto[trozas] ) + 0
+		formatString: #,0
+		displayFolder: En vivo
+		lineageTag: bbfb22cf-0380-513c-968c-cd1a449b4e62
+
+	/// Minutos de parada de las líneas en la última hora.
+	measure 'Min. parada última hora' = SUM ( vivo_lineas[minutos_parada] ) + 0
+		formatString: #,0
+		displayFolder: En vivo
+		lineageTag: 3fc9f246-7ee7-53f6-92af-598b680447fa
+
+	/// Velocidad de la línea en metros por minuto.
+	measure 'Velocidad m/min' = AVERAGE ( vivo_lineas_minuto[velocidad_m_min] )
+		formatString: #,0.0
+		displayFolder: En vivo
+		lineageTag: 7c0d4658-0850-581b-9f1a-d87821de1de2
+
+	/// Temperatura de la cámara más fría, en °C.
+	measure 'Temp. cámara más fría' = MIN ( vivo_camaras_minuto[temp_bs] )
+		formatString: #,0.0
+		displayFolder: En vivo
+		lineageTag: 6f42c896-19c5-50f5-be03-c14c7c5f3f59
+
+	/// Temperatura promedio de las cámaras, en °C.
+	measure 'Temp. promedio' = AVERAGE ( vivo_camaras_minuto[temp_bs] )
+		formatString: #,0.0
+		displayFolder: En vivo
+		lineageTag: ba4d58b3-89d0-58a5-95fb-0a3cca0800ae
+
+	/// Temperatura que pide la etapa de secado, en °C.
+	measure 'Temp. de programa' = MAX ( vivo_camaras_minuto[programa] )
+		formatString: #,0.0
+		displayFolder: En vivo
+		lineageTag: a1f9bb5f-e3e0-5892-b35c-8b190eb39b17
+
+	/// Color del estado de cada cámara.
+	measure 'Color estado' = SWITCH ( SELECTEDVALUE ( vivo_camaras[estado] ), "En programa", "#009E73", "Fuera de programa", "#D55E00", "#8A8886" )
+		displayFolder: En vivo
+		lineageTag: 25af1fc5-3784-5338-96b5-c8c5503fcd28
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["PROVIDE_FORMAT_STRING_FOR_MEASURES", "INTEGER_FORMATTING"]}
+
+	/// Minutos de parada que midió el sensor.
+	measure 'Min. parada sensor' = SUM ( paradas_sensor[min_parada_sensor] )
+		formatString: #,0
+		displayFolder: En vivo
+		lineageTag: 2cdcd66c-3b88-5119-825c-b2214dc755d6
+
+	/// Minutos de parada anotados en el parte de planta.
+	measure 'Min. parada parte' = SUM ( paradas_sensor[min_parada_parte] )
+		formatString: #,0
+		displayFolder: En vivo
+		lineageTag: eb1bd9c0-01bb-5779-9307-19878c0415cb
+
+	/// Minutos de parada que vio el sensor y nadie anotó.
+	measure 'Min. sin registrar' = SUM ( paradas_sensor[min_sin_registrar] )
+		formatString: #,0
+		displayFolder: En vivo
+		lineageTag: d841e2f9-ec57-5b4a-9a47-5a912e40d92d
+
 	/// Columna técnica vacía (oculta).
 	column Columna
 		dataType: int64

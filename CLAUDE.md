@@ -4,7 +4,7 @@ Caso de práctica: aserradero ficticio en Rivera (línea L1 eucalipto, L2 pino, 
 exportación). Datos generados por `nb_generar_datos`; no son datos de ninguna empresa.
 
 ## Estructura
-- `fabric/`: ítems en formato Git de Fabric, en carpetas por capa (`01_bronze` … `05_orquestacion`).
+- `fabric/`: ítems en formato Git de Fabric, en carpetas por capa (`01_bronze` … `07_tiempo_real`).
   Workspace DEV conectado a `main`, carpeta `fabric`.
 - `fabric/*.Notebook/notebook-content.py`: celdas separadas por `# CELL` / `# PARAMETERS CELL`.
 - `src/maderanorte/`: reglas de negocio puras (sin Spark), con tests en `tests/`.
@@ -16,7 +16,11 @@ exportación). Datos generados por `nb_generar_datos`; no son datos de ninguna e
 - Tablas siempre con nombre `<lakehouse>.<tabla>`; archivos con `ruta_files(lakehouse, sub)` de `nb_utils`.
 - `pl_diario` → `nb_orquestador` (runMultiple, una sola sesión Spark) → bronze, silver, gold, modelos,
   IA, vigía y `nb_ctl_salud`, que falla a propósito si algo no está bien.
-- IA: solo AI Functions de Fabric (`df.ai.generate_response` con salida JSON estricta). Sin claves.
+- IA: solo AI Functions de Fabric (`df.ai.generate_response` con salida JSON estricta). Sin claves. Modelo y
+  razonamiento en `vl_madera` (`ia_modelo`, `ia_razonamiento`), aplicados con `configurar_ia(vl)`.
+- Tiempo real (`07_tiempo_real`): `nb_simulador_planta` → `es_planta` (Eventstream) → `eh_madera` (Eventhouse).
+  El informe lee las funciones `pbi_*` por DirectQuery. `lh_bronze.estado_linea` es un acceso directo a `eh_madera`.
+  `ac_planta` (Activator) avisa por Teams; las condiciones van con *becomes*, para avisar una vez por falla.
 - Valores por entorno: Variable Library `vl_madera` (value set PROD para producción).
 
 ## Convenciones
@@ -41,7 +45,8 @@ exportación). Datos generados por `nb_generar_datos`; no son datos de ninguna e
   estructurada o calculando volúmenes y montos.
 
 ## Power BI (fabric/06_reporte/informe_madera)
-- Proyecto PBIP con TMDL y PBIR. Origen: SQL analytics endpoint de `lh_gold`, esquema `dbo`, modo Import.
+- Proyecto PBIP con TMDL y PBIR. Origen: SQL analytics endpoint de `lh_gold`, esquema `dbo`, modo Import. Solo las tablas `vivo_*` usan DirectQuery, a `eh_madera`.
+- Las tablas `vivo_*` se conectan con los parámetros `ClusterKQL` y `BaseKQL`.
 - Conexión solo con los parámetros `Servidor` y `BaseDatos` (`Sql.Database(Servidor, BaseDatos)`). Nunca escribir el servidor fijo en una tabla.
 - Modelo estrella. Dimensiones: `dim_fecha` (tabla de fechas), `dim_linea` (calculada), `dim_producto`, `dim_rodal`, `dim_cliente`, `dim_camara`.
 - Relaciones muchos a uno, filtro simple. Sin relaciones automáticas ni Auto date/time.

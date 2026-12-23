@@ -1,0 +1,55 @@
+/// Velocidad y trozas por línea y minuto de la última hora (DirectQuery a eh_madera).
+table vivo_lineas_minuto
+	lineageTag: 63113a2a-891e-5de4-b55f-96fc0baaad8b
+
+	/// Minuto de la señal (hora de Uruguay).
+	column minuto
+		dataType: dateTime
+		formatString: HH:nn
+		lineageTag: bcfc49d9-5e7d-540e-ae7a-2e8d7bc0f05c
+		summarizeBy: none
+		sourceColumn: minuto
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Código de la línea: L1 o L2.
+	column linea
+		dataType: string
+		lineageTag: 94a451bf-a979-5cfe-820f-026939b5e4db
+		summarizeBy: none
+		sourceColumn: linea
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Velocidad promedio del minuto, en metros por minuto. Usar la medida.
+	column velocidad_m_min
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: b1734b13-386a-5a94-9e30-ccd235879180
+		summarizeBy: none
+		sourceColumn: velocidad_m_min
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Trozas que pasaron por el escáner en el minuto. Usar la medida.
+	column trozas
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 0aff54d5-77b4-5eeb-b65c-3e01fa663774
+		summarizeBy: none
+		sourceColumn: trozas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vivo_lineas_minuto = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents(ClusterKQL, BaseKQL, "pbi_lineas_minuto()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

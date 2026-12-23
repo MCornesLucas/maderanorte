@@ -1,0 +1,342 @@
+[
+  {
+    "uniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6",
+    "payload": {
+      "name": "eh_madera",
+      "description": "Container Description",
+      "type": "kqlQueries"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "cbc56ef0-428b-4e7a-a12f-afb7ccf9e417",
+    "payload": {
+      "name": "eh_madera event",
+      "runSettings": {
+        "isStopped": false,
+        "executionIntervalInSeconds": 60
+      },
+      "query": {
+        "queryString": "pbi_camaras_ahora | where estado != \"Sin señal\" "
+      },
+      "eventhouseItem": {
+        "itemId": "435b356d-542e-5add-9f80-d95edd822048",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "KustoDatabase"
+      },
+      "queryParameters": [],
+      "metadata": {
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "querySetId": "00000000-0000-0000-0000-000000000000",
+        "queryId": "539293a8-5de6-45df-95d5-a4a680d767ab"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      }
+    },
+    "type": "kqlSource-v1"
+  },
+  {
+    "uniqueIdentifier": "e522a70c-03ce-4d4b-8be8-0c13684cba57",
+    "payload": {
+      "name": "eh_madera event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"6d01ffbb-699c-4063-9e9c-fd2ee4e1e391\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"cbc56ef0-428b-4e7a-a12f-afb7ccf9e417\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "162638cf-e870-4cb6-9567-bd8b9b423a35",
+    "payload": {
+      "name": "eh_madera",
+      "description": "Container Description",
+      "type": "kqlQueries"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "e09e4ac1-9d72-4908-8b8f-be9aaf0240f5",
+    "payload": {
+      "name": "eh_madera event",
+      "runSettings": {
+        "isStopped": false,
+        "executionIntervalInSeconds": 60
+      },
+      "query": {
+        "queryString": "estado_linea | where ts > ago(1h) | summarize ultima = max(ts), marcha = maxif(ts, estado != \"parada\"), primera = min(ts) by linea | where ultima > ago(2m) | project linea, minutos_detenida = round((ultima - coalesce(marcha, primera)) / 1m, 1) "
+      },
+      "eventhouseItem": {
+        "itemId": "435b356d-542e-5add-9f80-d95edd822048",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "KustoDatabase"
+      },
+      "queryParameters": [],
+      "metadata": {
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "querySetId": "00000000-0000-0000-0000-000000000000",
+        "queryId": "50c02e5a-b32f-4b8d-a352-be444ef6e7bd"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "162638cf-e870-4cb6-9567-bd8b9b423a35"
+      }
+    },
+    "type": "kqlSource-v1"
+  },
+  {
+    "uniqueIdentifier": "bae81df2-28a3-4f7a-ab9c-c09253e40bf4",
+    "payload": {
+      "name": "eh_madera event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "162638cf-e870-4cb6-9567-bd8b9b423a35"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"a6224601-fafe-427c-9c8c-5c129017aed7\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"e09e4ac1-9d72-4908-8b8f-be9aaf0240f5\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "9305c580-7aea-4248-b36f-4ae81ff5d65f",
+    "payload": {
+      "name": "Camara",
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      },
+      "definition": {
+        "type": "Object"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "20fc28b7-a5ce-4e03-baf8-b572c9138a31",
+    "payload": {
+      "name": "camara_id",
+      "parentObject": {
+        "targetUniqueIdentifier": "9305c580-7aea-4248-b36f-4ae81ff5d65f"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"702226f1-dd3d-4329-bc66-a5bda21e73da\",\"name\":\"IdPartStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"IdentityPartAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "63ce060c-f0f1-4ff7-8bfa-19cb63f1b452",
+    "payload": {
+      "name": "camara_id",
+      "parentObject": {
+        "targetUniqueIdentifier": "9305c580-7aea-4248-b36f-4ae81ff5d65f"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"88012279-cfb6-411d-b144-b3c4478bdcc1\",\"name\":\"IdStructureStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"20fc28b7-a5ce-4e03-baf8-b572c9138a31\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"IdPart\",\"name\":\"IdPart\"}]}],\"templateId\":\"IdentityTupleAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "d36c9735-3d86-4e1b-819d-c29fccb8983b",
+    "payload": {
+      "name": "eh_madera event",
+      "parentObject": {
+        "targetUniqueIdentifier": "9305c580-7aea-4248-b36f-4ae81ff5d65f"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"4eb2d493-e617-4fa0-a4ea-734cf7758759\",\"name\":\"SplitEventStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"e522a70c-03ce-4d4b-8be8-0c13684cba57\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"camara_id\"},{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"20fc28b7-a5ce-4e03-baf8-b572c9138a31\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"FieldIdMapping\",\"name\":\"FieldIdMapping\"},{\"arguments\":[{\"name\":\"isAuthoritative\",\"type\":\"boolean\",\"value\":true}],\"kind\":\"EventOptions\",\"name\":\"SplitEventOptions\"}]}],\"templateId\":\"SplitEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "d64d1e88-97f9-4452-a62c-e34e0f85aa24",
+    "payload": {
+      "name": "estado",
+      "parentObject": {
+        "targetUniqueIdentifier": "9305c580-7aea-4248-b36f-4ae81ff5d65f"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"6c0896a6-6887-4a4a-9745-2362127d35d7\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d36c9735-3d86-4e1b-819d-c29fccb8983b\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"estado\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"715a59d4-151d-4c7e-87e4-3b14647a7330\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "81a75404-1313-4b18-bca3-c29f9460459d",
+    "payload": {
+      "name": "programa",
+      "parentObject": {
+        "targetUniqueIdentifier": "9305c580-7aea-4248-b36f-4ae81ff5d65f"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"0eb0d46d-ad16-49b1-9ef6-eed18a541453\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d36c9735-3d86-4e1b-819d-c29fccb8983b\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"programa\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"fe8393bf-a017-412d-bf37-7f5f7c1b0578\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Number\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "8bf7b573-ddf5-446b-924b-2eb1405edff7",
+    "payload": {
+      "name": "temp_bs",
+      "parentObject": {
+        "targetUniqueIdentifier": "9305c580-7aea-4248-b36f-4ae81ff5d65f"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"2dc2a31a-ee0a-4162-88bd-9b74d1c81b0e\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d36c9735-3d86-4e1b-819d-c29fccb8983b\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"temp_bs\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"7469a632-629b-49e0-bf73-7971785246ef\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Number\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "032f41c8-816c-4b53-9a13-a0e9cd0b50d1",
+    "payload": {
+      "name": "Camara fuera de programa",
+      "parentObject": {
+        "targetUniqueIdentifier": "9305c580-7aea-4248-b36f-4ae81ff5d65f"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "6f0f2ba8-aae6-44c6-b3d7-3ed8a9bf49e6"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"AttributeTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"ScalarSelectStep\",\"id\":\"a9288421-6ecd-483a-856c-f49ba3c812ba\",\"rows\":[{\"name\":\"AttributeSelector\",\"kind\":\"Attribute\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"8bf7b573-ddf5-446b-924b-2eb1405edff7\"}],\"name\":\"attribute\"}]}]},{\"name\":\"ScalarDetectStep\",\"id\":\"8abb16b0-a251-454d-bc5a-d7f45752a8c8\",\"rows\":[{\"name\":\"NumberBecomes\",\"kind\":\"NumberBecomes\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"BecomesLessThan\"},{\"name\":\"value\",\"type\":\"number\",\"value\":57.0}]},{\"name\":\"OccurrenceOption\",\"kind\":\"EachTime\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"bcc8f8d9-aad2-427b-9b20-42d4762ac533\",\"rows\":[{\"name\":\"TeamsBinding\",\"kind\":\"TeamsMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"recipients\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"usuario@dominio.com\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"MaderaNorte: camara fuera de programa\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Temperatura actual: \"},{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"8bf7b573-ddf5-446b-924b-2eb1405edff7\"}]},{\"type\":\"string\",\"value\":\"  grados. Programa: 62 grados.\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": false,
+          "shouldApplyRuleOnUpdate": true
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "4228b223-5b17-41fd-962b-c5f8086cd2bf",
+    "payload": {
+      "name": "Linea",
+      "parentContainer": {
+        "targetUniqueIdentifier": "162638cf-e870-4cb6-9567-bd8b9b423a35"
+      },
+      "definition": {
+        "type": "Object"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "d7b3e8ed-d10e-4d2c-bf6f-4c02220c1324",
+    "payload": {
+      "name": "linea",
+      "parentObject": {
+        "targetUniqueIdentifier": "4228b223-5b17-41fd-962b-c5f8086cd2bf"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "162638cf-e870-4cb6-9567-bd8b9b423a35"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"e9c34d6d-c939-41b4-a9c4-03026e75726f\",\"name\":\"IdPartStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"IdentityPartAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "534a27cd-a32c-4c24-af51-bcd099dc2f56",
+    "payload": {
+      "name": "linea",
+      "parentObject": {
+        "targetUniqueIdentifier": "4228b223-5b17-41fd-962b-c5f8086cd2bf"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "162638cf-e870-4cb6-9567-bd8b9b423a35"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"23fabe69-2e2f-4403-8c6f-a335c3ed1d73\",\"name\":\"IdStructureStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d7b3e8ed-d10e-4d2c-bf6f-4c02220c1324\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"IdPart\",\"name\":\"IdPart\"}]}],\"templateId\":\"IdentityTupleAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "6a5e1cca-c970-4a6f-bb24-32d55d244230",
+    "payload": {
+      "name": "eh_madera event",
+      "parentObject": {
+        "targetUniqueIdentifier": "4228b223-5b17-41fd-962b-c5f8086cd2bf"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "162638cf-e870-4cb6-9567-bd8b9b423a35"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"8d42b4b1-8190-486d-86e0-1073a01f6b98\",\"name\":\"SplitEventStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"bae81df2-28a3-4f7a-ab9c-c09253e40bf4\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"linea\"},{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d7b3e8ed-d10e-4d2c-bf6f-4c02220c1324\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"FieldIdMapping\",\"name\":\"FieldIdMapping\"},{\"arguments\":[{\"name\":\"isAuthoritative\",\"type\":\"boolean\",\"value\":true}],\"kind\":\"EventOptions\",\"name\":\"SplitEventOptions\"}]}],\"templateId\":\"SplitEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "376988da-d6e6-456f-a36d-3716eda480c8",
+    "payload": {
+      "name": "minutos_detenida",
+      "parentObject": {
+        "targetUniqueIdentifier": "4228b223-5b17-41fd-962b-c5f8086cd2bf"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "162638cf-e870-4cb6-9567-bd8b9b423a35"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"5140b066-00ef-4ea1-882a-588e5710e690\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"6a5e1cca-c970-4a6f-bb24-32d55d244230\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"minutos_detenida\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"d2d2e04b-a0bc-4d56-b529-efac636f0046\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Number\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "b03ccf90-429a-4c58-a41c-49a601ea4860",
+    "payload": {
+      "name": "Linea detenida",
+      "parentObject": {
+        "targetUniqueIdentifier": "4228b223-5b17-41fd-962b-c5f8086cd2bf"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "162638cf-e870-4cb6-9567-bd8b9b423a35"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"AttributeTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"ScalarSelectStep\",\"id\":\"dc1c7865-c017-4061-8dcb-61fdb267ccd4\",\"rows\":[{\"name\":\"AttributeSelector\",\"kind\":\"Attribute\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"376988da-d6e6-456f-a36d-3716eda480c8\"}],\"name\":\"attribute\"}]}]},{\"name\":\"ScalarDetectStep\",\"id\":\"100f4e52-0d51-4bd1-9617-4ff24d90c8c7\",\"rows\":[{\"name\":\"NumberBecomes\",\"kind\":\"NumberBecomes\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"BecomesGreaterThanOrEqualTo\"},{\"name\":\"value\",\"type\":\"number\",\"value\":3.0}]},{\"name\":\"OccurrenceOption\",\"kind\":\"EachTime\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"6964756a-17e9-41f0-b477-4b037214b75e\",\"rows\":[{\"name\":\"TeamsBinding\",\"kind\":\"TeamsMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"recipients\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"usuario@dominio.com\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"MaderaNorte: linea detenida\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Minutos parada: \"},{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"376988da-d6e6-456f-a36d-3716eda480c8\"}]},{\"type\":\"string\",\"value\":\" \"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": false,
+          "shouldApplyRuleOnUpdate": true
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

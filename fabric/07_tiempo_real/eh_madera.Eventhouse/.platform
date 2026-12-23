@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "eh_madera",
+    "description": "Sensores de planta en tiempo real"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9e3ea503-33f4-5f92-a56d-d54497844f2c"
+  }
+}

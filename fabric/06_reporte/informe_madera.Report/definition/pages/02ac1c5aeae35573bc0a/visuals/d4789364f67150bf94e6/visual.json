@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d4789364f67150bf94e6",
+  "position": {
+    "x": 24,
+    "y": 1108,
+    "z": 13000,
+    "height": 20,
+    "width": 1872,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "En vivo: eh_madera (Eventhouse), consulta directa. Paradas por día: lh_gold, se actualiza con el proceso diario. Datos simulados de MaderaNorte.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

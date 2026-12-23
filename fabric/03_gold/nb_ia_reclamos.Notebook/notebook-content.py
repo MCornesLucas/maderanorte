@@ -28,13 +28,24 @@
 
 # CELL ********************
 
+%run nb_lib_ia
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 # clasificar, extraer y proponer respuesta con AI Functions (PySpark)
-import synapse.ml.spark.aifunc as aifunc  # registra df.ai en los DataFrames de Spark
 inicio = time.time()
 vl = notebookutils.variableLibrary.getLibrary("vl_madera")
 if str(vl.ia_habilitada).lower() != "true":
     log_run("nb_ia_reclamos", "omitido", 0, "ia_deshabilitada", inicio)
     salir(reclamos=0)
+configurar_ia(vl)                               # modelo y razonamiento de vl_madera
 
 rc = spark.read.table("lh_silver.reclamos")
 if existe("lh_gold.reclamos_ia"):               # solo los que todavía no se procesaron

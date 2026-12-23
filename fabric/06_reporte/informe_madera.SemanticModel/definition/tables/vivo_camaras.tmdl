@@ -1,0 +1,82 @@
+/// Estado actual de las cámaras de secado, según los sensores (DirectQuery a eh_madera).
+table vivo_camaras
+	lineageTag: 48618a44-926c-59ad-af33-5db510c1158b
+
+	/// Código de la cámara (K01 a K12).
+	column camara_id
+		dataType: string
+		lineageTag: 6b98e08d-b4ae-53f6-9c65-91bf49e68276
+		summarizeBy: none
+		sourceColumn: camara_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// En programa, Fuera de programa (más de 5 °C debajo) o Sin señal.
+	column estado
+		dataType: string
+		lineageTag: 18ae1f4c-2587-509d-bd30-bf547c9df12b
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Temperatura de bulbo seco de los últimos 2 minutos, en °C.
+	column temp_bs
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0e774a75-6d1a-56aa-84a7-3353794a4146
+		summarizeBy: none
+		sourceColumn: temp_bs
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Temperatura que pide la etapa de secado, en °C.
+	column programa
+		dataType: double
+		formatString: #,0.0
+		lineageTag: ef33acd2-2433-5a19-a0bc-f765a24a4316
+		summarizeBy: none
+		sourceColumn: programa
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Humedad relativa de los últimos 2 minutos, en %.
+	column hr
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 026e5792-cf3c-54be-81bf-202a6023e1ec
+		summarizeBy: none
+		sourceColumn: hr
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutos con más de 5 °C debajo del programa en los últimos 15.
+	column minutos_bajo
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3f92dbf7-2061-5c75-9a9f-ac0b530ab31a
+		summarizeBy: none
+		sourceColumn: minutos_bajo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Hora de la última lectura (Uruguay).
+	column ultima_lectura
+		dataType: dateTime
+		formatString: HH:nn:ss
+		lineageTag: 66bd4d2c-8d06-55fe-b9ea-bccc1e275607
+		summarizeBy: none
+		sourceColumn: ultima_lectura
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vivo_camaras = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents(ClusterKQL, BaseKQL, "pbi_camaras_ahora()", [MaxRows=null, MaxSize=null, NoTruncate=null, AdditionalSetStatements=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

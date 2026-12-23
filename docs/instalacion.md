@@ -61,9 +61,10 @@ Pausar `capmaderanorte` en Azure. El presupuesto `presupuesto-mensual` avisa al 
 
 `scripts/deploy.py` y `fabric/parameter.yml` quedan como alternativa por código con fabric-cicd.
 
+## 11. Tiempo real y avisos
+Eventhouse, Eventstream, simulador, página **En vivo** y Activator: ver `docs/tiempo_real.md`.
+
 ## Opcionales
 - **Data Agent**: `docs/data_agent.md`.
-- **Tiempo real**: Eventhouse `eh_madera` + Eventstream `es_planta`, scripts en
-  `opcional/tiempo_real/`. Consume capacidad mientras recibe eventos.
 - **Revisión de PR con Claude**: `opcional/revision_claude/revision-claude.yml`. Necesita una
   clave de la API de Anthropic, o Claude en Microsoft Foundry.

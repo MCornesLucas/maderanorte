@@ -12,7 +12,8 @@
 # CELL ********************
 
 # nb_lib_ia: instrucciones y formatos de salida para AI Functions de Fabric.
-# Usa el modelo integrado (gpt-5-mini por defecto). Se cobra en la capacidad: sin recurso de Azure ni claves.
+# Usa el modelo incluido en Fabric que dice vl_madera (ia_modelo, ia_razonamiento). Se cobra en la capacidad:
+# sin recurso de Azure ni claves.
 import hashlib
 import synapse.ml.spark.aifunc as aifunc  # registra df.ai en los DataFrames de Spark
 
@@ -35,6 +36,12 @@ def generar(df: DataFrame, prompt: str, propiedades: dict, nombre: str) -> DataF
     return (r.withColumn("ok", F.coalesce(ok, F.lit(False)))
              .withColumn("error", F.col("_error").cast("string"))
              .drop("_respuesta", "_r", "_error"))
+
+def configurar_ia(vl) -> str:
+    """Fija modelo y razonamiento para todas las llamadas de la sesión. Devuelve el texto para ia_log."""
+    aifunc.default_conf.set_deployment_name(vl.ia_modelo)
+    aifunc.default_conf.set_reasoning_effort(vl.ia_razonamiento)
+    return f"{vl.ia_modelo} {vl.ia_razonamiento} (AI Functions)"
 
 def ia_habilitada(vl) -> bool:
     return str(vl.ia_habilitada).lower() == "true"
