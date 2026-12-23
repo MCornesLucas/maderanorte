@@ -76,7 +76,7 @@ peds, pq = pedidos_y_embarques(desde_d, hasta_d, pq)
 peds.to_csv(out / "pedidos/pedidos.csv", index=False)
 pq.to_csv(out / "paquetes/paquetes.csv", index=False)
 with open(out / "reclamos/reclamos.jsonl", "w", encoding="utf-8") as f:
-    for r in reclamos(peds):
+    for r in reclamos(peds, hasta_d):
         f.write(json.dumps(r, ensure_ascii=False) + "\n")
 print(f"OK: {len(tr)} trozas, {len(pr)} filas de producción, {len(pq)} paquetes, {len(peds)} pedidos, "
       f"del {desde_d} al {hasta_d}")

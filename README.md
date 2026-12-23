@@ -68,7 +68,8 @@ la línea L1 cae y el modelo no: el problema es de operación, no de materia pri
 
 **En la solución**
 - **LightGBM** estima el rendimiento esperado de cada troza. **Isolation Forest** marca cargas de secado anómalas.
-- **AI Functions de Fabric** redactan alertas, clasifican reclamos y proponen la respuesta en el idioma del cliente.
+- **AI Functions de Fabric** redactan alertas, clasifican reclamos y proponen un borrador de respuesta en el idioma del
+  cliente, para que lo revise una persona: no se envía nada.
   Las reglas deciden qué es una alerta; la IA no calcula volúmenes ni montos.
 - **Vigía**: cuando un control falla, la IA redacta un diagnóstico con la evidencia.
 - **Data Agent** para preguntar en lenguaje natural sobre `lh_gold` y `lh_control`.
