@@ -252,16 +252,19 @@ TEXTOS_EN = [
     "Shipment {c} arrived late and we are missing the geolocation data for the EUDR due diligence.",
 ]
 
-def reclamos(peds):
+def reclamos(peds, hasta):
     emb = peds[peds.contenedor_id.notna()]
     filas = []
     for i, r in enumerate(emb.sample(min(160, len(emb)), random_state=3).itertuples(), start=1):
         en = r.cliente_id in ("C01", "C04", "C05", "C06", "C07", "C08", "C10")
         t = random.choice(TEXTOS_EN if en else TEXTOS_ES)
         llegada = r.fecha_embarque + timedelta(days=int(rng.integers(25, 50)))
+        piezas = int(rng.integers(10, 80))
+        if llegada > hasta:                               # todavía no llegó: no puede haber reclamo
+            continue
         filas.append({"reclamo_id": i, "fecha": str(llegada),
                       "cliente_id": r.cliente_id, "pedido_id": r.pedido_id,
-                      "texto": t.format(p=r.pedido_id, c=r.contenedor_id, n=int(rng.integers(10, 80)))})
+                      "texto": t.format(p=r.pedido_id, c=r.contenedor_id, n=piezas)})
     return filas
 
 # METADATA ********************
