@@ -1,5 +1,7 @@
 # MaderaNorte: analítica de un aserradero en Microsoft Fabric
 
+**Español** · [English](README.en.md)
+
 Prueba de concepto de punta a punta: desde los archivos de planta hasta un informe Power BI con modelos de
 machine learning, IA, tiempo real y control de calidad de datos, publicada con DEV, PROD y CI/CD.
 
@@ -50,6 +52,17 @@ flowchart LR
 | `lh_silver` | Datos limpios, sin duplicados, con historia de los maestros |
 | `lh_gold` | Dimensiones, hechos y resultados de los modelos y la IA |
 | `lh_control` | Corridas, errores de calidad, controles del vigía y uso de la IA |
+
+## Automatizaciones
+
+| Qué se automatiza | Herramienta | Cómo se conecta con el tablero |
+|---|---|---|
+| Proceso diario completo: carga, modelos, IA y actualización del informe | Pipeline `pl_diario` + `nb_orquestador` | Una sola ejecución; al final refresca el modelo de Power BI |
+| Aviso por correo si el proceso falla | Actividad de Outlook en `pl_diario` | Las corridas y los errores se ven en *Calidad de datos* |
+| Aviso si una cámara se enfría o una línea se detiene | Activator (`ac_planta`) + Teams | Usa los mismos sensores que la página *En vivo* |
+| Redacción de alertas y clasificación de reclamos | AI Functions de Fabric | Página *IA*. Las respuestas a clientes son borradores |
+| Controles de datos, con diagnóstico si algo falla | `nb_ctl_vigia` + IA | Página *Calidad de datos* |
+| Validación de cada cambio | Azure DevOps: tests y Best Practice Analyzer | Revisa el modelo semántico antes de aceptar el cambio |
 
 ## El informe
 
